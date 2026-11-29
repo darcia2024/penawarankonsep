@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beda tiga paket kelas online · Dar Dev</title>
+<meta name="description" content="Perbandingan Kelas Dasar, Kelas Lengkap, dan Akademi: siapa yang mengerjakan urusan admin di tiap paket.">
+<meta property="og:title" content="Beda tiga paket kelas online">
+<meta property="og:description" content="Makin tinggi paketnya, makin banyak urusan admin yang dikerjakan sistem.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
+<style>
+  :root {
+    --paper: #f5f2ea; --ivory: #fbf9f4; --ink: #18201c; --ink-2: #4a514d; --faint: #7a807c; --line: #e1dacb;
+    --green: #0f3a2e; --green-2: #1b5a47; --soft: #e4ece6; --gold: #b38a45; --gold-2: #d8b877; --gold-soft: #f4ead6;
+    --serif: "Instrument Serif", Georgia, serif; --sans: "Satoshi", "Segoe UI", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, p, ul { margin: 0; padding: 0; }
+  ul { list-style: none; }
+  a { color: inherit; text-decoration: none; }
+  .sheet { max-width: 1080px; margin: 0 auto; padding: 56px 56px 48px; }
+
+  .head { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .dar { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; line-height: 1.2; }
+  .dar img { width: 36px; height: 36px; border-radius: 50%; background: #fff; border: 1px solid var(--line); }
+  .dar small { display: block; font-weight: 500; font-size: 12px; color: var(--faint); }
+  .rule { display: flex; align-items: center; gap: 12px; color: var(--gold); font-size: 13.5px; }
+  .rule::before { content: ""; width: 34px; height: 1px; background: var(--gold); }
+
+  h1 { margin-top: 44px; font-family: var(--serif); font-weight: 400; font-size: clamp(42px, 6vw, 68px); line-height: 1; letter-spacing: -.015em; max-width: 13em; }
+  h1 em { font-style: normal; color: var(--green-2); }
+  .lead { margin-top: 16px; font-size: 18px; color: var(--ink-2); max-width: 36em; }
+
+  /* Tiga kolom paket */
+  .cols { margin-top: 36px; display: grid; grid-template-columns: 220px repeat(3, minmax(0, 1fr)); border-radius: 22px; overflow: hidden; background: var(--ivory); }
+  .cols > div { padding: 14px 18px; border-bottom: 1px solid var(--line); display: flex; align-items: center; min-height: 58px; font-size: 15px; }
+  .cols .lb { color: var(--ink-2); font-weight: 500; }
+  .cols .ph { flex-direction: column; align-items: flex-start; justify-content: flex-end; padding-top: 22px; padding-bottom: 18px; min-height: 0; }
+  .cols .ph b { font-family: var(--serif); font-weight: 400; font-size: 28px; line-height: 1; }
+  .cols .ph span { font-size: 13.5px; color: var(--faint); margin-top: 6px; }
+  .cols .rec { background: var(--green); color: #fff; border-bottom-color: rgba(255,255,255,.12); }
+  .cols .rec.ph span { color: rgba(255,255,255,.7); }
+  .cols .grp { grid-column: 1 / -1; background: var(--paper); min-height: 0; padding: 18px 18px 8px; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); border-bottom: 0; }
+  .cols .last { border-bottom: 0; }
+
+  .tag { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14.5px; }
+  .tag i { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 13px; flex: none; }
+  .auto i { background: var(--soft); color: var(--green-2); }
+  .rec .auto i { background: rgba(255,255,255,.14); color: var(--gold-2); }
+  .man { color: #8a6526; }
+  .man i { background: var(--gold-soft); color: #8a6526; }
+  .rec .man { color: var(--gold-2); }
+  .none { color: #b3b6b1; font-weight: 500; }
+  .rec .none { color: rgba(255,255,255,.35); }
+  .tag small { display: block; font-weight: 500; font-size: 12.5px; opacity: .8; line-height: 1.3; }
+
+  .fit { margin-top: 18px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .fit div { background: var(--ivory); border-radius: 18px; padding: 20px 20px 18px; }
+  .fit div.rec { background: var(--green); color: #fff; }
+  .fit p.k { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
+  .fit div.rec p.k { color: var(--gold-2); }
+  .fit h3 { margin-top: 6px; font-family: var(--serif); font-weight: 400; font-size: 24px; line-height: 1.15; }
+  .fit p.d { margin-top: 6px; font-size: 14.5px; color: var(--ink-2); }
+  .fit div.rec p.d { color: rgba(255,255,255,.78); }
+
+  .sum { margin-top: 26px; display: flex; align-items: center; gap: 18px; background: var(--gold-soft); border-radius: 18px; padding: 18px 22px; }
+  .sum .ar { font-family: var(--serif); font-size: 40px; line-height: 1; color: var(--gold); flex: none; }
+  .sum p { font-size: 17px; }
+  .sum b { font-weight: 700; }
+
+  .foot { margin-top: 26px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 14px; color: var(--faint); }
+  .foot a { font-weight: 700; color: var(--green-2); border-bottom: 1px solid currentColor; }
+  .legend { display: flex; gap: 18px; flex-wrap: wrap; }
+
+  @media (max-width: 760px) {
+    .sheet { padding: 28px 16px 36px; }
+    h1 { margin-top: 30px; }
+    .lead { font-size: 16.5px; }
+    .cols { grid-template-columns: minmax(0, 1.1fr) repeat(3, minmax(0, 1fr)); border-radius: 16px; font-size: 13px; }
+    .cols > div { padding: 10px 8px; min-height: 52px; font-size: 13px; }
+    .cols .ph b { font-size: 19px; }
+    .cols .ph span { display: none; }
+    .cols .grp { padding: 14px 8px 6px; font-size: 10.5px; }
+    .tag { font-size: 12.5px; gap: 0; flex-direction: column; align-items: flex-start; }
+    .tag i { width: 22px; height: 22px; font-size: 11px; margin-bottom: 3px; }
+    .tag small { display: none; }
+    .legend .tag { flex-direction: row; align-items: center; gap: 8px; }
+    .legend .tag i { margin: 0; }
+    .fit { grid-template-columns: minmax(0, 1fr); }
+    .sum { align-items: flex-start; }
+    .sum p { font-size: 15.5px; }
+  }
+</style>
+</head>
+<body>
+<main class="sheet">
+  <div class="head">
+    <span class="dar"><img src="../assets/dar-mascot-128.png" alt="Maskot Dar Dev" width="36" height="36"><span>Dar Dev<small>Website kelas online</small></span></span>
+    <p class="rule">Perbandingan paket</p>
+  </div>
+
+  <h1>Tampilan muridnya mirip. Yang beda: <em>siapa yang mengerjakan urusan admin.</em></h1>
+  <p class="lead">Di semua paket, murid bisa daftar, menonton rekaman, mengunduh modul, dan masuk kelas live. Makin tinggi paketnya, makin banyak pekerjaan admin dan ustadz yang diambil alih sistem.</p>
+
+  <div class="cols" role="table" aria-label="Perbandingan paket">
+    <div class="ph lb" role="columnheader"></div>
+    <div class="ph" role="columnheader"><b>Kelas Dasar</b><span>Rp 3,5 juta</span></div>
+    <div class="ph rec" role="columnheader"><b>Kelas Lengkap</b><span>Rp 5 juta</span></div>
+    <div class="ph" role="columnheader"><b>Akademi</b><span>Rp 7,5 juta</span></div>
+
+    <div class="grp">Saat murid mendaftar dan membayar</div>
+    <div class="lb">Cek pembayaran</div>
+    <div><span class="tag man"><i>✋</i><span>Admin<small>cek bukti transfer</small></span></span></div>
+    <div class="rec"><span class="tag auto"><i>✓</i><span>Otomatis<small>QRIS, VA, e-wallet</small></span></span></div>
+    <div><span class="tag auto"><i>✓</i><span>Otomatis<small>QRIS, VA, e-wallet</small></span></span></div>
+    <div class="lb">Buka akses kelas</div>
+    <div><span class="tag man"><i>✋</i><span>Admin<small>klik konfirmasi</small></span></span></div>
+    <div class="rec"><span class="tag auto"><i>✓</i><span>Otomatis<small>langsung setelah bayar</small></span></span></div>
+    <div><span class="tag auto"><i>✓</i><span>Otomatis<small>langsung setelah bayar</small></span></span></div>
+    <div class="lb">Kupon dan cicilan</div>
+    <div><span class="tag none">Tidak ada</span></div>
+    <div class="rec"><span class="tag none">Tidak ada</span></div>
+    <div><span class="tag auto"><i>✓</i><span>Ada</span></span></div>
+
+    <div class="grp">Selama kelas berjalan</div>
+    <div class="lb">Nilai latihan</div>
+    <div><span class="tag man"><i>✋</i><span>Ustadz<small>soal PDF, dikoreksi sendiri</small></span></span></div>
+    <div class="rec"><span class="tag auto"><i>✓</i><span>Otomatis<small>nilai langsung keluar</small></span></span></div>
+    <div><span class="tag auto"><i>✓</i><span>Otomatis<small>nilai langsung keluar</small></span></span></div>
+    <div class="lb">Progres dan absensi</div>
+    <div><span class="tag none">Tidak ada</span></div>
+    <div class="rec"><span class="tag auto"><i>✓</i><span>Otomatis</span></span></div>
+    <div><span class="tag auto"><i>✓</i><span>Otomatis</span></span></div>
+    <div class="lb">Tryout berwaktu dan peringkat</div>
+    <div><span class="tag none">Tidak ada</span></div>
+    <div class="rec"><span class="tag none">Tidak ada</span></div>
+    <div><span class="tag auto"><i>✓</i><span>Otomatis</span></span></div>
+    <div class="lb">Tanya jawab per materi</div>
+    <div><span class="tag none">Tidak ada</span></div>
+    <div class="rec"><span class="tag none">Tidak ada</span></div>
+    <div><span class="tag auto"><i>✓</i><span>Ada</span></span></div>
+
+    <div class="grp">Di akhir kelas</div>
+    <div class="lb">Sertifikat</div>
+    <div><span class="tag none">Tidak ada</span></div>
+    <div class="rec"><span class="tag auto"><i>✓</i><span>Otomatis<small>PDF terbit sendiri</small></span></span></div>
+    <div><span class="tag auto"><i>✓</i><span>Otomatis<small>PDF terbit sendiri</small></span></span></div>
+    <div class="lb">Rapor murid</div>
+    <div><span class="tag none">Tidak ada</span></div>
+    <div class="rec"><span class="tag none">Tidak ada</span></div>
+    <div><span class="tag auto"><i>✓</i><span>Otomatis</span></span></div>
+    <div class="lb last">Rekap pemasukan dan honor pengajar</div>
+    <div class="last"><span class="tag none">Tidak ada</span></div>
+    <div class="rec last"><span class="tag none">Tidak ada</span></div>
+    <div class="last"><span class="tag auto"><i>✓</i><span>Otomatis</span></span></div>
+  </div>
+
+  <div class="fit">
+    <div><p class="k">Kelas Dasar</p><h3>Baru mulai</h3><p class="d">Murid masih sedikit, admin masih sempat mengecek transfer satu per satu.</p></div>
+    <div class="rec"><p class="k">Kelas Lengkap</p><h3>Sudah rutin tiap angkatan</h3><p class="d">Murid puluhan per angkatan. Admin tidak perlu lagi mengecek transfer dan mengoreksi latihan.</p></div>
+    <div><p class="k">Akademi</p><h3>Banyak kelas dan pengajar</h3><p class="d">Ada tryout, rapor, promo, dan honor beberapa pengajar yang perlu dihitung tiap bulan.</p></div>
+  </div>
+
+  <div class="sum"><span class="ar">→</span><p><b>Semua paket bisa naik kapan saja</b> dengan membayar selisihnya. Domain .com dan perawatan 1 tahun sudah termasuk di ketiganya.</p></div>
+
+  <div class="foot">
+    <div class="legend"><span class="tag man"><i>✋</i>Dikerjakan manual</span><span class="tag auto"><i>✓</i>Dikerjakan sistem</span></div>
+    <span>Coba bedanya: <a href="../demo/?paket=dasar#/admin/pembayaran">Kelas Dasar</a> · <a href="../demo/?paket=lengkap#/admin/pembayaran">Kelas Lengkap</a> · <a href="../demo/?paket=akademi#/murid">Akademi</a></span>
+  </div>
+</main>
+</body>
+</html>
