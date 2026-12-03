@@ -15,6 +15,7 @@ Website presentasi penawaran dari Dar Dev (WhatsApp 0813 1150 6025).
 - `syabi/` — penawaran CV online / landing page pribadi (Rp 450rb–950rb) untuk Syabi.
 - `makarim/` — penawaran video animasi edukasi umrah & video marketing gaya UGC (mulai Rp 100rb/video, paket Rp 350rb–1,5 jt) untuk travel Makarim (Ustadz Syahrul).
 - `kelas-online/` — penawaran website kelas online untuk bimbel (Rp 3,5 jt / 5 jt / 7,5 jt) untuk Ustadz Syahrul. Contoh aplikasi jadi (bimbel contoh "Rumah Nahwu": website, daftar dan bayar, ruang belajar murid `#/murid`, panel admin `#/admin`) ada di `kelas-online/demo/`, dengan fitur sesuai paket lewat `?paket=dasar|lengkap|akademi` atau tombol di pojok kanan bawah.
+- `abdanpro/` — proposal untuk AbdanPro Transport Umroh sesuai master brief: Paket A Marketing Website Rp 5 jt, Paket B Operational System Rp 12 jt, Paket C Integrated Platform Rp 15 jt (harga diatur di satu objek `PKG`), lengkap dengan detail paket, demo tersemat, matriks, dan kalkulator DP. Demo di `abdanpro/demo/`: `#/a` website + booking + CMS, `#/b` sistem operasional + portal driver, `#/c` alur terintegrasi dengan pengganti peran Customer/Partner/Admin/Driver/Owner. Data simulasi bersama disimpan di localStorage dan bisa direset.
 - `layanan/` — katalog layanan Dar Dev untuk calon klien (tanpa nama klien lain): 6 layanan dengan harga mulai, link ke contoh kelas online dan penawaran video travel umrah.
 - `video-travel-umrah/` — penawaran umum jasa video motion graphic (narasi AI) untuk travel umrah & haji, tanpa nama klien tertentu.
 

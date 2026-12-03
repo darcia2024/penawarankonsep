@@ -1,0 +1,1214 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo AbdanPro · Data simulasi</title>
+<meta name="description" content="Demo interaktif AbdanPro dari Dar Dev: website pemasaran, sistem operasional, dan platform terintegrasi. Semua data adalah simulasi.">
+<meta name="theme-color" content="#141f52">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap">
+<style>
+  :root {
+    --bg: #f4f5f9; --white: #fff; --ink: #121730; --ink-2: #474d66; --faint: #7a8098; --line: #e3e5ee; --line-2: #d2d6e4;
+    --blue: #2f45a8; --blue-2: #4a62c9; --navy: #141f52; --navy-2: #0d1640; --soft: #e8ebf8; --gold: #b8892a; --gold-2: #e6c25c; --gold-soft: #f7eed6;
+    --ok: #2c7a55; --ok-soft: #e2f3ea; --red: #b5523b; --red-soft: #fbece8; --vio: #6a4fb0; --vio-soft: #efeaf9; --teal: #1f7f86; --teal-soft: #e1f2f3;
+    --sans: "Satoshi", "Segoe UI", system-ui, sans-serif;
+    --shadow: 0 1px 2px rgba(18,23,48,.05), 0 12px 30px -16px rgba(18,23,48,.25);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 15px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, h4, p, ul, ol, dl, dd { margin: 0; padding: 0; }
+  ul, ol { list-style: none; }
+  a { color: inherit; text-decoration: none; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; background: none; border: 0; padding: 0; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  svg.i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+  .cap { font-size: 11.5px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: var(--gold); }
+  .muted { color: var(--faint); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 999px; padding: 10px 18px; background: var(--blue); color: #fff; font-weight: 700; font-size: 14px; line-height: 1.2; white-space: nowrap; transition: background .2s, transform .15s, opacity .2s; }
+  .btn:hover:not(:disabled) { background: var(--navy); }
+  .btn:active:not(:disabled) { transform: scale(.98); }
+  .btn:disabled { opacity: .45; }
+  .btn.gold { background: var(--gold-2); color: var(--navy); }
+  .btn.gold:hover:not(:disabled) { background: #f0d073; }
+  .btn.ghost { background: #fff; color: var(--blue); box-shadow: inset 0 0 0 1px var(--line-2); }
+  .btn.ghost:hover:not(:disabled) { background: var(--soft); }
+  .btn.danger { background: #fff; color: var(--red); box-shadow: inset 0 0 0 1px #efc6bb; }
+  .btn.danger:hover:not(:disabled) { background: var(--red-soft); }
+  .btn.ok { background: var(--ok); }
+  .btn.sm { padding: 6px 12px; font-size: 12.5px; }
+  .btn.block { width: 100%; }
+  .pill { display: inline-flex; align-items: center; gap: 5px; border-radius: 99px; padding: 3px 10px; font-size: 12px; font-weight: 700; white-space: nowrap; background: var(--soft); color: var(--blue); }
+  .s-Menunggu { background: var(--gold-soft); color: #86621c; }
+  .s-Dikonfirmasi { background: var(--soft); color: var(--blue); }
+  .s-Ditugaskan { background: var(--vio-soft); color: var(--vio); }
+  .s-Berlangsung { background: var(--teal-soft); color: var(--teal); }
+  .s-Selesai { background: var(--ok-soft); color: var(--ok); }
+  .s-Dibatalkan { background: var(--red-soft); color: var(--red); }
+  .p-lunas { background: var(--ok-soft); color: var(--ok); }
+  .p-dp { background: var(--gold-soft); color: #86621c; }
+  .p-belum { background: var(--red-soft); color: var(--red); }
+  .p-gray { background: #eef0f5; color: var(--ink-2); }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+  .card h3 { font-size: 15.5px; letter-spacing: -.01em; }
+  .grid { display: grid; gap: 14px; }
+  .g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .g5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .field { display: grid; gap: 6px; font-size: 13px; font-weight: 700; color: var(--ink-2); }
+  .field input, .field select, .field textarea { border: 1px solid var(--line-2); border-radius: 11px; padding: 10px 12px; font-weight: 500; font-size: 14.5px; background: #fff; color: var(--ink); width: 100%; min-width: 0; }
+  .field textarea { min-height: 70px; resize: vertical; }
+  .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(47,69,168,.14); }
+  .field.bad input, .field.bad select { border-color: var(--red); }
+  .err { font-size: 12.5px; color: var(--red); font-weight: 600; }
+  .note { font-size: 13px; border-radius: 12px; padding: 10px 12px; background: var(--gold-soft); color: #74561a; }
+  .note.blue { background: var(--soft); color: var(--navy); }
+  .note.red { background: var(--red-soft); color: #8e3d29; }
+  .note.ok { background: var(--ok-soft); color: #1f5c3f; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { text-align: left; font-size: 11.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--faint); padding: 11px 14px; border-bottom: 1px solid var(--line); background: #fafbfd; white-space: nowrap; }
+  td { padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  tr:last-child td { border-bottom: 0; }
+  tr.click { cursor: pointer; }
+  tr.click:hover td { background: #fafbff; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tbl { background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+  .tbl .scroll { overflow-x: auto; }
+  .tbl table { min-width: 720px; }
+  .tbl .tb { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  .tbl .tb h3 { font-size: 15px; }
+  .empty { padding: 34px 16px; text-align: center; color: var(--faint); }
+  .row-flex { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .kv { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 6px 12px; font-size: 14px; }
+  .kv dt { color: var(--faint); }
+  .kv dd { font-weight: 600; min-width: 0; }
+
+  /* Bilah demo (alat presentasi, bukan bagian produk) */
+  .demobar { position: sticky; top: 0; z-index: 40; background: #0a0d1c; color: #fff; font-size: 13px; }
+  .demobar .in { max-width: 1400px; margin: 0 auto; padding: 8px 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .demobar .tag { background: var(--gold-2); color: var(--navy); font-weight: 900; font-size: 11px; letter-spacing: .1em; padding: 3px 8px; border-radius: 6px; }
+  .demobar .dar { display: flex; align-items: center; gap: 8px; font-weight: 700; }
+  .demobar .dar img { width: 24px; height: 24px; border-radius: 50%; background: #fff; }
+  .demobar .pk { display: flex; gap: 4px; background: rgba(255,255,255,.08); border-radius: 10px; padding: 3px; }
+  .demobar .pk a { padding: 5px 10px; border-radius: 8px; font-weight: 700; color: rgba(255,255,255,.7); white-space: nowrap; }
+  .demobar .pk a.on { background: #fff; color: var(--navy); }
+  .demobar .r { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+  .demobar .r button, .demobar .r a { color: rgba(255,255,255,.8); font-weight: 700; padding: 5px 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,.18); }
+  .demobar .r button:hover, .demobar .r a:hover { background: rgba(255,255,255,.08); color: #fff; }
+  .subbar { background: #fff; border-bottom: 1px solid var(--line); }
+  .subbar .in { max-width: 1400px; margin: 0 auto; padding: 8px 16px; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; font-size: 13px; }
+  .subbar a { padding: 6px 12px; border-radius: 9px; font-weight: 700; color: var(--ink-2); }
+  .subbar a.on { background: var(--soft); color: var(--blue); }
+  .subbar .lab { color: var(--faint); font-weight: 600; margin-right: 4px; }
+
+  /* Bilah integrasi C */
+  .cbar { background: var(--navy); color: #fff; }
+  .cbar .in { max-width: 1400px; margin: 0 auto; padding: 12px 16px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px 22px; align-items: center; }
+  .roles { display: flex; gap: 4px; background: rgba(255,255,255,.08); border-radius: 12px; padding: 4px; flex-wrap: wrap; }
+  .roles a { padding: 7px 12px; border-radius: 9px; font-weight: 700; font-size: 13px; color: rgba(255,255,255,.72); }
+  .roles a.on { background: var(--gold-2); color: var(--navy); }
+  .prog { display: flex; gap: 4px; align-items: center; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  .prog span { flex: 1; min-width: 92px; font-size: 11.5px; font-weight: 700; color: rgba(255,255,255,.5); padding-top: 8px; border-top: 3px solid rgba(255,255,255,.15); white-space: nowrap; }
+  .prog span.dn { color: #fff; border-color: var(--gold-2); }
+  .prog span.now { color: var(--gold-2); border-color: var(--gold-2); }
+  .nextact { grid-column: 1 / -1; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; background: rgba(255,255,255,.07); border-radius: 12px; padding: 9px 12px; font-size: 13.5px; }
+  .nextact b { color: var(--gold-2); }
+  .nextact .btn { margin-left: auto; }
+  .nextact .ref { font-variant-numeric: tabular-nums; background: rgba(255,255,255,.12); border-radius: 6px; padding: 2px 8px; font-weight: 700; }
+
+  /* Logo sementara */
+  .logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 900; font-size: 18px; letter-spacing: -.02em; color: var(--navy); }
+  .logo .mk { width: 38px; height: 38px; border-radius: 50%; background: var(--blue); border: 2px solid var(--gold-2); display: grid; place-items: center; color: var(--gold-2); flex: none; }
+  .logo .mk svg { width: 22px; height: 22px; }
+  .logo small { display: block; font-size: 11px; font-weight: 500; color: var(--faint); letter-spacing: 0; line-height: 1.2; }
+
+  /* ===== A: Website ===== */
+  .snav { background: #fff; border-bottom: 1px solid var(--line); }
+  .snav .wrap { height: 70px; display: flex; align-items: center; gap: 26px; }
+  .snav nav { display: flex; gap: 20px; font-size: 14.5px; font-weight: 500; color: var(--ink-2); margin-left: auto; }
+  .snav nav button:hover { color: var(--blue); }
+  .hero { background: var(--navy); color: #fff; padding: 64px 0 110px; position: relative; overflow: hidden; }
+  .hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 44px; align-items: center; }
+  .hero .cap { color: var(--gold-2); }
+  .hero h1 { margin-top: 14px; font-size: clamp(36px, 4.8vw, 58px); line-height: 1.03; letter-spacing: -.04em; font-weight: 700; }
+  .hero h1 em { font-style: normal; color: var(--gold-2); }
+  .hero p.lead { margin-top: 16px; font-size: 17px; opacity: .82; max-width: 31em; }
+  .hero .acts { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 24px; }
+  .photo { position: relative; aspect-ratio: 5 / 4; border-radius: 22px; overflow: hidden; background: linear-gradient(180deg, #f1c27d 0%, #e9a35b 38%, #c9784a 62%, #6b4a3a 100%); }
+  .photo svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .photo .lbl { position: absolute; left: 14px; bottom: 14px; background: rgba(10,13,28,.72); color: #fff; font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 8px; }
+  .qbook { position: relative; z-index: 2; margin-top: -64px; background: #fff; border-radius: 20px; box-shadow: var(--shadow); border: 1px solid var(--line); padding: 18px; display: grid; grid-template-columns: 1.6fr 1fr .8fr auto; gap: 12px; align-items: end; }
+  .qbook .est { grid-column: 1 / -1; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; font-size: 14px; }
+  .qbook .est b { font-size: 20px; color: var(--blue); letter-spacing: -.02em; }
+  .sec { padding: 80px 0 0; }
+  .sec-h { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin-bottom: 26px; }
+  .sec-h h2 { font-size: clamp(26px, 3.2vw, 38px); line-height: 1.1; letter-spacing: -.035em; color: var(--navy); margin-top: 8px; max-width: 18em; }
+  .sec-h p { color: var(--ink-2); max-width: 32em; }
+  .trust { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line-2); }
+  .trust div { padding: 20px 20px 0 0; }
+  .trust div + div { padding-left: 20px; border-left: 1px solid var(--line); }
+  .trust b { display: block; font-size: 17px; color: var(--navy); letter-spacing: -.01em; }
+  .trust p { margin-top: 6px; font-size: 14px; color: var(--ink-2); }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .chips button { padding: 7px 14px; border-radius: 99px; font-size: 13.5px; font-weight: 700; color: var(--ink-2); background: #fff; border: 1px solid var(--line); }
+  .chips button.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .svc { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 20px; display: grid; gap: 8px; align-content: start; }
+  .svc .k { font-size: 12px; font-weight: 700; color: var(--gold); }
+  .svc h3 { font-size: 17px; }
+  .svc p { font-size: 14px; color: var(--ink-2); }
+  .fleet { background: #fff; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; }
+  .fleet .pic { height: 140px; background: linear-gradient(135deg, var(--soft), #f8f9fd); display: grid; place-items: center; color: var(--blue); position: relative; }
+  .fleet .pic svg { width: 150px; height: 70px; }
+  .fleet .pic small { position: absolute; left: 10px; top: 10px; font-size: 11px; font-weight: 700; background: #fff; border-radius: 6px; padding: 2px 7px; color: var(--faint); }
+  .fleet .b { padding: 16px 18px 18px; display: grid; gap: 8px; flex: 1; }
+  .fleet h3 { font-size: 17px; }
+  .specs { display: flex; gap: 14px; font-size: 13px; color: var(--ink-2); flex-wrap: wrap; }
+  .specs span { display: inline-flex; gap: 5px; align-items: center; }
+  .fleet .btn { margin-top: auto; justify-self: start; }
+  .how { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; counter-reset: s; }
+  .how li { counter-increment: s; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+  .how li::before { content: "0" counter(s); display: block; font-size: 13px; font-weight: 900; color: var(--gold); margin-bottom: 10px; }
+  .how b { display: block; font-size: 15.5px; color: var(--navy); }
+  .how p { margin-top: 4px; font-size: 13.5px; color: var(--ink-2); }
+  .testi { background: #fff; border: 1px dashed var(--line-2); border-radius: 18px; padding: 20px; display: grid; gap: 10px; }
+  .testi p { font-size: 14.5px; color: var(--ink-2); }
+  .partner { background: linear-gradient(120deg, var(--navy), #24359a); color: #fff; border-radius: 22px; padding: 34px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 22px; align-items: center; }
+  .partner h2 { font-size: clamp(24px, 2.8vw, 32px); letter-spacing: -.03em; line-height: 1.12; }
+  .partner p { opacity: .8; margin-top: 8px; max-width: 36em; }
+  .faqs { display: grid; gap: 8px; max-width: 840px; }
+  .faqs details { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 0 18px; }
+  .faqs summary { list-style: none; cursor: pointer; padding: 15px 0; font-weight: 700; display: flex; justify-content: space-between; gap: 16px; }
+  .faqs summary::-webkit-details-marker { display: none; }
+  .faqs summary::after { content: "+"; font-size: 20px; line-height: 1; color: var(--gold); transition: transform .2s; }
+  .faqs details[open] summary::after { transform: rotate(45deg); }
+  .faqs p { padding: 0 0 15px; color: var(--ink-2); font-size: 14.5px; }
+  .sfoot { margin-top: 80px; background: var(--navy-2); color: rgba(255,255,255,.78); }
+  .sfoot .wrap { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 28px; padding-top: 44px; padding-bottom: 32px; }
+  .sfoot h4 { color: #fff; font-size: 13.5px; margin-bottom: 10px; }
+  .sfoot li { font-size: 14px; margin-bottom: 6px; }
+  .sfoot .logo { color: #fff; }
+  .sfoot .copy { border-top: 1px solid rgba(255,255,255,.1); text-align: center; padding: 14px; font-size: 12.5px; opacity: .6; }
+
+  /* Booking */
+  .bk { max-width: 1120px; margin: 0 auto; padding: 30px 24px 90px; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+  .bk h1 { font-size: 27px; letter-spacing: -.03em; color: var(--navy); line-height: 1.2; }
+  .steps { display: flex; gap: 6px; margin: 14px 0 18px; flex-wrap: wrap; }
+  .steps span { font-size: 12.5px; font-weight: 700; color: var(--faint); padding: 6px 11px; border-radius: 99px; background: #fff; border: 1px solid var(--line); }
+  .steps span.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .steps span.dn { background: var(--ok-soft); color: var(--ok); border-color: var(--ok-soft); }
+  .vopt { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: center; border: 1.5px solid var(--line); border-radius: 14px; padding: 13px 15px; background: #fff; text-align: left; width: 100%; }
+  .vopt .rd { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--line-2); }
+  .vopt.on { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(47,69,168,.12); }
+  .vopt.on .rd { border-color: var(--blue); background: var(--blue); box-shadow: inset 0 0 0 3px #fff; }
+  .vopt:disabled { opacity: .45; }
+  .vopt b { display: block; font-size: 15px; }
+  .vopt small { color: var(--faint); font-size: 13px; }
+  .vopt .pr { text-align: right; font-weight: 700; color: var(--blue); }
+  .sumbox { position: sticky; top: 64px; }
+  .sumbox .row { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; font-size: 14px; }
+  .sumbox .row span:last-child { text-align: right; font-weight: 600; }
+  .sumbox .tot { border-top: 1px dashed var(--line-2); margin-top: 8px; padding-top: 12px; font-weight: 700; }
+  .sumbox .tot b { font-size: 22px; color: var(--blue); }
+  .copybox { background: #f7f8fb; border: 1px solid var(--line); border-radius: 12px; padding: 14px; font: 500 13.5px/1.6 ui-monospace, "Cascadia Mono", Menlo, monospace; white-space: pre-wrap; }
+
+  /* ===== B: Aplikasi operasional ===== */
+  .app { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: calc(100vh - 41px); }
+  .sb { background: var(--navy); color: #fff; position: sticky; top: 41px; height: calc(100vh - 41px); display: flex; flex-direction: column; padding: 16px 12px; overflow-y: auto; }
+  .sb .logo { color: #fff; padding: 0 6px 16px; font-size: 16px; }
+  .sb .logo small { color: rgba(255,255,255,.55); }
+  .sb .grp { font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.42); padding: 12px 10px 6px; }
+  .sb a.it { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; font-size: 14px; font-weight: 500; color: rgba(255,255,255,.75); }
+  .sb a.it:hover { background: rgba(255,255,255,.06); color: #fff; }
+  .sb a.it.on { background: rgba(255,255,255,.13); color: #fff; font-weight: 700; }
+  .sb a.it .n { margin-left: auto; background: var(--gold-2); color: var(--navy); font-size: 11px; font-weight: 900; border-radius: 99px; padding: 0 7px; }
+  .sb a.it .pv { margin-left: auto; font-size: 10px; font-weight: 700; color: rgba(255,255,255,.5); border: 1px solid rgba(255,255,255,.2); border-radius: 5px; padding: 0 5px; }
+  .sb .me { margin-top: auto; border-top: 1px solid rgba(255,255,255,.12); padding: 14px 6px 0; display: flex; align-items: center; gap: 10px; }
+  .sb .me b { display: block; font-size: 13.5px; }
+  .sb .me small { color: rgba(255,255,255,.55); font-size: 12px; }
+  .av { width: 34px; height: 34px; border-radius: 50%; display: inline-grid; place-items: center; font-size: 12px; font-weight: 700; color: #fff; flex: none; background: var(--blue-2); }
+  .main { min-width: 0; }
+  .topbar { position: sticky; top: 41px; z-index: 15; height: 58px; background: rgba(244,245,249,.94); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 12px; padding: 0 22px; }
+  .topbar .menu { display: none; }
+  .crumb { font-size: 13.5px; color: var(--faint); white-space: nowrap; }
+  .crumb b { color: var(--ink); }
+  .search { flex: 1; max-width: 360px; margin-left: auto; display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--line); border-radius: 11px; padding: 7px 11px; color: var(--faint); font-size: 13.5px; }
+  .search input { border: 0; outline: 0; background: none; flex: 1; min-width: 0; }
+  .icbtn { width: 38px; height: 38px; border-radius: 11px; background: #fff; border: 1px solid var(--line); display: grid; place-items: center; color: var(--ink-2); position: relative; flex: none; }
+  .icbtn .dot { position: absolute; top: 8px; right: 9px; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); border: 2px solid #fff; }
+  .content { padding: 22px; max-width: 1320px; }
+  .ph { display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
+  .ph h1 { font-size: 24px; letter-spacing: -.03em; line-height: 1.2; color: var(--navy); }
+  .ph p { color: var(--faint); font-size: 14px; margin-top: 2px; max-width: 46em; }
+  .stat { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 15px 16px; }
+  .stat small { display: block; color: var(--faint); font-size: 12.5px; font-weight: 600; }
+  .stat b { display: block; font-size: 22px; color: var(--navy); letter-spacing: -.03em; margin-top: 2px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+  .stat em { display: block; font-style: normal; font-size: 12px; color: var(--faint); margin-top: 2px; }
+  .seg { display: inline-flex; background: #fff; border: 1px solid var(--line); border-radius: 11px; padding: 3px; gap: 2px; }
+  .seg button { padding: 6px 12px; border-radius: 8px; font-size: 13px; font-weight: 700; color: var(--ink-2); }
+  .seg button.on { background: var(--navy); color: #fff; }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .filters select, .filters input { border: 1px solid var(--line-2); border-radius: 10px; padding: 7px 10px; background: #fff; font-size: 13.5px; font-weight: 600; }
+  .alert { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .alert:last-child { border-bottom: 0; }
+  .alert i { width: 8px; height: 8px; border-radius: 50%; margin-top: 7px; flex: none; background: var(--gold); }
+  .alert i.r { background: var(--red); }
+  .alert i.b { background: var(--blue); }
+  .bars { display: flex; align-items: flex-end; gap: 10px; height: 150px; padding-top: 8px; }
+  .bars div { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
+  .bars i { width: 100%; max-width: 36px; border-radius: 7px 7px 3px 3px; background: var(--soft); display: block; min-height: 3px; }
+  .bars i.on { background: var(--blue); }
+  .bars small { font-size: 11.5px; color: var(--faint); }
+  .bars em { font-style: normal; font-size: 11px; font-weight: 700; color: var(--navy); }
+  .hbar { display: grid; grid-template-columns: 160px minmax(0, 1fr) 110px; gap: 12px; align-items: center; font-size: 13.5px; padding: 6px 0; }
+  .hbar > span { height: 9px; border-radius: 99px; background: var(--soft); overflow: hidden; }
+  .hbar > span i { display: block; height: 100%; background: var(--blue); border-radius: 99px; }
+  .hbar small { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .vcard { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px; display: grid; gap: 10px; align-content: start; }
+  .vcard .top { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+  .vcard h3 { font-size: 16px; }
+  .vcard .sched { display: grid; gap: 5px; font-size: 13px; border-top: 1px solid var(--line); padding-top: 9px; }
+  .vcard .sched div { display: flex; justify-content: space-between; gap: 10px; }
+
+  /* Kalender */
+  .cal { background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow-x: auto; }
+  .cal .grid-c { min-width: 860px; display: grid; grid-template-columns: 150px minmax(0, 1fr); }
+  .cal .hrs { display: grid; grid-template-columns: repeat(17, 1fr); border-bottom: 1px solid var(--line); background: #fafbfd; }
+  .cal .hrs span { font-size: 11px; color: var(--faint); padding: 8px 0 8px 4px; border-left: 1px solid var(--line); }
+  .cal .rl { padding: 12px 14px; border-bottom: 1px solid var(--line); font-size: 13.5px; font-weight: 700; display: flex; flex-direction: column; justify-content: center; }
+  .cal .rl small { font-weight: 500; color: var(--faint); font-size: 12px; }
+  .cal .lane { position: relative; border-bottom: 1px solid var(--line); min-height: 58px; background-image: repeating-linear-gradient(90deg, transparent 0, transparent calc(100% / 17 - 1px), var(--line) calc(100% / 17 - 1px), var(--line) calc(100% / 17)); }
+  .cal .ev { position: absolute; top: 8px; bottom: 8px; border-radius: 9px; padding: 4px 8px; font-size: 11.5px; line-height: 1.25; overflow: hidden; text-align: left; border: 1px solid transparent; }
+  .cal .ev b { display: block; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cal .ev span { white-space: nowrap; }
+  .cal .ev.mt { background: repeating-linear-gradient(135deg, #fbece8 0 8px, #f6dcd4 8px 16px); color: var(--red); cursor: default; }
+  .cal .corner { border-bottom: 1px solid var(--line); background: #fafbfd; }
+
+  /* Drawer dan dialog */
+  .overlay { position: fixed; inset: 0; z-index: 60; background: rgba(18,23,48,.45); }
+  .drawer { position: fixed; z-index: 61; top: 0; right: 0; bottom: 0; width: min(560px, 100%); background: #fff; box-shadow: -20px 0 60px -20px rgba(0,0,0,.35); display: flex; flex-direction: column; }
+  .drawer .dh { padding: 18px 20px 0; border-bottom: 1px solid var(--line); }
+  .drawer .dh .row-flex { justify-content: space-between; }
+  .drawer .dh h2 { font-size: 20px; letter-spacing: -.02em; }
+  .tabs { display: flex; gap: 2px; margin-top: 12px; overflow-x: auto; }
+  .tabs button { padding: 10px 12px; font-size: 13.5px; font-weight: 700; color: var(--faint); border-bottom: 2px solid transparent; white-space: nowrap; }
+  .tabs button.on { color: var(--blue); border-color: var(--blue); }
+  .drawer .db { padding: 18px 20px 24px; overflow-y: auto; flex: 1; display: grid; gap: 16px; align-content: start; }
+  .drawer .df { padding: 14px 20px; border-top: 1px solid var(--line); display: flex; gap: 8px; flex-wrap: wrap; }
+  .modal { position: fixed; inset: 0; z-index: 70; background: rgba(18,23,48,.5); display: grid; place-items: center; padding: 16px; }
+  .modal .box { background: #fff; border-radius: 20px; padding: 20px; width: 100%; max-width: 560px; max-height: calc(100vh - 32px); overflow-y: auto; box-shadow: 0 30px 80px -20px rgba(0,0,0,.45); display: grid; gap: 14px; }
+  .modal .box.sm { max-width: 420px; }
+  .modal h2 { font-size: 19px; letter-spacing: -.02em; }
+  .log li { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 10px; font-size: 13.5px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+  .log li:last-child { border-bottom: 0; }
+  .log small { color: var(--faint); font-variant-numeric: tabular-nums; }
+  .conf { display: grid; gap: 6px; }
+  .conf li { font-size: 13.5px; color: #8e3d29; background: var(--red-soft); border-radius: 10px; padding: 8px 10px; }
+  .conf li.okc { color: #1f5c3f; background: var(--ok-soft); }
+
+  /* Portal driver */
+  .driver-pg { min-height: calc(100vh - 41px); background: #0d1230; padding: 22px 14px 60px; display: grid; place-items: start center; }
+  .phone { width: 100%; max-width: 400px; background: var(--bg); border-radius: 30px; overflow: hidden; box-shadow: 0 40px 80px -30px rgba(0,0,0,.6); border: 8px solid #05081a; }
+  .phone .hd { background: var(--navy); color: #fff; padding: 18px 18px 16px; }
+  .phone .hd small { opacity: .65; font-size: 12.5px; }
+  .phone .hd h2 { font-size: 22px; letter-spacing: -.02em; }
+  .phone .bd { padding: 14px; display: grid; gap: 12px; }
+  .job { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 16px; display: grid; gap: 10px; }
+  .job .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .job .top b { font-size: 20px; color: var(--navy); letter-spacing: -.02em; }
+  .job h3 { font-size: 15.5px; }
+  .job .kv { grid-template-columns: 96px minmax(0, 1fr); font-size: 13.5px; }
+
+  /* Portal mitra dan pelanggan */
+  .pt { max-width: 1120px; margin: 0 auto; padding: 24px 24px 80px; }
+  .pt-head { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
+  .ptabs { display: flex; gap: 4px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 4px; flex-wrap: wrap; margin-bottom: 18px; }
+  .ptabs a { padding: 7px 13px; border-radius: 9px; font-weight: 700; font-size: 13.5px; color: var(--ink-2); }
+  .ptabs a.on { background: var(--navy); color: #fff; }
+  .tl { display: grid; }
+  .tl li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; position: relative; padding-bottom: 18px; }
+  .tl li:not(:last-child)::before { content: ""; position: absolute; left: 14px; top: 28px; bottom: 0; width: 2px; background: var(--line-2); }
+  .tl li.dn:not(:last-child)::before { background: var(--blue); }
+  .tl .d { width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--line-2); background: #fff; display: grid; place-items: center; color: #fff; }
+  .tl li.dn .d { background: var(--blue); border-color: var(--blue); }
+  .tl li.now .d { box-shadow: 0 0 0 5px var(--gold-soft); }
+  .tl .d svg { width: 15px; height: 15px; }
+  .tl b { display: block; font-size: 15px; }
+  .tl small { color: var(--faint); font-size: 13px; }
+
+  .toast { position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 20px); background: var(--ink); color: #fff; border-radius: 12px; padding: 11px 16px; font-size: 14px; opacity: 0; pointer-events: none; transition: .25s; z-index: 90; max-width: calc(100% - 32px); display: flex; gap: 8px; align-items: center; }
+  .toast svg { color: var(--gold-2); }
+  .toast.on { opacity: 1; transform: translate(-50%, 0); }
+  .scrim { display: none; }
+  .pvlabel { font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); border: 1px solid var(--line-2); border-radius: 5px; padding: 1px 6px; vertical-align: 2px; }
+
+  @media (max-width: 1100px) {
+    .g5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 960px) {
+    .snav nav { display: none; }
+    .hero .wrap { grid-template-columns: minmax(0, 1fr); }
+    .photo { aspect-ratio: 16 / 9; }
+    .qbook { grid-template-columns: 1fr 1fr; }
+    .trust { grid-template-columns: 1fr 1fr; }
+    .trust div:nth-child(3) { padding-left: 0; border-left: 0; }
+    .how { grid-template-columns: 1fr 1fr; }
+    .g3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .bk { grid-template-columns: minmax(0, 1fr); }
+    .sumbox { position: static; }
+    .partner { grid-template-columns: minmax(0, 1fr); }
+    .sfoot .wrap { grid-template-columns: 1fr 1fr; }
+    .app { grid-template-columns: minmax(0, 1fr); }
+    .sb { position: fixed; z-index: 50; left: 0; top: 0; height: 100vh; width: 260px; transform: translateX(-100%); transition: transform .25s; }
+    .app.open .sb { transform: none; }
+    .app.open .scrim { display: block; position: fixed; inset: 0; z-index: 45; background: rgba(18,23,48,.4); }
+    .topbar { padding: 0 12px; }
+    .topbar .menu { display: grid; }
+    .search { display: none; }
+    .crumb { margin-right: auto; overflow: hidden; text-overflow: ellipsis; }
+    .content { padding: 16px 12px; }
+    .cbar .in { grid-template-columns: minmax(0, 1fr); }
+    .demobar { position: static; }
+    .topbar { top: 0; }
+    .sumbox { top: 0; }
+  }
+  @media (max-width: 640px) {
+    .wrap { padding: 0 16px; }
+    .demobar .dar span, .demobar .r a span { display: none; }
+    .hero { padding: 40px 0 96px; }
+    .qbook { grid-template-columns: minmax(0, 1fr); margin-top: -70px; }
+    .trust, .how { grid-template-columns: minmax(0, 1fr); }
+    .trust div, .trust div + div { padding: 16px 0 0; border-left: 0; }
+    .g2, .g3, .g4 { grid-template-columns: minmax(0, 1fr); }
+    .g5 { grid-template-columns: 1fr 1fr; }
+    .sfoot .wrap { grid-template-columns: minmax(0, 1fr); }
+    .bk { padding: 22px 16px 80px; }
+    .kv { grid-template-columns: 110px minmax(0, 1fr); }
+    .hbar { grid-template-columns: 100px minmax(0, 1fr) 84px; font-size: 12.5px; }
+    .pt { padding: 18px 14px 70px; }
+    .content .g4, .content .g5 { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .stat b { font-size: 19px; }
+  }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<div id="layer"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ============ Konfigurasi dan data simulasi (semua fiktif) ============ */
+const DEMO_DATE = "2026-12-15";
+const ROUTES = [
+  { id: "jed-mak", t: "Bandara Jeddah → Makkah", from: "Bandara Jeddah", to: "Makkah", cat: "Airport transfer", dur: 90 },
+  { id: "mak-jed", t: "Makkah → Bandara Jeddah", from: "Makkah", to: "Bandara Jeddah", cat: "Airport transfer", dur: 90 },
+  { id: "mak-mad", t: "Makkah → Madinah", from: "Makkah", to: "Madinah", cat: "Antar kota", dur: 300 },
+  { id: "zmak", t: "Ziarah Makkah", from: "Hotel di Makkah", to: "Hotel di Makkah", cat: "Ziarah", dur: 240 },
+  { id: "zmad", t: "Ziarah Madinah", from: "Hotel di Madinah", to: "Hotel di Madinah", cat: "Ziarah", dur: 240 }
+];
+const TYPES = [
+  { id: "staria", t: "Hyundai Staria", cap: 7, bag: 6, f: 1, fac: "AC, kursi captain, colokan USB" },
+  { id: "hiace", t: "Toyota Hiace", cap: 12, bag: 10, f: 1.5, fac: "AC, bagasi belakang luas" },
+  { id: "gmc", t: "GMC Yukon", cap: 6, bag: 5, f: 1.8, fac: "AC, kabin premium, cocok keluarga" }
+];
+const PARTNER_FACTOR = 0.9;
+const LS_KEY = "abdanpro-demo-v2";
+
+function seed() {
+  return {
+    rates: { "jed-mak": 250, "mak-jed": 250, "mak-mad": 550, "zmak": 200, "zmad": 200 },
+    vehicles: [
+      { id: "V1", type: "staria", plate: "DEMO-101" }, { id: "V2", type: "hiace", plate: "DEMO-102" },
+      { id: "V3", type: "hiace", plate: "DEMO-103" }, { id: "V4", type: "gmc", plate: "DEMO-104" }
+    ],
+    drivers: [{ id: "D1", n: "Ahmad", ph: "+966 5X XXX 0001" }, { id: "D2", n: "Yusuf", ph: "+966 5X XXX 0002" }, { id: "D3", n: "Khalid", ph: "+966 5X XXX 0003" }],
+    partners: [{ id: "P1", n: "Al Hikmah Travel", city: "Jakarta", pic: "Bu Laila" }, { id: "P2", n: "Safar Travel", city: "Surabaya", pic: "Pak Fikri" }],
+    maint: [{ id: "M1", veh: "V3", date: DEMO_DATE, start: "14:00", end: "18:00", note: "Servis berkala dan ganti oli", cost: 0 }],
+    bookings: [
+      bk("TRP-001", "Al Hikmah Travel", "P1", "Mitra", "jed-mak", "hiace", 10, "08:00", 450, "V2", "D1", "Berlangsung", "Terminal Haji Bandara Jeddah", "Hotel rombongan, Makkah", "SV 3304"),
+      bk("TRP-002", "Keluarga Abdullah", "", "WhatsApp", "mak-mad", "staria", 6, "13:00", 550, "V1", "D2", "Ditugaskan", "Hotel di Makkah", "Hotel di Madinah", ""),
+      bk("TRP-003", "Safar Travel", "P2", "Mitra", "zmad", "hiace", 9, "06:30", 300, "V3", "D3", "Selesai", "Hotel di Madinah", "Hotel di Madinah", ""),
+      bk("TRP-004", "Jamaah Mandiri", "", "Website", "jed-mak", "gmc", 4, "16:00", 450, "", "", "Menunggu", "Bandara Jeddah", "Hotel di Makkah", "GA 980")
+    ],
+    payments: [
+      { id: "PAY-1", bk: "TRP-001", amt: 450, method: "Transfer", note: "Lunas" },
+      { id: "PAY-2", bk: "TRP-002", amt: 275, method: "Tunai", note: "DP 50%" },
+      { id: "PAY-3", bk: "TRP-003", amt: 300, method: "Transfer", note: "Lunas" }
+    ],
+    expenses: [{ id: "EXP-1", bk: "TRP-003", amt: 170, note: "BBM, parkir, uang jalan driver" }],
+    faq: [
+      { q: "Bagaimana jika pesawat terlambat?", a: "Admin memantau nomor penerbangan dan menyesuaikan jam jemput.", on: true },
+      { q: "Apakah harga di website sudah final?", a: "Harga di website adalah estimasi. Harga final dikonfirmasi admin setelah booking ditinjau.", on: true },
+      { q: "Bisa bayar dalam Rupiah?", a: "Kebijakan pembayaran dikonfirmasi saat discovery bersama AbdanPro.", on: true }
+    ],
+    seq: 5, focus: "", cmsLog: [],
+    log: [{ at: "07:58", t: "TRP-001 dimulai oleh driver Ahmad" }, { at: "10:45", t: "TRP-003 diselesaikan, biaya aktual SAR 170" }]
+  };
+  function bk(id, cust, partner, src, route, type, pax, time, price, veh, drv, status, pickup, drop, flight) {
+    return { id, cust, partner, src, route, type, pax, bag: Math.min(pax, 8), date: DEMO_DATE, time, price, veh, drv, status, pickup, drop, flight, phone: "+62 8XX XXXX XXXX", note: "", log: [{ at: "14 Des", t: "Booking dibuat dari " + src }].concat(status !== "Menunggu" ? [{ at: "14 Des", t: "Dikonfirmasi admin" }] : []).concat(drv ? [{ at: "14 Des", t: "Ditugaskan: " + veh + " / driver " + drv }] : []) };
+  }
+}
+let DB;
+function load() { try { const s = localStorage.getItem(LS_KEY); DB = s ? JSON.parse(s) : seed(); } catch (e) { DB = seed(); } }
+function save() { try { localStorage.setItem(LS_KEY, JSON.stringify(DB)); } catch (e) {} }
+load();
+
+/* ============ Aturan bisnis ============ */
+const R = id => ROUTES.find(x => x.id === id);
+const T = id => TYPES.find(x => x.id === id);
+const V = id => DB.vehicles.find(x => x.id === id);
+const Dr = id => DB.drivers.find(x => x.id === id);
+const P = id => DB.partners.find(x => x.id === id);
+const B = id => DB.bookings.find(x => x.id === id);
+const publicPrice = (route, type) => Math.round(DB.rates[route] * T(type).f);
+const partnerPrice = (route, type) => Math.round(publicPrice(route, type) * PARTNER_FACTOR);
+const sar = n => "SAR " + Math.round(n).toLocaleString("id-ID");
+const rp = n => "Rp " + Math.round(n).toLocaleString("id-ID");
+const mins = t => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
+const hhmm = m => String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
+const endOf = b => mins(b.time) + R(b.route).dur;
+const paid = b => DB.payments.filter(p => p.bk === b.id).reduce((s, p) => s + p.amt, 0);
+const cost = b => DB.expenses.filter(e => e.bk === b.id).reduce((s, e) => s + e.amt, 0);
+const remain = b => b.status === "Dibatalkan" ? 0 : Math.max(0, b.price - paid(b));
+const payStatus = b => { const p = paid(b); return p >= b.price ? ["Lunas", "p-lunas"] : p > 0 ? ["DP/Sebagian", "p-dp"] : ["Belum bayar", "p-belum"]; };
+const live = b => b.status !== "Dibatalkan";
+const dateLabel = d => new Date(d + "T00:00").toLocaleDateString("id-ID", { weekday: "short", day: "numeric", month: "short" });
+const ORDER = ["Menunggu", "Dikonfirmasi", "Ditugaskan", "Berlangsung", "Selesai"];
+
+function conflicts(b, vehId, drvId) {
+  const out = [], s = mins(b.time), e = endOf(b);
+  DB.bookings.forEach(o => {
+    if (o.id === b.id || !live(o) || o.date !== b.date) return;
+    const os = mins(o.time), oe = endOf(o);
+    if (s < oe && os < e) {
+      if (vehId && o.veh === vehId) out.push("Kendaraan " + V(vehId).plate + " sudah dipakai " + o.id + " (" + o.time + " sampai " + hhmm(oe) + ")");
+      if (drvId && o.drv === drvId) out.push("Driver " + Dr(drvId).n + " sudah bertugas di " + o.id + " (" + o.time + " sampai " + hhmm(oe) + ")");
+    }
+  });
+  if (vehId) DB.maint.forEach(m => { if (m.veh === vehId && m.date === b.date && s < mins(m.end) && mins(m.start) < e) out.push("Kendaraan " + V(vehId).plate + " dijadwalkan maintenance " + m.start + " sampai " + m.end); });
+  if (vehId && T(V(vehId).type).cap < b.pax) out.push("Kapasitas " + T(V(vehId).type).t + " (" + T(V(vehId).type).cap + " orang) kurang dari " + b.pax + " penumpang");
+  return out;
+}
+function vehStatus(v, date) {
+  const now = DB.bookings.filter(b => b.veh === v.id && b.date === date && live(b));
+  if (DB.maint.some(m => m.veh === v.id && m.date === date)) return now.some(b => b.status === "Berlangsung") ? "Dalam perjalanan" : "Maintenance";
+  if (now.some(b => b.status === "Berlangsung")) return "Dalam perjalanan";
+  if (now.some(b => b.status === "Ditugaskan")) return "Ditugaskan";
+  return "Tersedia";
+}
+const VST = { "Tersedia": "p-lunas", "Ditugaskan": "s-Ditugaskan", "Dalam perjalanan": "s-Berlangsung", "Maintenance": "p-belum" };
+function addLog(b, t) { const now = new Date(); b.log.push({ at: "15 Des " + hhmm(now.getHours() * 60 + now.getMinutes()), t }); DB.log.unshift({ at: hhmm(now.getHours() * 60 + now.getMinutes()), t: b.id + ": " + t }); }
+function totals(list) {
+  const L = (list || DB.bookings).filter(live);
+  const value = L.reduce((s, b) => s + b.price, 0);
+  const cash = L.reduce((s, b) => s + paid(b), 0);
+  const exp = L.reduce((s, b) => s + cost(b), 0);
+  const done = L.filter(b => b.status === "Selesai");
+  const margin = done.reduce((s, b) => s + b.price - cost(b), 0);
+  const doneVal = done.reduce((s, b) => s + b.price, 0);
+  return { value, cash, ar: value - cash, exp, margin, mpct: doneVal ? Math.round(margin / doneVal * 100) : 0, count: L.length };
+}
+
+/* ============ Ikon ============ */
+const I = d => '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>';
+const ic = {
+  home: I('<path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'),
+  list: I('<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>'),
+  route: I('<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/>'),
+  cal: I('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'),
+  car: I('<path d="M3 13l2-6h14l2 6v5h-3m-12 0H3v-5z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>'),
+  user: I('<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>'),
+  users: I('<circle cx="9" cy="8" r="4"/><path d="M2 21c1-4 3.5-6 7-6s6 2 7 6M16 4a4 4 0 0 1 0 8M22 21c-.5-3-2-5-4-5.6"/>'),
+  agent: I('<path d="M3 21V8l9-5 9 5v13"/><path d="M9 21v-6h6v6"/>'),
+  card: I('<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>'),
+  chart: I('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'),
+  wrench: I('<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>'),
+  gear: I('<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>'),
+  phone: I('<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>'),
+  check: I('<path d="m5 12 5 5 9-10"/>'),
+  bell: I('<path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/>'),
+  search: I('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'),
+  menu: I('<path d="M4 6h16M4 12h16M4 18h16"/>'),
+  plus: I('<path d="M12 5v14M5 12h14"/>'),
+  copy: I('<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>'),
+  pax: I('<circle cx="12" cy="7" r="3"/><path d="M6 21v-2a6 6 0 0 1 12 0v2"/>'),
+  bag: I('<rect x="5" y="7" width="14" height="13" rx="2"/><path d="M9 7V4h6v3"/>'),
+  doc: I('<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/>'),
+  globe: I('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>')
+};
+const MARK = '<span class="mk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14l2-5h14l2 5v3h-2m-14 0H3v-3z"/><circle cx="7" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6"/><path d="M8 9l1.5-3h5L16 9"/></svg></span>';
+const LOGO = '<span class="logo">' + MARK + '<span>AbdanPro<small>Transport Umroh</small></span></span>';
+const VAN = '<svg viewBox="0 0 150 70" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 50V30l14-16h82l22 16h8v20h-14M44 50H12"/><circle cx="32" cy="52" r="9"/><circle cx="112" cy="52" r="9"/><path d="M30 26h36V16M72 16v10h40"/></svg>';
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const st = s => '<span class="pill s-' + s + '">' + s + '</span>';
+const ps = b => { const p = payStatus(b); return '<span class="pill ' + p[1] + '">' + p[0] + '</span>'; };
+const av = n => '<span class="av">' + esc(n.split(" ").map(w => w[0]).slice(0, 2).join("")) + '</span>';
+function toast(m) { const t = document.getElementById("toast"); t.innerHTML = ic.check + "<span>" + esc(m) + "</span>"; t.classList.add("on"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("on"), 2800); }
+
+/* ============ Keadaan tampilan ============ */
+const UI = {
+  q: { route: "jed-mak", date: DEMO_DATE, pax: 4 },
+  bf: null, step: 1, errs: {}, sent: null,
+  svcCat: "Semua", fleetCap: 0,
+  resQ: "", resSt: "Semua", resSrc: "Semua",
+  calDate: DEMO_DATE, calDrv: "", calView: "day",
+  finTab: "invoice", drawer: null, dtab: "overview", modal: null,
+  driver: "D1", ptab: "", lookup: ""
+};
+function newBF(pre) {
+  return Object.assign({ route: UI.q.route, date: UI.q.date, time: "09:00", pax: +UI.q.pax || 1, bag: +UI.q.pax || 1, type: "", name: "", phone: "", pickup: "", drop: "", flight: "", note: "" }, pre || {});
+}
+
+/* ============ A: Website pemasaran ============ */
+function siteNav(pkg) {
+  return `<header class="snav"><div class="wrap">
+    <a href="#/${pkg}${pkg === "c" ? "/customer" : ""}">${LOGO}</a>
+    <nav aria-label="Navigasi website"><button data-scroll="layanan">Layanan</button><button data-scroll="armada">Armada</button><button data-scroll="rute">Rute & Tarif</button><button data-scroll="mitra">Partnership</button><button data-scroll="tentang">Tentang</button><button data-scroll="kontak">Kontak</button></nav>
+    <a class="btn" href="${bookHref(pkg)}">Booking</a>
+  </div></header>`;
+}
+const bookHref = pkg => pkg === "c" ? "#/c/customer/booking" : "#/a/booking";
+function site(pkg) {
+  const q = UI.q, routeEst = TYPES.map(t => ({ t, p: publicPrice(q.route, t.id), ok: t.cap >= q.pax }));
+  const fit = routeEst.filter(x => x.ok);
+  const cats = ["Semua", "Airport transfer", "Antar kota", "Ziarah", "Private trip"];
+  const svcs = [
+    ["Airport transfer", "Jemput dan antar bandara", "Penjemputan di Bandara Jeddah dan Madinah, menyesuaikan jadwal pesawat."],
+    ["Antar kota", "Makkah ke Madinah", "Perjalanan antar kota untuk keluarga dan rombongan."],
+    ["Ziarah", "Ziarah Makkah dan Madinah", "Kunjungan ke tempat bersejarah bersama driver yang paham rute."],
+    ["Private trip", "Thaif, AlUla, dan lainnya", "Perjalanan sesuai permintaan. Rute dan harga dikonfirmasi admin."]
+  ].filter(s => UI.svcCat === "Semua" || s[0] === UI.svcCat);
+  return siteNav(pkg) + `
+  <section class="hero"><div class="wrap">
+    <div>
+      <p class="cap">Transportasi jamaah di Tanah Suci</p>
+      <h1>Perjalanan umroh lebih tenang, <em>dari bandara sampai ziarah.</em></h1>
+      <p class="lead">AbdanPro melayani antar-jemput bandara, perjalanan antar kota, dan ziarah untuk jamaah mandiri, keluarga, dan biro travel.</p>
+      <div class="acts"><a class="btn gold" href="${bookHref(pkg)}">Ajukan booking</a><button class="btn ghost" data-scroll="rute">Lihat rute dan tarif</button></div>
+    </div>
+    <div class="photo" role="img" aria-label="Ilustrasi kendaraan di jalan gurun">
+      <svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice"><circle cx="380" cy="110" r="46" fill="#fbe3a6" opacity=".9"/><path d="M0 250 Q120 210 250 240 T500 230 V400 H0z" fill="#b8663f" opacity=".75"/><path d="M0 290 Q140 260 300 285 T500 280 V400 H0z" fill="#8a4f39"/><path d="M180 400 L245 280 L262 280 L330 400z" fill="#3c3333"/><path d="M252 300v14M250 330v18M248 365v22" stroke="#f3d27a" stroke-width="4"/><g transform="translate(120 300)" fill="#f5f6fb"><rect x="0" y="0" width="150" height="54" rx="12"/><rect x="104" y="-14" width="40" height="30" rx="8" fill="#dfe4f6"/><rect x="12" y="10" width="26" height="18" rx="4" fill="#9fb0e6"/><rect x="44" y="10" width="26" height="18" rx="4" fill="#9fb0e6"/><rect x="76" y="10" width="26" height="18" rx="4" fill="#9fb0e6"/><circle cx="32" cy="56" r="12" fill="#1b1f2e"/><circle cx="120" cy="56" r="12" fill="#1b1f2e"/></g></svg>
+      <span class="lbl">Ilustrasi · foto armada asli menyusul</span>
+    </div>
+  </div></section>
+  <div class="wrap">
+    <form class="qbook" data-form="quick" aria-label="Cek harga cepat">
+      <label class="field">Rute (asal → tujuan)<select data-q="route">${ROUTES.map(r => `<option value="${r.id}" ${q.route === r.id ? "selected" : ""}>${r.t}</option>`).join("")}</select></label>
+      <label class="field">Tanggal<input type="date" data-q="date" value="${q.date}" min="${DEMO_DATE}"></label>
+      <label class="field">Penumpang<input type="number" min="1" max="30" data-q="pax" value="${q.pax}"></label>
+      <a class="btn" href="${bookHref(pkg)}" data-act="startBooking">Cek harga</a>
+      <div class="est">${fit.length ? `<span class="muted">Estimasi mulai</span><b>${sar(Math.min(...fit.map(x => x.p)))}</b><span class="muted">dengan ${fit.sort((a, b) => a.p - b.p)[0].t.t}. Harga final dikonfirmasi admin.</span>` : `<span class="err">Penumpang melebihi kapasitas kendaraan terbesar (12 orang). Pisahkan menjadi dua booking atau hubungi admin.</span>`}</div>
+    </form>
+  </div>
+
+  <section class="sec" id="tentang"><div class="wrap">
+    <div class="sec-h"><div><p class="cap">Kenapa AbdanPro</p><h2>Fokus pada hal yang paling dicemaskan jamaah</h2></div></div>
+    <div class="trust">
+      <div><b>Jadwal mengikuti penerbangan</b><p>Jam jemput disesuaikan dengan nomor penerbangan yang dicantumkan saat booking.</p></div>
+      <div><b>Harga jelas sebelum berangkat</b><p>Estimasi tampil di website, harga final dikonfirmasi admin sebelum perjalanan.</p></div>
+      <div><b>Untuk jamaah dan travel</b><p>Melayani jamaah mandiri, keluarga, sampai rombongan biro travel.</p></div>
+      <div><b>Komunikasi berbahasa Indonesia</b><p>Admin dan driver bisa diajak berkomunikasi dalam bahasa Indonesia.</p></div>
+    </div>
+  </div></section>
+
+  <section class="sec" id="layanan"><div class="wrap">
+    <div class="sec-h"><div><p class="cap">Layanan</p><h2>Pilih jenis perjalanan</h2></div></div>
+    <div class="chips">${cats.map(c => `<button class="${UI.svcCat === c ? "on" : ""}" data-svc="${c}">${c}</button>`).join("")}</div>
+    <div class="grid g4">${svcs.map(s => `<div class="svc"><span class="k">${s[0]}</span><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join("")}</div>
+  </div></section>
+
+  <section class="sec" id="armada"><div class="wrap">
+    <div class="sec-h"><div><p class="cap">Armada</p><h2>Kendaraan sesuai jumlah rombongan</h2></div>
+      <div class="chips" style="margin:0">${[[0, "Semua"], [6, "Sampai 6 orang"], [7, "7 orang ke atas"], [12, "12 orang"]].map(c => `<button class="${UI.fleetCap === c[0] ? "on" : ""}" data-cap="${c[0]}">${c[1]}</button>`).join("")}</div></div>
+    <div class="grid g3">${TYPES.filter(t => !UI.fleetCap || (UI.fleetCap === 6 ? t.cap <= 6 : t.cap >= UI.fleetCap)).map(t => `<article class="fleet"><div class="pic">${VAN}<small>Foto contoh</small></div><div class="b"><h3>${t.t}</h3>
+      <div class="specs"><span>${ic.pax} ${t.cap} orang</span><span>${ic.bag} ${t.bag} koper</span></div><p class="muted" style="font-size:13.5px">${t.fac}</p>
+      <a class="btn sm ghost" href="${bookHref(pkg)}" data-type="${t.id}">Booking kendaraan ini</a></div></article>`).join("")}</div>
+  </div></section>
+
+  <section class="sec" id="rute"><div class="wrap">
+    <div class="sec-h"><div><p class="cap">Rute & tarif</p><h2>Estimasi harga per kendaraan</h2></div><p>Harga contoh untuk demo, bukan tarif resmi. Harga final mengikuti konfirmasi admin.</p></div>
+    <div class="tbl"><div class="scroll"><table><thead><tr><th>Rute</th><th>Jenis</th>${TYPES.map(t => `<th class="num">${t.t}</th>`).join("")}<th></th></tr></thead><tbody>
+      ${ROUTES.map(r => `<tr><td><b>${r.t}</b></td><td>${r.cat}</td>${TYPES.map(t => `<td class="num">${sar(publicPrice(r.id, t.id))}</td>`).join("")}<td><a class="btn sm ghost" href="${bookHref(pkg)}" data-route="${r.id}">Pesan</a></td></tr>`).join("")}
+    </tbody></table></div></div>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <div class="sec-h"><div><p class="cap">Cara pemesanan</p><h2>Empat langkah, tanpa tanya harga berulang</h2></div></div>
+    <ol class="how"><li><b>Pilih layanan</b><p>Tentukan rute, tanggal, dan jumlah penumpang.</p></li><li><b>Ajukan booking</b><p>Pilih kendaraan dan isi data penjemputan.</p></li><li><b>Konfirmasi admin</b><p>Admin memastikan jadwal, harga final, dan pembayaran.</p></li><li><b>Perjalanan</b><p>Driver menjemput sesuai jadwal yang disepakati.</p></li></ol>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <div class="sec-h"><div><p class="cap">Testimoni</p><h2>Ruang untuk ulasan jamaah</h2></div><p>Bagian ini diisi testimoni asli AbdanPro setelah izin dari jamaah.</p></div>
+    <div class="grid g3">${[1, 2, 3].map(i => `<div class="testi"><span class="pvlabel">Contoh tempat testimoni ${i}</span><p>Kutipan testimoni jamaah tampil di sini, lengkap dengan nama dan kota asal.</p></div>`).join("")}</div>
+  </div></section>
+
+  <section class="sec" id="mitra"><div class="wrap">
+    <div class="partner"><div><p class="cap" style="color:var(--gold-2)">Partnership</p><h2>Untuk biro travel umroh</h2><p>Mitra mendapat tarif khusus, satu tempat untuk mengajukan booking rombongan, dan riwayat tagihan.</p></div>
+    ${pkg === "c" ? '<a class="btn gold" href="#/c/partner">Masuk portal mitra</a>' : '<button class="btn gold" data-act="partnerInfo">Ajukan kerja sama</button>'}</div>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <div class="sec-h"><div><p class="cap">Tanya jawab</p><h2>Sebelum memesan</h2></div></div>
+    <div class="faqs">${DB.faq.filter(f => f.on).map((f, i) => `<details ${i ? "" : "open"}><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("") || '<p class="muted">Belum ada tanya jawab.</p>'}</div>
+  </div></section>
+
+  <footer class="sfoot" id="kontak"><div class="wrap">
+    <div>${LOGO}<p style="margin-top:12px;font-size:14px;max-width:24em">Transportasi jamaah umroh di Arab Saudi.</p></div>
+    <div><h4>Layanan</h4><ul><li>Airport transfer</li><li>Antar kota</li><li>Ziarah</li><li>Private trip</li></ul></div>
+    <div><h4>Perusahaan</h4><ul><li>Tentang</li><li>Partnership</li><li>Instagram @abdanpro.transportumroh</li></ul></div>
+    <div><h4>Kontak</h4><ul><li>Nomor WhatsApp resmi diisi setelah dikonfirmasi</li><li>abdanpro.com</li></ul></div>
+  </div><p class="copy">© 2026 AbdanPro · Halaman demo, data simulasi</p></footer>`;
+}
+
+/* Alur booking 4 langkah */
+function bookingPage(pkg) {
+  if (!UI.bf) UI.bf = newBF();
+  const f = UI.bf, E = UI.errs, r = R(f.route);
+  if (UI.sent) return bookingDone(pkg);
+  const isPartner = false;
+  const price = f.type ? publicPrice(f.route, f.type) : 0;
+  const labels = ["Perjalanan", "Kendaraan", "Data pemesan", "Tinjau"];
+  let body = "";
+  if (UI.step === 1) body = `<div class="card grid" style="gap:14px">
+      <label class="field ${E.route ? "bad" : ""}">Rute<select data-bf="route">${ROUTES.map(x => `<option value="${x.id}" ${f.route === x.id ? "selected" : ""}>${x.t}</option>`).join("")}</select></label>
+      <div class="grid g2"><label class="field ${E.date ? "bad" : ""}">Tanggal jemput<input type="date" data-bf="date" value="${f.date}" min="${DEMO_DATE}">${E.date ? `<span class="err">${E.date}</span>` : ""}</label>
+      <label class="field ${E.time ? "bad" : ""}">Jam jemput (waktu Saudi)<input type="time" data-bf="time" value="${f.time}">${E.time ? `<span class="err">${E.time}</span>` : ""}</label></div>
+      <div class="grid g2"><label class="field ${E.pax ? "bad" : ""}">Jumlah penumpang<input type="number" min="1" data-bf="pax" value="${f.pax}">${E.pax ? `<span class="err">${E.pax}</span>` : ""}</label>
+      <label class="field">Jumlah koper<input type="number" min="0" data-bf="bag" value="${f.bag}"></label></div></div>`;
+  if (UI.step === 2) body = `<div class="grid" style="gap:10px">${TYPES.map(t => { const ok = t.cap >= f.pax && t.bag >= f.bag; return `<button type="button" class="vopt ${f.type === t.id ? "on" : ""}" data-pick="${t.id}" ${ok ? "" : "disabled"}><span class="rd"></span><span><b>${t.t}</b><small>${t.cap} orang · ${t.bag} koper${ok ? "" : " · kapasitas tidak cukup"}</small></span><span class="pr">${sar(publicPrice(f.route, t.id))}</span></button>`; }).join("")}
+      ${E.type ? `<p class="err">${E.type}</p>` : ""}<p class="note blue">Kendaraan yang kapasitasnya kurang dari ${f.pax} penumpang atau ${f.bag} koper tidak bisa dipilih.</p></div>`;
+  if (UI.step === 3) body = `<div class="card grid" style="gap:14px">
+      <div class="grid g2"><label class="field ${E.name ? "bad" : ""}">Nama pemesan<input data-bf="name" value="${esc(f.name)}" autocomplete="name">${E.name ? `<span class="err">${E.name}</span>` : ""}</label>
+      <label class="field ${E.phone ? "bad" : ""}">Nomor WhatsApp<input data-bf="phone" value="${esc(f.phone)}" inputmode="tel" placeholder="+62...">${E.phone ? `<span class="err">${E.phone}</span>` : ""}</label></div>
+      <div class="grid g2"><label class="field ${E.pickup ? "bad" : ""}">Lokasi jemput<input data-bf="pickup" value="${esc(f.pickup)}" placeholder="${r.from}">${E.pickup ? `<span class="err">${E.pickup}</span>` : ""}</label>
+      <label class="field ${E.drop ? "bad" : ""}">Lokasi tujuan<input data-bf="drop" value="${esc(f.drop)}" placeholder="${r.to}">${E.drop ? `<span class="err">${E.drop}</span>` : ""}</label></div>
+      ${r.cat === "Airport transfer" ? `<label class="field ${E.flight ? "bad" : ""}">Nomor penerbangan<input data-bf="flight" value="${esc(f.flight)}" placeholder="Contoh SV 3304">${E.flight ? `<span class="err">${E.flight}</span>` : ""}</label>` : ""}
+      <label class="field">Catatan<textarea data-bf="note">${esc(f.note)}</textarea></label></div>`;
+  if (UI.step === 4) body = `<div class="card"><dl class="kv">${reviewRows(f)}</dl></div><p class="note">${pkg === "c" ? "Booking masuk ke admin AbdanPro dengan status Menunggu Konfirmasi. Ini belum konfirmasi ketersediaan." : "Pengajuan ini belum konfirmasi ketersediaan. Admin AbdanPro akan meninjau dan membalas."}</p>`;
+  return siteNav(pkg) + `<div class="bk"><div>
+    <p class="cap">Booking</p><h1>Ajukan perjalanan</h1>
+    <div class="steps">${labels.map((l, i) => `<span class="${UI.step === i + 1 ? "on" : UI.step > i + 1 ? "dn" : ""}">${i + 1}. ${l}</span>`).join("")}</div>
+    ${body}
+    <div class="row-flex" style="margin-top:16px;justify-content:space-between">
+      ${UI.step > 1 ? '<button class="btn ghost" data-act="bkPrev">Kembali</button>' : `<a class="btn ghost" href="#/${pkg}${pkg === "c" ? "/customer" : ""}">Batal</a>`}
+      ${UI.step < 4 ? '<button class="btn" data-act="bkNext">Lanjut</button>' : `<button class="btn" data-act="bkSubmit">${pkg === "c" ? "Kirim booking" : "Ajukan permintaan"}</button>`}
+    </div></div>
+    <aside class="card sumbox"><p class="cap">Ringkasan</p><h3 style="margin-top:6px;font-size:17px">${r.t}</h3>
+      <div style="margin-top:10px"><div class="row"><span class="muted">Tanggal</span><span>${dateLabel(f.date)}, ${f.time}</span></div><div class="row"><span class="muted">Penumpang</span><span>${f.pax} orang, ${f.bag} koper</span></div><div class="row"><span class="muted">Kendaraan</span><span>${f.type ? T(f.type).t : "Belum dipilih"}</span></div>
+      <div class="row tot"><span>Estimasi</span><b>${price ? sar(price) : "Pilih kendaraan"}</b></div></div>
+      <p class="muted" style="font-size:12.5px;margin-top:8px">Harga mengikuti rute dan kendaraan. Harga final dikonfirmasi admin.</p></aside></div>`;
+}
+function reviewRows(f) {
+  const r = R(f.route);
+  return `<dt>Rute</dt><dd>${r.t}</dd><dt>Jadwal</dt><dd>${dateLabel(f.date)}, ${f.time} waktu Saudi</dd><dt>Penumpang</dt><dd>${f.pax} orang, ${f.bag} koper</dd><dt>Kendaraan</dt><dd>${T(f.type).t}</dd><dt>Pemesan</dt><dd>${esc(f.name)} · ${esc(f.phone)}</dd><dt>Jemput</dt><dd>${esc(f.pickup)}</dd><dt>Tujuan</dt><dd>${esc(f.drop)}</dd>${f.flight ? `<dt>Penerbangan</dt><dd>${esc(f.flight)}</dd>` : ""}${f.note ? `<dt>Catatan</dt><dd>${esc(f.note)}</dd>` : ""}<dt>Estimasi</dt><dd>${sar(publicPrice(f.route, f.type))}</dd>`;
+}
+function validate(step) {
+  const f = UI.bf, E = {};
+  if (step === 1) {
+    if (!f.date || f.date < DEMO_DATE) E.date = "Pilih tanggal mulai " + dateLabel(DEMO_DATE);
+    if (!f.time) E.time = "Isi jam jemput";
+    if (!(f.pax >= 1)) E.pax = "Minimal 1 penumpang";
+    else if (f.pax > 12) E.pax = "Lebih dari 12 orang: pisahkan menjadi beberapa booking atau hubungi admin";
+  }
+  if (step === 2) { if (!f.type) E.type = "Pilih kendaraan"; else if (T(f.type).cap < f.pax) E.type = "Kapasitas kendaraan kurang"; }
+  if (step === 3) {
+    if (!f.name.trim()) E.name = "Nama wajib diisi";
+    if (!/^\+?[0-9 ]{8,}$/.test(f.phone.trim())) E.phone = "Isi nomor WhatsApp yang valid";
+    if (!f.pickup.trim()) E.pickup = "Lokasi jemput wajib diisi";
+    if (!f.drop.trim()) E.drop = "Lokasi tujuan wajib diisi";
+    if (R(f.route).cat === "Airport transfer" && !f.flight.trim()) E.flight = "Nomor penerbangan wajib untuk airport transfer";
+  }
+  UI.errs = E; return !Object.keys(E).length;
+}
+function summaryText(f, id) {
+  const r = R(f.route);
+  return `Pengajuan booking AbdanPro${id ? " " + id : ""}\nRute: ${r.t}\nJadwal: ${dateLabel(f.date)}, ${f.time} waktu Saudi\nPenumpang: ${f.pax} orang, ${f.bag} koper\nKendaraan: ${T(f.type).t}\nNama: ${f.name}\nWhatsApp: ${f.phone}\nJemput: ${f.pickup}\nTujuan: ${f.drop}${f.flight ? "\nPenerbangan: " + f.flight : ""}${f.note ? "\nCatatan: " + f.note : ""}\nEstimasi: ${sar(publicPrice(f.route, f.type))} (harga final dikonfirmasi admin)`;
+}
+function bookingDone(pkg) {
+  const f = UI.sent.f, id = UI.sent.id;
+  return siteNav(pkg) + `<div class="bk" style="grid-template-columns:minmax(0,1fr);max-width:720px">
+    <div class="card grid" style="gap:14px">
+      <p class="cap">${id ? "Booking terkirim" : "Pengajuan siap dikirim"}</p>
+      <h1>${id ? "Booking " + id + " masuk ke admin" : "Ringkasan pengajuan booking"}</h1>
+      <p class="muted">${id ? "Status: Menunggu konfirmasi. Simpan kode ini untuk memantau perjalanan di portal pelanggan." : "Di website asli, ringkasan ini dikirim ke WhatsApp admin AbdanPro. Nomor resmi belum tersedia, jadi tombol kirim di demo ini berupa preview."}</p>
+      <pre class="copybox" id="sumText">${esc(summaryText(f, id))}</pre>
+      <div class="row-flex"><button class="btn" data-act="copySum">${ic.copy} Salin ringkasan</button>
+      ${id ? `<a class="btn ghost" href="#/c/customer/portal">Buka portal pelanggan</a>` : `<button class="btn ghost" data-act="waPreview">Kirim via WhatsApp <span class="pvlabel" style="margin-left:4px">preview</span></button>`}
+      <button class="btn ghost" data-act="bkAgain">Booking lagi</button></div>
+    </div></div>`;
+}
+
+/* CMS sederhana (Paket A) */
+function cms() {
+  return `<div class="content" style="max-width:1100px;margin:0 auto">
+    <div class="ph"><div><p class="cap">CMS website</p><h1>Kelola konten AbdanPro</h1><p>Contoh pengelolaan konten. Login admin, upload foto, SEO, dan analytics tersedia di versi produksi.</p></div><a class="btn ghost" href="#/a">Lihat website</a></div>
+    <div class="grid g2" style="align-items:start">
+      <div class="tbl"><div class="tb"><h3>Tarif dasar per rute (Hyundai Staria)</h3><span class="muted" style="font-size:12.5px">Kendaraan lain mengikuti faktor</span></div>
+        <div class="scroll"><table style="min-width:0"><tbody>${ROUTES.map(r => `<tr><td><b>${r.t}</b><br><small class="muted">${r.cat}</small></td><td class="num"><label class="sr" for="rate-${r.id}">Tarif ${r.t}</label><input id="rate-${r.id}" type="number" min="50" step="10" value="${DB.rates[r.id]}" data-rate="${r.id}" style="width:110px;border:1px solid var(--line-2);border-radius:9px;padding:7px 9px;text-align:right"></td></tr>`).join("")}</tbody></table></div></div>
+      <div class="grid">
+        <div class="card"><h3>Tanya jawab</h3><div class="grid" style="gap:8px;margin-top:10px">${DB.faq.map((f, i) => `<label class="row-flex" style="justify-content:space-between;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px"><span>${esc(f.q)}</span><input type="checkbox" data-faq="${i}" ${f.on ? "checked" : ""} aria-label="Tampilkan pertanyaan"></label>`).join("")}</div></div>
+        <div class="card"><h3>Modul produksi</h3><div class="grid" style="gap:8px;margin-top:10px;font-size:14px">
+          ${["Login admin dan hak akses CMS", "Upload foto armada dan galeri", "Kontak, alamat, dan nomor WhatsApp resmi", "SEO metadata tiap halaman", "Analytics kunjungan dan klik booking"].map(x => `<div class="row-flex" style="justify-content:space-between"><span>${x}</span><span class="pvlabel">preview</span></div>`).join("")}</div></div>
+        <div class="card"><h3>Riwayat perubahan</h3><ul class="log" style="margin-top:6px">${DB.cmsLog.map(l => `<li><small>${l.at}</small><span>${esc(l.t)}</span></li>`).join("") || '<li><small></small><span class="muted">Belum ada perubahan.</span></li>'}</ul></div>
+      </div></div></div>`;
+}
+
+/* ============ B: Sistem operasional ============ */
+const MODS = [
+  ["", "Overview", "home"], ["reservasi", "Reservasi", "list"], ["dispatch", "Trips & Dispatch", "route"], ["kalender", "Kalender", "cal"],
+  ["armada", "Armada", "car"], ["driver", "Driver", "user"], ["pelanggan", "Pelanggan", "users"], ["mitra", "Mitra", "agent"],
+  ["keuangan", "Keuangan", "card"], ["laporan", "Laporan", "chart"], ["maintenance", "Maintenance", "wrench"], ["pengaturan", "Pengaturan", "gear"]
+];
+const OWNER_MODS = ["", "keuangan", "laporan"];
+function shell(base, mod, body, mods) {
+  const list = MODS.filter(m => !mods || mods.includes(m[0]));
+  const pending = DB.bookings.filter(b => b.status === "Menunggu").length;
+  const title = (MODS.find(m => m[0] === mod) || MODS[0])[1];
+  return `<div class="app" id="app">
+    <aside class="sb" aria-label="Menu operasional"><a href="${base}">${LOGO}</a><p class="grp">${mods ? "Owner" : "Operasional"}</p>
+      ${list.map(m => `<a class="it ${mod === m[0] ? "on" : ""}" href="${base}${m[0] ? "/" + m[0] : ""}">${ic[m[2]]}${m[1]}${m[0] === "reservasi" && pending ? `<span class="n" aria-label="${pending} menunggu">${pending}</span>` : ""}${m[0] === "pengaturan" ? '<span class="pv">preview</span>' : ""}</a>`).join("")}
+      ${base === "#/b" ? `<p class="grp">Portal</p><a class="it" href="#/b/portal-driver">${ic.phone}Portal driver</a>` : ""}
+      <div class="me">${av(mods ? "Owner" : "Admin Reservasi")}<div><b>${mods ? "Owner" : "Admin"}</b><small>AbdanPro</small></div></div></aside>
+    <div class="scrim" data-act="closeNav"></div>
+    <div class="main">
+      <div class="topbar"><button class="icbtn menu" data-act="openNav" aria-label="Buka menu">${ic.menu}</button>
+        <span class="crumb">AbdanPro / <b>${title}</b></span>
+        <label class="search">${ic.search}<input placeholder="Cari ID booking atau pelanggan" data-act="gsearch" aria-label="Cari booking"></label>
+        <button class="icbtn" data-act="notif" aria-label="Notifikasi">${ic.bell}${pending ? '<span class="dot"></span>' : ""}</button></div>
+      <div class="content">${body}</div>
+    </div></div>`;
+}
+const M = {};
+M[""] = (base) => {
+  const t = totals(), today = DB.bookings.filter(b => b.date === DEMO_DATE && live(b)).sort((a, b) => a.time.localeCompare(b.time));
+  const days = ["2026-12-15", "2026-12-16", "2026-12-17", "2026-12-18"];
+  const per = days.map(d => DB.bookings.filter(b => b.date === d && live(b)).reduce((s, b) => s + b.price, 0));
+  const maxv = Math.max(...per, 1);
+  const alerts = [];
+  DB.bookings.filter(b => b.status === "Menunggu").forEach(b => alerts.push(["", b.id + " menunggu konfirmasi (" + b.src + ")", b.id]));
+  DB.bookings.filter(b => b.status === "Dikonfirmasi").forEach(b => alerts.push(["b", b.id + " belum ada kendaraan dan driver", b.id]));
+  DB.maint.forEach(m => alerts.push(["r", V(m.veh).plate + " maintenance " + dateLabel(m.date) + " " + m.start + " sampai " + m.end, ""]));
+  DB.bookings.filter(b => b.status === "Selesai" && remain(b) > 0).forEach(b => alerts.push(["r", b.id + " selesai tapi masih ada piutang " + sar(remain(b)), b.id]));
+  const counts = ORDER.map(s => [s, DB.bookings.filter(b => b.status === s).length]);
+  return `<div class="ph"><div><h1>Business overview</h1><p>${dateLabel(DEMO_DATE)} 2026 · waktu Asia/Riyadh · semua angka dari data simulasi</p></div><button class="btn" data-act="newBooking">${ic.plus} Booking</button></div>
+    <div class="grid g5" style="margin-bottom:14px">
+      <div class="stat"><small>Nilai booking</small><b>${sar(t.value)}</b><em>${t.count} booking aktif</em></div>
+      <div class="stat"><small>Kas diterima</small><b>${sar(t.cash)}</b><em>dari pembayaran tercatat</em></div>
+      <div class="stat"><small>Piutang</small><b style="color:var(--red)">${sar(t.ar)}</b><em>belum dibayar</em></div>
+      <div class="stat"><small>Pengeluaran trip</small><b>${sar(t.exp)}</b><em>biaya aktual tercatat</em></div>
+      <div class="stat"><small>Margin kotor</small><b>${sar(t.margin)}</b><em>${t.mpct}% dari trip selesai</em></div>
+    </div>
+    <div class="grid g2" style="margin-bottom:14px;align-items:start">
+      <div class="card"><div class="row-flex" style="justify-content:space-between"><h3>Nilai booking per tanggal perjalanan</h3><span class="muted" style="font-size:12.5px">SAR</span></div>
+        <div class="bars">${days.map((d, i) => `<div><em>${per[i] ? per[i].toLocaleString("id-ID") : ""}</em><i class="${i === 0 ? "on" : ""}" style="height:${per[i] / maxv * 110}px"></i><small>${dateLabel(d)}</small></div>`).join("")}</div></div>
+      <div class="card"><h3>Status perjalanan</h3><div style="margin-top:8px">${counts.map(c => `<div class="hbar" style="grid-template-columns:110px minmax(0,1fr) 30px"><div>${st(c[0])}</div><span><i style="width:${c[1] / Math.max(1, DB.bookings.length) * 100}%"></i></span><small>${c[1]}</small></div>`).join("")}</div></div>
+    </div>
+    <div class="grid g2" style="margin-bottom:14px;align-items:start">
+      <div class="card"><div class="row-flex" style="justify-content:space-between"><h3>Jadwal hari ini</h3><a class="muted" style="font-size:13px;font-weight:700" href="${base}/kalender">Kalender</a></div>
+        <div style="margin-top:6px">${today.map(b => `<button class="alert" style="width:100%;text-align:left" data-open="${b.id}"><b style="width:46px">${b.time}</b><span style="flex:1;min-width:0">${R(b.route).t}<br><small class="muted">${esc(b.cust)} · ${b.veh ? V(b.veh).plate + " · " + Dr(b.drv).n : "belum ditugaskan"}</small></span>${st(b.status)}</button>`).join("") || '<p class="empty">Tidak ada perjalanan hari ini.</p>'}</div></div>
+      <div class="card"><h3>Perlu tindakan</h3><div style="margin-top:6px">${alerts.map(a => `<${a[2] ? 'button data-open="' + a[2] + '"' : "div"} class="alert" style="width:100%;text-align:left"><i class="${a[0]}"></i><span>${esc(a[1])}</span></${a[2] ? "button" : "div"}>`).join("") || '<p class="empty">Tidak ada yang perlu ditindaklanjuti.</p>'}</div>
+        <h3 style="margin-top:14px">Ketersediaan armada hari ini</h3><div class="grid g2" style="gap:8px;margin-top:8px">${DB.vehicles.map(v => { const s = vehStatus(v, DEMO_DATE); return `<div class="row-flex" style="justify-content:space-between;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13.5px"><span><b>${v.plate}</b> ${T(v.type).t.split(" ").pop()}</span><span class="pill ${VST[s]}">${s}</span></div>`; }).join("")}</div></div>
+    </div>
+    ${resTable(DB.bookings.slice().reverse().slice(0, 6), "Reservasi terbaru", base)}`;
+};
+function resTable(list, title, base, opts) {
+  return `<div class="tbl"><div class="tb"><h3>${title}</h3>${opts && opts.tools ? opts.tools : `<a class="muted" style="font-size:13px;font-weight:700" href="${base}/reservasi">Semua reservasi</a>`}</div><div class="scroll"><table>
+    <thead><tr><th>ID</th><th>Pelanggan</th><th>Rute</th><th>Waktu</th><th>Armada</th><th class="num">Harga</th><th>Pembayaran</th><th>Status</th></tr></thead><tbody>
+    ${list.map(b => `<tr class="click" data-open="${b.id}" tabindex="0"><td><b>${b.id}</b><br><small class="muted">${b.src}</small></td><td>${esc(b.cust)}</td><td>${R(b.route).t}</td><td>${dateLabel(b.date)} ${b.time}</td><td>${T(b.type).t}${b.veh ? "<br><small class='muted'>" + V(b.veh).plate + " · " + Dr(b.drv).n + "</small>" : ""}</td><td class="num">${sar(b.price)}</td><td>${ps(b)}</td><td>${st(b.status)}</td></tr>`).join("") || `<tr><td colspan="8" class="empty">Tidak ada reservasi yang cocok dengan filter.</td></tr>`}
+    </tbody></table></div></div>`;
+}
+M.reservasi = (base) => {
+  const q = UI.resQ.toLowerCase();
+  const list = DB.bookings.filter(b => (UI.resSt === "Semua" || b.status === UI.resSt) && (UI.resSrc === "Semua" || b.src === UI.resSrc) && (!q || (b.id + b.cust).toLowerCase().includes(q))).slice().reverse();
+  return `<div class="ph"><div><h1>Reservasi</h1><p>Klik baris untuk melihat detail, mencatat pembayaran, dan menugaskan armada.</p></div><button class="btn" data-act="newBooking">${ic.plus} Booking</button></div>
+    ${resTable(list, list.length + " reservasi", base, { tools: `<div class="filters"><input type="search" placeholder="Cari ID atau nama" value="${esc(UI.resQ)}" data-f="resQ" aria-label="Cari reservasi"><select data-f="resSt" aria-label="Filter status">${["Semua"].concat(ORDER, ["Dibatalkan"]).map(s => `<option ${UI.resSt === s ? "selected" : ""}>${s}</option>`).join("")}</select><select data-f="resSrc" aria-label="Filter sumber">${["Semua", "Website", "Mitra", "WhatsApp", "Admin"].map(s => `<option ${UI.resSrc === s ? "selected" : ""}>${s}</option>`).join("")}</select></div>` })}`;
+};
+M.dispatch = () => {
+  const cols = [["Perlu ditugaskan", b => b.status === "Dikonfirmasi"], ["Menunggu konfirmasi", b => b.status === "Menunggu"], ["Ditugaskan", b => b.status === "Ditugaskan"], ["Berlangsung", b => b.status === "Berlangsung"], ["Selesai", b => b.status === "Selesai"]];
+  return `<div class="ph"><div><h1>Trips & Dispatch</h1><p>Penugasan dicek otomatis terhadap jadwal kendaraan, driver, maintenance, dan kapasitas.</p></div></div>
+    <div class="grid g5" style="align-items:start">${cols.map(c => { const L = DB.bookings.filter(c[1]); return `<div class="card" style="padding:12px;background:#fafbfd"><div class="row-flex" style="justify-content:space-between;margin-bottom:8px"><h3 style="font-size:14px">${c[0]}</h3><span class="pill p-gray">${L.length}</span></div>
+      <div class="grid" style="gap:8px">${L.map(b => `<button class="card" style="padding:12px;text-align:left;display:grid;gap:4px" data-open="${b.id}" data-tab="${c[0] === "Perlu ditugaskan" ? "dispatch" : "overview"}"><b style="font-size:13.5px">${b.id} · ${b.time}</b><span style="font-size:13px">${R(b.route).t}</span><small class="muted">${b.pax} org · ${T(b.type).t}${b.veh ? " · " + Dr(b.drv).n : ""}</small></button>`).join("") || '<p class="muted" style="font-size:13px;padding:6px 2px">Kosong</p>'}</div></div>`; }).join("")}</div>`;
+};
+M.kalender = () => {
+  const d = UI.calDate, H0 = 5, H1 = 22, span = (H1 - H0) * 60;
+  const evs = DB.bookings.filter(b => b.date === d && live(b) && b.veh && (!UI.calDrv || b.drv === UI.calDrv));
+  const pend = DB.bookings.filter(b => b.date === d && live(b) && !b.veh);
+  const pos = (s, e) => `left:${Math.max(0, (s - H0 * 60) / span * 100)}%;width:${Math.max(3, (e - s) / span * 100)}%`;
+  const color = s => ({ Ditugaskan: "background:var(--vio-soft);color:var(--vio);border-color:#d8cff0", Berlangsung: "background:var(--teal-soft);color:var(--teal);border-color:#bfe3e5", Selesai: "background:var(--ok-soft);color:var(--ok);border-color:#c5e6d4", Dikonfirmasi: "background:var(--soft);color:var(--blue)" })[s] || "";
+  const week = ["2026-12-15", "2026-12-16", "2026-12-17", "2026-12-18", "2026-12-19", "2026-12-20", "2026-12-21"];
+  if (UI.calView === "week") return `<div class="ph"><div><h1>Kalender</h1><p>Minggu 15 sampai 21 Desember 2026</p></div><div class="seg"><button data-cal="day">Hari</button><button class="on" data-cal="week">Minggu</button></div></div>
+    <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">${week.map(w => { const L = DB.bookings.filter(b => b.date === w && live(b)).sort((a, b) => a.time.localeCompare(b.time)); return `<div class="card" style="padding:12px"><button class="row-flex" style="justify-content:space-between;width:100%" data-calday="${w}"><b>${dateLabel(w)}</b><span class="pill p-gray">${L.length}</span></button><div class="grid" style="gap:6px;margin-top:8px">${L.map(b => `<button data-open="${b.id}" style="text-align:left;font-size:12.5px;border-left:3px solid var(--blue);padding-left:7px"><b>${b.time}</b> ${R(b.route).t}<br>${st(b.status)}</button>`).join("") || '<span class="muted" style="font-size:12.5px">Kosong</span>'}</div></div>`; }).join("")}</div>`;
+  return `<div class="ph"><div><h1>Kalender</h1><p>${new Date(d + "T00:00").toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" })} · per kendaraan</p></div>
+    <div class="filters"><div class="seg"><button class="on" data-cal="day">Hari</button><button data-cal="week">Minggu</button></div>
+    <input type="date" value="${d}" data-f="calDate" aria-label="Tanggal"><select data-f="calDrv" aria-label="Filter driver"><option value="">Semua driver</option>${DB.drivers.map(x => `<option value="${x.id}" ${UI.calDrv === x.id ? "selected" : ""}>${x.n}</option>`).join("")}</select></div></div>
+    ${pend.length ? `<p class="note" style="margin-bottom:12px">${pend.length} booking pada tanggal ini belum punya kendaraan: ${pend.map(b => `<button data-open="${b.id}" data-tab="dispatch" style="text-decoration:underline;font-weight:700">${b.id}</button>`).join(", ")}</p>` : ""}
+    <div class="cal"><div class="grid-c">
+      <div class="corner"></div><div class="hrs">${Array.from({ length: 17 }, (_, i) => `<span>${String(H0 + i).padStart(2, "0")}:00</span>`).join("")}</div>
+      ${DB.vehicles.map(v => `<div class="rl">${v.plate}<small>${T(v.type).t}</small></div><div class="lane">
+        ${DB.maint.filter(m => m.veh === v.id && m.date === d).map(m => `<div class="ev mt" style="${pos(mins(m.start), mins(m.end))}"><b>Maintenance</b><span>${m.start} sampai ${m.end}</span></div>`).join("")}
+        ${evs.filter(b => b.veh === v.id).map(b => `<button class="ev" style="${pos(mins(b.time), endOf(b))};${color(b.status)}" data-open="${b.id}"><b>${b.id} · ${R(b.route).t}</b><span>${b.time} sampai ${hhmm(endOf(b))} · ${Dr(b.drv).n}</span></button>`).join("")}
+      </div>`).join("")}
+    </div></div>`;
+};
+M.armada = () => `<div class="ph"><div><h1>Armada</h1><p>Status dihitung dari jadwal ${dateLabel(DEMO_DATE)}, termasuk maintenance.</p></div><button class="btn ghost" data-act="pvAdd">${ic.plus} Kendaraan <span class="pvlabel" style="margin-left:4px">preview</span></button></div>
+  <div class="grid g4">${DB.vehicles.map(v => { const s = vehStatus(v, DEMO_DATE), L = DB.bookings.filter(b => b.veh === v.id && live(b)); const t = T(v.type); return `<div class="vcard"><div class="top"><div><h3>${t.t}</h3><small class="muted">${v.plate} · ${t.cap} orang · ${t.bag} koper</small></div><span class="pill ${VST[s]}">${s}</span></div>
+    <div class="sched">${L.map(b => `<div><button data-open="${b.id}" style="font-weight:700">${b.id}</button><span>${dateLabel(b.date)} ${b.time}</span></div>`).join("") || '<span class="muted">Belum ada trip</span>'}${DB.maint.filter(m => m.veh === v.id).map(m => `<div style="color:var(--red)"><span>Maintenance</span><span>${dateLabel(m.date)} ${m.start}</span></div>`).join("")}</div></div>`; }).join("")}</div>`;
+M.driver = (base) => `<div class="ph"><div><h1>Driver</h1><p>Driver hanya melihat tugas miliknya di portal driver.</p></div><a class="btn ghost" href="${base === "#/b" ? "#/b/portal-driver" : "#/c/driver"}">${ic.phone} Buka portal driver</a></div>
+  <div class="grid g3">${DB.drivers.map(d => { const L = DB.bookings.filter(b => b.drv === d.id && live(b)); return `<div class="vcard"><div class="top"><div class="row-flex">${av(d.n)}<div><h3>${d.n}</h3><small class="muted">${d.ph}</small></div></div><span class="pill ${L.some(b => b.status === "Berlangsung") ? "s-Berlangsung" : L.some(b => b.status === "Ditugaskan") ? "s-Ditugaskan" : "p-lunas"}">${L.some(b => b.status === "Berlangsung") ? "Bertugas" : L.some(b => b.status === "Ditugaskan") ? "Ada tugas" : "Tersedia"}</span></div>
+    <div class="sched">${L.map(b => `<div><button data-open="${b.id}" style="font-weight:700">${b.id}</button><span>${b.time} · ${b.status}</span></div>`).join("") || '<span class="muted">Belum ada tugas</span>'}</div></div>`; }).join("")}</div>`;
+M.pelanggan = () => {
+  const map = {};
+  DB.bookings.forEach(b => { const k = b.cust; map[k] = map[k] || { n: k, type: b.partner ? "Mitra" : "Perorangan", c: 0, v: 0, last: "" }; map[k].c++; if (live(b)) map[k].v += b.price; map[k].last = b.id; });
+  return `<div class="ph"><div><h1>Pelanggan</h1><p>Direkap otomatis dari reservasi.</p></div></div>
+  <div class="tbl"><div class="scroll"><table><thead><tr><th>Nama</th><th>Jenis</th><th>Kontak</th><th class="num">Jumlah booking</th><th class="num">Nilai</th><th>Terakhir</th></tr></thead><tbody>
+  ${Object.values(map).map(c => `<tr><td><b>${esc(c.n)}</b></td><td>${c.type}</td><td class="muted">+62 8XX XXXX XXXX</td><td class="num">${c.c}</td><td class="num">${sar(c.v)}</td><td><button data-open="${c.last}" style="font-weight:700;color:var(--blue)">${c.last}</button></td></tr>`).join("")}</tbody></table></div></div>`;
+};
+M.mitra = () => `<div class="ph"><div><h1>Mitra travel</h1><p>Tarif mitra ${Math.round((1 - PARTNER_FACTOR) * 100)}% di bawah harga publik. Harga mitra tidak tampil di website.</p></div></div>
+  <div class="tbl"><div class="scroll"><table><thead><tr><th>Mitra</th><th>Kota</th><th>PIC</th><th class="num">Booking</th><th class="num">Tagihan</th><th class="num">Sisa</th></tr></thead><tbody>
+  ${DB.partners.map(p => { const L = DB.bookings.filter(b => b.partner === p.id && live(b)); return `<tr><td><b>${p.n}</b></td><td>${p.city}</td><td>${p.pic}</td><td class="num">${L.length}</td><td class="num">${sar(L.reduce((s, b) => s + b.price, 0))}</td><td class="num" style="color:var(--red)">${sar(L.reduce((s, b) => s + remain(b), 0))}</td></tr>`; }).join("")}</tbody></table></div></div>`;
+M.keuangan = () => {
+  const t = totals();
+  const tabs = [["invoice", "Invoice"], ["payments", "Pembayaran"], ["expenses", "Pengeluaran"], ["profit", "Profit per trip"]];
+  let body = "";
+  if (UI.finTab === "invoice") body = `<table><thead><tr><th>Booking</th><th>Pelanggan</th><th class="num">Tagihan</th><th class="num">Dibayar</th><th class="num">Sisa</th><th>Status</th><th></th></tr></thead><tbody>${DB.bookings.filter(live).map(b => `<tr><td><b>${b.id}</b></td><td>${esc(b.cust)}</td><td class="num">${sar(b.price)}</td><td class="num">${sar(paid(b))}</td><td class="num">${sar(remain(b))}</td><td>${ps(b)}</td><td><button class="btn sm ghost" data-open="${b.id}" data-tab="payment">Catat bayar</button></td></tr>`).join("")}</tbody></table>`;
+  if (UI.finTab === "payments") body = `<table><thead><tr><th>ID</th><th>Booking</th><th>Metode</th><th>Keterangan</th><th class="num">Jumlah</th></tr></thead><tbody>${DB.payments.map(p => `<tr><td>${p.id}</td><td><button data-open="${p.bk}" style="font-weight:700;color:var(--blue)">${p.bk}</button></td><td>${p.method}</td><td>${esc(p.note)}</td><td class="num">${sar(p.amt)}</td></tr>`).join("") || '<tr><td colspan="5" class="empty">Belum ada pembayaran.</td></tr>'}</tbody></table>`;
+  if (UI.finTab === "expenses") body = `<table><thead><tr><th>ID</th><th>Booking</th><th>Keterangan</th><th class="num">Jumlah</th></tr></thead><tbody>${DB.expenses.map(e => `<tr><td>${e.id}</td><td><button data-open="${e.bk}" style="font-weight:700;color:var(--blue)">${e.bk}</button></td><td>${esc(e.note)}</td><td class="num">${sar(e.amt)}</td></tr>`).join("") || '<tr><td colspan="4" class="empty">Belum ada pengeluaran.</td></tr>'}</tbody></table>`;
+  if (UI.finTab === "profit") body = `<table><thead><tr><th>Trip selesai</th><th>Rute</th><th class="num">Pendapatan</th><th class="num">Biaya aktual</th><th class="num">Margin kotor</th><th class="num">%</th></tr></thead><tbody>${DB.bookings.filter(b => b.status === "Selesai").map(b => `<tr><td><b>${b.id}</b></td><td>${R(b.route).t}</td><td class="num">${sar(b.price)}</td><td class="num">${sar(cost(b))}</td><td class="num"><b>${sar(b.price - cost(b))}</b></td><td class="num">${Math.round((b.price - cost(b)) / b.price * 100)}%</td></tr>`).join("") || '<tr><td colspan="6" class="empty">Belum ada trip selesai.</td></tr>'}</tbody></table>`;
+  return `<div class="ph"><div><h1>Keuangan</h1><p>Kas diterima hanya dari pembayaran tercatat. Margin kotor = pendapatan trip dikurangi biaya aktual trip, bukan laba bersih perusahaan.</p></div><button class="btn ghost" data-act="pvPdf">${ic.doc} Invoice PDF <span class="pvlabel" style="margin-left:4px">preview</span></button></div>
+    <div class="grid g4" style="margin-bottom:14px"><div class="stat"><small>Kas masuk</small><b>${sar(t.cash)}</b></div><div class="stat"><small>Kas keluar (biaya trip)</small><b>${sar(t.exp)}</b></div><div class="stat"><small>Piutang</small><b style="color:var(--red)">${sar(t.ar)}</b></div><div class="stat"><small>Margin kotor</small><b>${sar(t.margin)}</b><em>${t.mpct}%</em></div></div>
+    <div class="tbl"><div class="tb"><div class="seg">${tabs.map(x => `<button class="${UI.finTab === x[0] ? "on" : ""}" data-fin="${x[0]}">${x[1]}</button>`).join("")}</div></div><div class="scroll">${body}</div></div>`;
+};
+M.laporan = () => {
+  const L = DB.bookings.filter(live), agg = (keyFn, label) => { const m = {}; L.forEach(b => { const k = keyFn(b); if (!k) return; m[k] = m[k] || { c: 0, v: 0 }; m[k].c++; m[k].v += b.price; }); const max = Math.max(1, ...Object.values(m).map(x => x.v)); return `<div class="card"><h3>${label}</h3><div style="margin-top:8px">${Object.entries(m).map(([k, x]) => `<div class="hbar"><b style="font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(k)}</b><span><i style="width:${x.v / max * 100}%"></i></span><small>${sar(x.v)} · ${x.c}</small></div>`).join("") || '<p class="muted">Belum ada data.</p>'}</div></div>`; };
+  return `<div class="ph"><div><h1>Laporan</h1><p>Ringkasan dari seluruh booking aktif pada data simulasi.</p></div><button class="btn ghost" data-act="pvExport">Export Excel <span class="pvlabel" style="margin-left:4px">preview</span></button></div>
+    <div class="grid g2">${agg(b => R(b.route).t, "Per rute")}${agg(b => b.veh ? V(b.veh).plate + " " + T(b.type).t.split(" ").pop() : "", "Per kendaraan")}${agg(b => b.drv ? Dr(b.drv).n : "", "Per driver")}${agg(b => b.partner ? P(b.partner).n : "Non-mitra (" + b.src + ")", "Per sumber dan mitra")}</div>`;
+};
+M.maintenance = () => `<div class="ph"><div><h1>Maintenance</h1><p>Kendaraan dalam jadwal maintenance tidak bisa ditugaskan pada jam tersebut.</p></div><button class="btn" data-act="newMaint">${ic.plus} Jadwal servis</button></div>
+  <div class="tbl"><div class="scroll"><table><thead><tr><th>Kendaraan</th><th>Tanggal</th><th>Jam</th><th>Keterangan</th><th></th></tr></thead><tbody>
+  ${DB.maint.map(m => `<tr><td><b>${V(m.veh).plate}</b> ${T(V(m.veh).type).t}</td><td>${dateLabel(m.date)}</td><td>${m.start} sampai ${m.end}</td><td>${esc(m.note)}</td><td><button class="btn sm danger" data-delmaint="${m.id}">Hapus</button></td></tr>`).join("") || '<tr><td colspan="5" class="empty">Belum ada jadwal maintenance.</td></tr>'}</tbody></table></div></div>`;
+M.pengaturan = () => `<div class="ph"><div><h1>Pengaturan <span class="pvlabel">preview</span></h1><p>Hak akses produksi dibatasi di server, bukan sekadar menyembunyikan menu.</p></div></div>
+  <div class="grid g2" style="align-items:start"><div class="tbl"><div class="tb"><h3>Peran dan akses</h3></div><div class="scroll"><table style="min-width:0"><tbody>
+  ${[["Owner", "Seluruh modul dan konfigurasi"], ["Admin reservasi", "Pelanggan, booking, invoice"], ["Operasional", "Dispatch, jadwal, armada, driver"], ["Driver", "Tugas miliknya sendiri"], ["Finance", "Invoice, pembayaran, pengeluaran, laporan"]].map(r => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join("")}</tbody></table></div></div>
+  <div class="card"><h3>Activity log</h3><ul class="log" style="margin-top:6px">${DB.log.slice(0, 12).map(l => `<li><small>${l.at}</small><span>${esc(l.t)}</span></li>`).join("")}</ul></div></div>`;
+
+/* Detail booking (drawer) */
+function drawer() {
+  const b = B(UI.drawer); if (!b) return "";
+  const tabs = [["overview", "Overview"], ["payment", "Payment"], ["dispatch", "Dispatch"], ["activity", "Activity"]];
+  let body = "";
+  if (UI.dtab === "overview") body = `<dl class="kv"><dt>Pelanggan</dt><dd>${esc(b.cust)}${b.partner ? " · mitra" : ""}</dd><dt>Kontak</dt><dd>${esc(b.phone)}</dd><dt>Sumber</dt><dd>${b.src}</dd><dt>Rute</dt><dd>${R(b.route).t}</dd><dt>Jadwal</dt><dd>${dateLabel(b.date)}, ${b.time} sampai ${hhmm(endOf(b))}</dd><dt>Jemput</dt><dd>${esc(b.pickup)}</dd><dt>Tujuan</dt><dd>${esc(b.drop)}</dd>${b.flight ? `<dt>Penerbangan</dt><dd>${esc(b.flight)}</dd>` : ""}<dt>Penumpang</dt><dd>${b.pax} orang, ${b.bag} koper</dd><dt>Kendaraan</dt><dd>${T(b.type).t}${b.veh ? " · " + V(b.veh).plate : ""}</dd><dt>Driver</dt><dd>${b.drv ? Dr(b.drv).n : "Belum ditugaskan"}</dd><dt>Harga</dt><dd>${sar(b.price)} <small class="muted">(snapshot saat booking)</small></dd></dl>
+    ${["Menunggu", "Dikonfirmasi"].includes(b.status) ? `<div class="card" style="background:#fafbfd"><h3>Ubah jadwal</h3><div class="row-flex" style="margin-top:8px"><input type="date" id="rsDate" value="${b.date}" min="${DEMO_DATE}" style="border:1px solid var(--line-2);border-radius:9px;padding:7px 9px" aria-label="Tanggal baru"><input type="time" id="rsTime" value="${b.time}" style="border:1px solid var(--line-2);border-radius:9px;padding:7px 9px" aria-label="Jam baru"><button class="btn sm ghost" data-act="reschedule">Simpan jadwal</button></div></div>` : ""}`;
+  if (UI.dtab === "payment") { const rm = remain(b); body = `<div class="grid g3"><div class="stat"><small>Tagihan</small><b>${sar(b.price)}</b></div><div class="stat"><small>Dibayar</small><b>${sar(paid(b))}</b></div><div class="stat"><small>Sisa</small><b style="color:${rm ? "var(--red)" : "var(--ok)"}">${sar(rm)}</b></div></div>
+    ${rm > 0 && live(b) ? `<div class="card" style="background:#fafbfd;display:grid;gap:10px"><h3>Catat pembayaran</h3><div class="grid g2"><label class="field">Jumlah (SAR)<input type="number" id="payAmt" value="${paid(b) ? rm : Math.round(b.price / 2)}" min="1" max="${rm}"></label><label class="field">Metode<select id="payMethod"><option>Transfer</option><option>Tunai</option></select></label></div><span class="err" id="payErr"></span><div class="row-flex"><button class="btn sm" data-act="pay">Simpan pembayaran</button><button class="btn sm ghost" data-act="payDP">Isi DP 50%</button><button class="btn sm ghost" data-act="payFull">Isi pelunasan</button></div></div>` : rm === 0 ? '<p class="note ok">Lunas. Pembayaran tidak bisa melebihi tagihan.</p>' : ""}
+    <div class="tbl"><div class="scroll"><table style="min-width:0"><tbody>${DB.payments.filter(p => p.bk === b.id).map(p => `<tr><td>${p.id}</td><td>${p.method} · ${esc(p.note)}</td><td class="num">${sar(p.amt)}</td></tr>`).join("") || '<tr><td class="empty">Belum ada pembayaran.</td></tr>'}</tbody></table></div></div>`; }
+  if (UI.dtab === "dispatch") {
+    const can = b.status === "Dikonfirmasi" || b.status === "Ditugaskan";
+    const sv = UI.assignV || b.veh || "", sd = UI.assignD || b.drv || "", cf = sv || sd ? conflicts(b, sv, sd) : [];
+    body = can ? `<p class="note blue">Pilih kendaraan dan driver. Sistem menolak penugasan yang bentrok dengan jadwal lain, maintenance, atau kapasitas.</p>
+      <div class="grid g2"><label class="field">Kendaraan<select data-assign="v"><option value="">Pilih kendaraan</option>${DB.vehicles.map(v => { const c = conflicts(b, v.id, ""); return `<option value="${v.id}" ${sv === v.id ? "selected" : ""}>${v.plate} · ${T(v.type).t}${c.length ? " (bentrok)" : ""}</option>`; }).join("")}</select></label>
+      <label class="field">Driver<select data-assign="d"><option value="">Pilih driver</option>${DB.drivers.map(d => { const c = conflicts(b, "", d.id); return `<option value="${d.id}" ${sd === d.id ? "selected" : ""}>${d.n}${c.length ? " (bentrok)" : ""}</option>`; }).join("")}</select></label></div>
+      <ul class="conf">${cf.map(c => `<li>${esc(c)}</li>`).join("")}${sv && sd && !cf.length ? '<li class="okc">Tidak ada bentrok. Penugasan bisa disimpan.</li>' : ""}</ul>
+      <button class="btn" data-act="assign" ${sv && sd && !cf.length ? "" : "disabled"}>Simpan penugasan</button>`
+      : `<p class="note">${b.status === "Menunggu" ? "Konfirmasi booking terlebih dahulu sebelum menugaskan armada." : b.status === "Dibatalkan" ? "Booking dibatalkan." : "Perjalanan sudah " + b.status.toLowerCase() + ". Penugasan tidak bisa diubah."}</p>${b.veh ? `<dl class="kv"><dt>Kendaraan</dt><dd>${V(b.veh).plate} · ${T(b.type).t}</dd><dt>Driver</dt><dd>${Dr(b.drv).n}</dd></dl>` : ""}`;
+  }
+  if (UI.dtab === "activity") body = `<ul class="log">${b.log.slice().reverse().map(l => `<li><small>${l.at}</small><span>${esc(l.t)}</span></li>`).join("")}</ul>`;
+  const acts = [];
+  if (b.status === "Menunggu") acts.push(`<button class="btn" data-act="confirm">Konfirmasi booking</button>`);
+  if (b.status === "Dikonfirmasi") acts.push(`<button class="btn" data-dtab="dispatch">Tugaskan armada</button>`);
+  if (["Menunggu", "Dikonfirmasi", "Ditugaskan"].includes(b.status)) acts.push(`<button class="btn danger" data-act="askCancel">Batalkan</button>`);
+  acts.push(`<button class="btn ghost" data-act="pvPdf">${ic.doc} Invoice <span class="pvlabel" style="margin-left:4px">preview</span></button>`);
+  return `<div class="overlay" data-act="closeDrawer"></div><aside class="drawer" role="dialog" aria-modal="true" aria-label="Detail ${b.id}">
+    <div class="dh"><div class="row-flex"><div><p class="cap">${b.src}</p><h2>${b.id}</h2></div><div class="row-flex">${st(b.status)}${ps(b)}<button class="icbtn" data-act="closeDrawer" aria-label="Tutup">✕</button></div></div>
+    <div class="tabs" role="tablist">${tabs.map(t => `<button role="tab" class="${UI.dtab === t[0] ? "on" : ""}" data-dtab="${t[0]}">${t[1]}</button>`).join("")}</div></div>
+    <div class="db">${body}</div><div class="df">${acts.join("")}</div></aside>`;
+}
+
+/* Dialog */
+function modal() {
+  const m = UI.modal; if (!m) return "";
+  if (m.kind === "confirm") return `<div class="modal" role="dialog" aria-modal="true"><div class="box sm"><h2>${m.title}</h2><p class="muted">${m.text}</p><div class="row-flex" style="justify-content:flex-end"><button class="btn ghost" data-act="closeModal">Batal</button><button class="btn ${m.danger ? "danger" : ""}" data-act="${m.yes}">${m.yesLabel}</button></div></div></div>`;
+  if (m.kind === "info") return `<div class="modal" role="dialog" aria-modal="true"><div class="box sm"><h2>${m.title}</h2><p class="muted">${m.text}</p><button class="btn block" data-act="closeModal">Mengerti</button></div></div>`;
+  if (m.kind === "maint") return `<div class="modal" role="dialog" aria-modal="true"><div class="box"><h2>Jadwal servis baru</h2>
+    <div class="grid g2"><label class="field">Kendaraan<select id="mtVeh">${DB.vehicles.map(v => `<option value="${v.id}">${v.plate} · ${T(v.type).t}</option>`).join("")}</select></label><label class="field">Tanggal<input type="date" id="mtDate" value="${DEMO_DATE}" min="${DEMO_DATE}"></label></div>
+    <div class="grid g2"><label class="field">Mulai<input type="time" id="mtS" value="19:00"></label><label class="field">Selesai<input type="time" id="mtE" value="22:00"></label></div>
+    <label class="field">Keterangan<input id="mtNote" value="Cek rem dan ban"></label><span class="err" id="mtErr"></span>
+    <div class="row-flex" style="justify-content:flex-end"><button class="btn ghost" data-act="closeModal">Batal</button><button class="btn" data-act="saveMaint">Simpan</button></div></div></div>`;
+  if (m.kind === "finish") { const b = B(m.id); return `<div class="modal" role="dialog" aria-modal="true"><div class="box sm"><h2>Selesaikan ${b.id}</h2><p class="muted">Catat biaya aktual perjalanan: BBM, parkir, tol, dan uang jalan.</p>
+    <label class="field">Biaya aktual (SAR)<input type="number" id="finCost" min="0" value="${m.suggest}"></label><span class="err" id="finErr"></span>
+    <div class="row-flex" style="justify-content:flex-end"><button class="btn ghost" data-act="closeModal">Batal</button><button class="btn ok" data-act="finish">Selesaikan perjalanan</button></div></div></div>`; }
+  if (m.kind === "newbk") { const f = m.f, E = m.e || {}; const pr = f.partner ? partnerPrice(f.route, f.type) : publicPrice(f.route, f.type); return `<div class="modal" role="dialog" aria-modal="true"><div class="box"><div class="row-flex" style="justify-content:space-between"><h2>Booking baru</h2><button class="icbtn" data-act="closeModal" aria-label="Tutup">✕</button></div>
+    <div class="grid g2"><label class="field ${E.cust ? "bad" : ""}">Nama pelanggan<input data-nb="cust" value="${esc(f.cust)}">${E.cust ? `<span class="err">${E.cust}</span>` : ""}</label><label class="field">Sumber<select data-nb="src">${["WhatsApp", "Admin", "Mitra"].map(s => `<option ${f.src === s ? "selected" : ""}>${s}</option>`).join("")}</select></label></div>
+    ${f.src === "Mitra" ? `<label class="field">Mitra<select data-nb="partner">${DB.partners.map(p => `<option value="${p.id}" ${f.partner === p.id ? "selected" : ""}>${p.n}</option>`).join("")}</select></label>` : ""}
+    <div class="grid g2"><label class="field">Rute<select data-nb="route">${ROUTES.map(r => `<option value="${r.id}" ${f.route === r.id ? "selected" : ""}>${r.t}</option>`).join("")}</select></label><label class="field">Kendaraan<select data-nb="type">${TYPES.map(t => `<option value="${t.id}" ${f.type === t.id ? "selected" : ""}>${t.t} (${t.cap} org)</option>`).join("")}</select></label></div>
+    <div class="grid g3"><label class="field">Tanggal<input type="date" data-nb="date" value="${f.date}" min="${DEMO_DATE}"></label><label class="field">Jam<input type="time" data-nb="time" value="${f.time}"></label><label class="field ${E.pax ? "bad" : ""}">Penumpang<input type="number" min="1" data-nb="pax" value="${f.pax}">${E.pax ? `<span class="err">${E.pax}</span>` : ""}</label></div>
+    <div class="grid g2"><label class="field">Jemput<input data-nb="pickup" value="${esc(f.pickup)}"></label><label class="field">Tujuan<input data-nb="drop" value="${esc(f.drop)}"></label></div>
+    <div class="note blue">Harga ${f.partner ? "mitra" : "publik"}: <b>${sar(pr)}</b>. Harga disimpan sebagai snapshot pada booking.</div>
+    <div class="row-flex" style="justify-content:flex-end"><button class="btn ghost" data-act="closeModal">Batal</button><button class="btn" data-act="saveNewBk">Simpan booking</button></div></div></div>`; }
+  return "";
+}
+
+/* Portal driver */
+function driverPortal(pkg) {
+  const d = Dr(UI.driver), jobs = DB.bookings.filter(b => b.drv === d.id && live(b)).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+  return `<div class="driver-pg"><div class="phone" aria-label="Portal driver">
+    <div class="hd"><small>Portal driver AbdanPro</small><h2>Assalamu'alaikum, ${d.n}</h2><p style="opacity:.75;font-size:13px">${jobs.filter(b => b.status !== "Selesai").length} tugas aktif · tidak ada pelacakan GPS</p>
+      <label class="sr" for="drvSel">Masuk sebagai driver</label><select id="drvSel" data-f="driver" style="margin-top:10px;width:100%;border-radius:10px;padding:8px 10px;border:0;font-weight:700">${DB.drivers.map(x => `<option value="${x.id}" ${UI.driver === x.id ? "selected" : ""}>Masuk sebagai ${x.n} (simulasi)</option>`).join("")}</select></div>
+    <div class="bd">${jobs.map(b => `<div class="job"><div class="top"><b>${b.time}</b>${st(b.status)}</div><h3>${R(b.route).t}</h3>
+      <dl class="kv"><dt>Tanggal</dt><dd>${dateLabel(b.date)}</dd><dt>Jemput</dt><dd>${esc(b.pickup)}</dd><dt>Tujuan</dt><dd>${esc(b.drop)}</dd><dt>Penumpang</dt><dd>${esc(b.cust)} · ${b.pax} org</dd>${b.flight ? `<dt>Penerbangan</dt><dd>${esc(b.flight)}</dd>` : ""}<dt>Kendaraan</dt><dd>${V(b.veh).plate}</dd>${b.status === "Selesai" ? `<dt>Biaya aktual</dt><dd>${sar(cost(b))}</dd>` : ""}</dl>
+      ${b.status === "Ditugaskan" ? `<button class="btn block" data-start="${b.id}">Mulai perjalanan</button>` : b.status === "Berlangsung" ? `<button class="btn ok block" data-finishask="${b.id}">Selesaikan perjalanan</button>` : ""}</div>`).join("") || '<p class="empty">Belum ada tugas untuk driver ini.</p>'}</div>
+  </div></div>`;
+}
+
+/* ============ C: Portal pelanggan dan mitra ============ */
+function customerPortal() {
+  const ref = (UI.lookup || DB.focus || "").toUpperCase(), b = B(ref);
+  const head = `<div class="pt"><div class="pt-head"><div><p class="cap">Portal pelanggan</p><h1 style="font-size:26px;letter-spacing:-.03em;color:var(--navy)">Status perjalanan</h1></div><a class="btn ghost" href="#/c/customer">Kembali ke website</a></div>
+    <div class="card row-flex" style="margin-bottom:16px"><label class="field" style="flex:1;min-width:200px">Kode booking<input id="lookRef" value="${esc(ref)}" placeholder="Contoh TRP-005"></label><button class="btn" data-act="lookup" style="align-self:end">Cek</button><span class="pvlabel" style="align-self:end;margin-bottom:10px">Verifikasi nomor WhatsApp di produksi</span></div>`;
+  if (!b) return head + `<p class="empty card">${ref ? "Kode " + esc(ref) + " tidak ditemukan." : "Masukkan kode booking, atau kirim booking dari website terlebih dahulu."}</p></div>`;
+  const idx = b.status === "Dibatalkan" ? -1 : ORDER.indexOf(b.status);
+  const sub = ["Admin meninjau pengajuan", "Jadwal dan harga disetujui", b.drv ? "Driver " + Dr(b.drv).n + " · " + V(b.veh).plate : "Menunggu penugasan", "Driver dalam perjalanan", "Perjalanan selesai"];
+  return head + `<div class="grid g2" style="align-items:start">
+    <div class="card"><div class="row-flex" style="justify-content:space-between"><h3>${b.id} · ${R(b.route).t}</h3>${st(b.status)}</div><ol class="tl" style="margin-top:14px">${ORDER.map((s, i) => `<li class="${i <= idx ? "dn" : ""} ${i === idx ? "now" : ""}"><span class="d">${i <= idx ? ic.check : ""}</span><div><b>${s}</b><small>${sub[i]}</small></div></li>`).join("")}</ol></div>
+    <div class="grid"><div class="card"><h3>Detail perjalanan</h3><dl class="kv" style="margin-top:8px"><dt>Jadwal</dt><dd>${dateLabel(b.date)}, ${b.time}</dd><dt>Jemput</dt><dd>${esc(b.pickup)}</dd><dt>Tujuan</dt><dd>${esc(b.drop)}</dd><dt>Kendaraan</dt><dd>${T(b.type).t}${b.veh ? " · " + V(b.veh).plate : ""}</dd><dt>Driver</dt><dd>${b.drv ? Dr(b.drv).n : "Diumumkan setelah penugasan"}</dd></dl></div>
+    <div class="card"><h3>Pembayaran</h3><dl class="kv" style="margin-top:8px"><dt>Total</dt><dd>${sar(b.price)}</dd><dt>Dibayar</dt><dd>${sar(paid(b))}</dd><dt>Sisa</dt><dd style="color:${remain(b) ? "var(--red)" : "var(--ok)"}">${sar(remain(b))}</dd></dl>
+      <div class="row-flex" style="margin-top:12px"><button class="btn sm ghost" data-act="pvVoucher">${ic.doc} Voucher <span class="pvlabel" style="margin-left:4px">preview</span></button><button class="btn sm ghost" data-act="pvHelp">Bantuan</button></div></div></div></div></div>`;
+}
+const PTABS = [["", "Dashboard"], ["new", "Booking baru"], ["bookings", "Booking saya"], ["rates", "Tarif mitra"], ["invoices", "Tagihan"], ["profile", "Profil"]];
+function partnerPortal(sub) {
+  const p = DB.partners[0], L = DB.bookings.filter(b => b.partner === p.id);
+  let body = "";
+  if (!sub) body = `<div class="grid g3" style="margin-bottom:14px"><div class="stat"><small>Booking aktif</small><b>${L.filter(b => live(b) && b.status !== "Selesai").length}</b></div><div class="stat"><small>Total tagihan</small><b>${sar(L.filter(live).reduce((s, b) => s + b.price, 0))}</b></div><div class="stat"><small>Belum dibayar</small><b style="color:var(--red)">${sar(L.reduce((s, b) => s + remain(b), 0))}</b></div></div>
+    <div class="tbl"><div class="tb"><h3>Perjalanan mendatang</h3><a class="btn sm" href="#/c/partner/new">${ic.plus} Booking rombongan</a></div><div class="scroll"><table><thead><tr><th>ID</th><th>Rute</th><th>Jadwal</th><th>Pax</th><th>Status</th></tr></thead><tbody>${L.filter(b => b.status !== "Selesai" && live(b)).map(b => `<tr><td><b>${b.id}</b></td><td>${R(b.route).t}</td><td>${dateLabel(b.date)} ${b.time}</td><td>${b.pax}</td><td>${st(b.status)}</td></tr>`).join("") || '<tr><td colspan="5" class="empty">Belum ada perjalanan mendatang.</td></tr>'}</tbody></table></div></div>`;
+  if (sub === "new") { const f = UI.pf || (UI.pf = { route: "zmak", type: "hiace", date: DEMO_DATE, time: "15:00", pax: 10, group: "Rombongan Desember", pickup: "Hotel rombongan, Makkah", drop: "Hotel rombongan, Makkah" }); const E = UI.perr || {};
+    body = `<div class="grid g2" style="align-items:start"><div class="card grid" style="gap:12px"><h3>Booking rombongan</h3>
+      <label class="field">Nama rombongan<input data-pf="group" value="${esc(f.group)}"></label>
+      <div class="grid g2"><label class="field">Rute<select data-pf="route">${ROUTES.map(r => `<option value="${r.id}" ${f.route === r.id ? "selected" : ""}>${r.t}</option>`).join("")}</select></label><label class="field">Kendaraan<select data-pf="type">${TYPES.map(t => `<option value="${t.id}" ${f.type === t.id ? "selected" : ""}>${t.t} (${t.cap})</option>`).join("")}</select></label></div>
+      <div class="grid g3"><label class="field">Tanggal<input type="date" data-pf="date" value="${f.date}" min="${DEMO_DATE}"></label><label class="field">Jam<input type="time" data-pf="time" value="${f.time}"></label><label class="field ${E.pax ? "bad" : ""}">Pax<input type="number" min="1" data-pf="pax" value="${f.pax}"></label></div>${E.pax ? `<span class="err">${E.pax}</span>` : ""}
+      <div class="grid g2"><label class="field">Jemput<input data-pf="pickup" value="${esc(f.pickup)}"></label><label class="field">Tujuan<input data-pf="drop" value="${esc(f.drop)}"></label></div>
+      <button class="btn" data-act="partnerSubmit">Kirim booking</button></div>
+      <div class="card"><h3>Harga mitra</h3><dl class="kv" style="margin-top:8px"><dt>Harga publik</dt><dd style="text-decoration:line-through;color:var(--faint)">${sar(publicPrice(f.route, f.type))}</dd><dt>Harga mitra</dt><dd style="font-size:20px;color:var(--blue)">${sar(partnerPrice(f.route, f.type))}</dd></dl><p class="muted" style="font-size:13px;margin-top:8px">Harga khusus hanya tampil di portal mitra.</p></div></div>`; }
+  if (sub === "bookings") body = `<div class="tbl"><div class="scroll"><table><thead><tr><th>ID</th><th>Rute</th><th>Jadwal</th><th class="num">Harga</th><th>Pembayaran</th><th>Status</th></tr></thead><tbody>${L.slice().reverse().map(b => `<tr><td><b>${b.id}</b></td><td>${R(b.route).t}</td><td>${dateLabel(b.date)} ${b.time}</td><td class="num">${sar(b.price)}</td><td>${ps(b)}</td><td>${st(b.status)}</td></tr>`).join("")}</tbody></table></div></div>`;
+  if (sub === "rates") body = `<div class="tbl"><div class="scroll"><table><thead><tr><th>Rute</th>${TYPES.map(t => `<th class="num">${t.t}</th>`).join("")}</tr></thead><tbody>${ROUTES.map(r => `<tr><td><b>${r.t}</b></td>${TYPES.map(t => `<td class="num">${sar(partnerPrice(r.id, t.id))}</td>`).join("")}</tr>`).join("")}</tbody></table></div></div>`;
+  if (sub === "invoices") body = `<div class="tbl"><div class="scroll"><table><thead><tr><th>Invoice</th><th>Booking</th><th class="num">Tagihan</th><th class="num">Dibayar</th><th class="num">Sisa</th><th></th></tr></thead><tbody>${L.filter(live).map(b => `<tr><td>INV-${b.id.slice(4)}</td><td>${b.id}</td><td class="num">${sar(b.price)}</td><td class="num">${sar(paid(b))}</td><td class="num">${sar(remain(b))}</td><td><button class="btn sm ghost" data-act="pvPdf">PDF <span class="pvlabel" style="margin-left:4px">preview</span></button></td></tr>`).join("")}</tbody></table></div></div>`;
+  if (sub === "profile") body = `<div class="card" style="max-width:560px"><dl class="kv"><dt>Nama</dt><dd>${p.n}</dd><dt>Kota</dt><dd>${p.city}</dd><dt>PIC</dt><dd>${p.pic}</dd><dt>Tarif</dt><dd>${Math.round((1 - PARTNER_FACTOR) * 100)}% di bawah harga publik</dd></dl><p class="note" style="margin-top:12px">Ubah profil dan pengguna mitra: preview.</p></div>`;
+  return `<div class="pt"><div class="pt-head"><div><p class="cap">Portal mitra · simulasi</p><h1 style="font-size:26px;letter-spacing:-.03em;color:var(--navy)">${p.n}</h1></div></div>
+    <nav class="ptabs" aria-label="Menu mitra">${PTABS.map(t => `<a class="${(sub || "") === t[0] ? "on" : ""}" href="#/c/partner${t[0] ? "/" + t[0] : ""}">${t[1]}</a>`).join("")}</nav>${body}</div>`;
+}
+
+/* ============ Bilah demo dan bilah integrasi ============ */
+function demobar(pkg) {
+  const names = { a: "A · Marketing", b: "B · Operasional", c: "C · Terintegrasi" };
+  return `<div class="demobar"><div class="in">
+    <span class="dar"><img src="../assets/dar-mascot-128.png" alt="" width="24" height="24"><span>Dar Dev</span></span><span class="tag">DEMO · DATA SIMULASI</span>
+    <nav class="pk" aria-label="Pilih paket demo">${["a", "b", "c"].map(k => `<a class="${pkg === k ? "on" : ""}" href="#/${k}">${names[k]}</a>`).join("")}</nav>
+    <div class="r"><button data-act="askReset">Reset</button><a href="../#demo">← <span>Proposal</span></a></div></div></div>`;
+}
+function subbar(pkg, view) {
+  if (pkg === "a") return `<div class="subbar"><div class="in"><span class="lab">Paket A:</span><a class="${!view ? "on" : ""}" href="#/a">Website</a><a class="${view === "booking" ? "on" : ""}" href="#/a/booking">Booking</a><a class="${view === "cms" ? "on" : ""}" href="#/a/cms">CMS admin</a></div></div>`;
+  if (pkg === "b") return `<div class="subbar"><div class="in"><span class="lab">Paket B:</span><a class="${view !== "portal-driver" ? "on" : ""}" href="#/b">Dashboard admin</a><a class="${view === "portal-driver" ? "on" : ""}" href="#/b/portal-driver">Portal driver</a><span class="muted" style="margin-left:auto;font-size:12.5px">Website publik tidak termasuk paket B</span></div></div>`;
+  return "";
+}
+function flowState() {
+  const b = B(DB.focus);
+  const s = [!!b, !!b, !!b && paid(b) > 0 && ORDER.indexOf(b.status) >= 1, !!b && ORDER.indexOf(b.status) >= 2, !!b && ORDER.indexOf(b.status) >= 3, !!b && b.status === "Selesai", !!b && b.status === "Selesai"];
+  return { b, s, n: s.filter(Boolean).length };
+}
+function cbar(role) {
+  const roles = [["customer", "Customer"], ["partner", "Partner"], ["admin", "Admin"], ["driver", "Driver"], ["owner", "Owner"]];
+  const { b, s, n } = flowState();
+  const labels = ["Booking dikirim", "Masuk admin", "DP + konfirmasi", "Armada ditugaskan", "Driver mulai", "Selesai + biaya", "Customer & owner"];
+  let hint, go, goL;
+  if (!b) { hint = "Kirim booking dari website sebagai <b>Customer</b> (sudah terisi skenario ziarah Makkah, Hiace, SAR 300), atau dari portal <b>Partner</b>."; go = "#/c/customer/booking"; goL = "Mulai sebagai customer"; }
+  else if (b.status === "Menunggu" && !paid(b)) { hint = "Sebagai <b>Admin</b>, buka booking ini, catat DP 50% di tab Payment, lalu konfirmasi."; go = "#/c/admin/reservasi?open=" + b.id; goL = "Buka sebagai admin"; }
+  else if (b.status === "Menunggu") { hint = "DP sudah tercatat. Sebagai <b>Admin</b>, tekan Konfirmasi booking."; go = "#/c/admin/reservasi?open=" + b.id; goL = "Konfirmasi"; }
+  else if (b.status === "Dikonfirmasi") { hint = "Sebagai <b>Admin</b>, tugaskan kendaraan dan driver. Coba pilih Hiace DEMO-103: sistem menolak karena jadwal maintenance."; go = "#/c/admin/reservasi?open=" + b.id + "&tab=dispatch"; goL = "Tugaskan armada"; }
+  else if (b.status === "Ditugaskan") { hint = "Pindah ke <b>Driver</b> " + Dr(b.drv).n + " lalu tekan Mulai perjalanan."; go = "#/c/driver?as=" + b.drv; goL = "Buka portal driver"; }
+  else if (b.status === "Berlangsung") { hint = "Sebagai <b>Driver</b>, selesaikan perjalanan dan catat biaya aktual (skenario: SAR 180)."; go = "#/c/driver?as=" + b.drv; goL = "Selesaikan"; }
+  else if (b.status === "Selesai") { hint = "Selesai. Lihat status di portal <b>Customer</b>, lalu margin dan piutang di dashboard <b>Owner</b>."; go = "#/c/owner"; goL = "Lihat dashboard owner"; }
+  else { hint = "Booking dibatalkan. Tekan Reset untuk mengulang simulasi."; go = "#/c"; goL = "Ke awal"; }
+  return `<div class="cbar"><div class="in">
+    <nav class="roles" aria-label="Ganti peran (alat presentasi)">${roles.map(r => `<a class="${role === r[0] ? "on" : ""}" href="#/c/${r[0]}">${r[1]}</a>`).join("")}</nav>
+    <div class="prog" aria-label="Progres alur">${labels.map((l, i) => `<span class="${s[i] ? "dn" : i === n ? "now" : ""}">${i + 1}. ${l}</span>`).join("")}</div>
+    <div class="nextact">${b ? `<span class="ref">${b.id}</span>${st(b.status)}${ps(b)}` : ""}<span>${hint}</span><a class="btn gold sm" href="${go}">${goL}</a></div>
+  </div></div>`;
+}
+
+/* ============ Router ============ */
+function parse() {
+  const h = location.hash.replace(/^#\/?/, ""), [path, query] = h.split("?");
+  const parts = path.split("/").filter(Boolean), params = new URLSearchParams(query || "");
+  return { pkg: ["a", "b", "c"].includes(parts[0]) ? parts[0] : "c", v: parts[1] || "", s: parts[2] || "", params };
+}
+function render() {
+  const { pkg, v, s, params } = parse();
+  if (params.get("open")) { UI.drawer = params.get("open"); UI.dtab = params.get("tab") || "overview"; UI.assignV = UI.assignD = ""; }
+  if (params.get("as")) UI.driver = params.get("as");
+  if ([...params.keys()].length) history.replaceState(null, "", location.pathname + location.search + location.hash.split("?")[0]);
+  let html = demobar(pkg) + subbar(pkg, v);
+  if (pkg === "a") html += v === "booking" ? bookingPage("a") : v === "cms" ? cms() : site("a");
+  if (pkg === "b") html += v === "portal-driver" ? driverPortal("b") : shell("#/b", v, (M[v] || M[""])("#/b"));
+  if (pkg === "c") {
+    const role = v || "customer";
+    html += cbar(role);
+    if (role === "customer") html += s === "booking" ? bookingPage("c") : s === "portal" ? customerPortal() : site("c");
+    else if (role === "partner") html += partnerPortal(s);
+    else if (role === "admin") html += shell("#/c/admin", s, (M[s] || M[""])("#/c/admin"));
+    else if (role === "driver") html += driverPortal("c");
+    else if (role === "owner") html += shell("#/c/owner", OWNER_MODS.includes(s) ? s : "", (M[OWNER_MODS.includes(s) ? s : ""])("#/c/owner"), OWNER_MODS);
+  }
+  document.getElementById("root").innerHTML = html;
+  document.getElementById("layer").innerHTML = (UI.drawer ? drawer() : "") + modal();
+  document.title = { a: "Demo A · Website AbdanPro", b: "Demo B · Operasional AbdanPro", c: "Demo C · Platform AbdanPro" }[pkg];
+}
+let lastPath = "";
+window.addEventListener("hashchange", () => {
+  const p = location.hash.split("?")[0];
+  if (p !== lastPath) { UI.drawer = null; UI.modal = null; if (!/booking/.test(p)) { UI.sent = null; } window.scrollTo(0, 0); }
+  lastPath = p; render();
+});
+
+/* ============ Aksi ============ */
+function rerender() { save(); render(); }
+function setFocus(id) { if (parse().pkg === "c") DB.focus = id; }
+document.addEventListener("click", e => {
+  const el = e.target.closest("[data-act],[data-scroll],[data-svc],[data-cap],[data-pick],[data-open],[data-dtab],[data-fin],[data-cal],[data-calday],[data-start],[data-finishask],[data-delmaint],[data-type],[data-route]");
+  if (!el) return;
+  const d = el.dataset, { pkg } = parse();
+  if (d.scroll) { const t = document.getElementById(d.scroll); if (t) t.scrollIntoView({ behavior: "smooth" }); return; }
+  if (d.svc) { UI.svcCat = d.svc; return render(); }
+  if (d.cap !== undefined) { UI.fleetCap = +d.cap; return render(); }
+  if (d.type && el.tagName === "A") { UI.bf = newBF({ type: d.type }); UI.step = 1; UI.sent = null; return; }
+  if (d.route && el.tagName === "A") { UI.q.route = d.route; UI.bf = newBF({ route: d.route }); UI.step = 1; UI.sent = null; return; }
+  if (d.pick) { UI.bf.type = d.pick; UI.errs = {}; return render(); }
+  if (d.open) { e.preventDefault(); UI.drawer = d.open; UI.dtab = d.tab || "overview"; UI.assignV = UI.assignD = ""; return render(); }
+  if (d.dtab) { UI.dtab = d.dtab; return render(); }
+  if (d.fin) { UI.finTab = d.fin; return render(); }
+  if (d.cal) { UI.calView = d.cal; return render(); }
+  if (d.calday) { UI.calDate = d.calday; UI.calView = "day"; return render(); }
+  if (d.start) { const b = B(d.start); if (b.drv !== UI.driver) return; b.status = "Berlangsung"; addLog(b, "Perjalanan dimulai oleh driver " + Dr(b.drv).n); toast(b.id + " berlangsung. Pelanggan melihat status terbaru."); return rerender(); }
+  if (d.finishask) { const b = B(d.finishask); UI.modal = { kind: "finish", id: b.id, suggest: b.id === DB.focus ? 180 : Math.round(b.price * .55) }; return render(); }
+  if (d.delmaint) { UI.modal = { kind: "confirm", title: "Hapus jadwal maintenance?", text: "Kendaraan akan kembali bisa ditugaskan pada jam tersebut.", yes: "delMaint:" + d.delmaint, yesLabel: "Hapus", danger: true }; return render(); }
+  const act = d.act || "";
+  if (act.startsWith("delMaint:")) { DB.maint = DB.maint.filter(m => m.id !== act.split(":")[1]); UI.modal = null; toast("Jadwal maintenance dihapus"); return rerender(); }
+  switch (act) {
+    case "startBooking": UI.bf = newBF(); UI.step = 1; UI.sent = null; UI.errs = {}; break;
+    case "bkNext": if (validate(UI.step)) { UI.step++; } render(); break;
+    case "bkPrev": UI.step--; UI.errs = {}; render(); break;
+    case "bkAgain": UI.sent = null; UI.bf = newBF(); UI.step = 1; render(); break;
+    case "bkSubmit": {
+      const f = UI.bf;
+      if (pkg === "c") {
+        const id = "TRP-" + String(DB.seq++).padStart(3, "0");
+        const b = { id, cust: f.name, partner: "", src: "Website", route: f.route, type: f.type, pax: +f.pax, bag: +f.bag, date: f.date, time: f.time, price: publicPrice(f.route, f.type), veh: "", drv: "", status: "Menunggu", pickup: f.pickup, drop: f.drop, flight: f.flight, phone: f.phone, note: f.note, log: [] };
+        DB.bookings.push(b); addLog(b, "Booking dikirim dari website oleh " + f.name); DB.focus = id; UI.sent = { f: Object.assign({}, f), id }; UI.lookup = id; save();
+      } else UI.sent = { f: Object.assign({}, f), id: "" };
+      render(); window.scrollTo(0, 0); break;
+    }
+    case "copySum": { const t = document.getElementById("sumText").textContent; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast("Ringkasan disalin"), () => toast("Pilih teks ringkasan lalu salin manual")); break; }
+    case "waPreview": UI.modal = { kind: "info", title: "Kirim via WhatsApp (preview)", text: "Di website asli, tombol ini membuka WhatsApp admin AbdanPro dengan ringkasan terisi. Nomor resmi belum dikonfirmasi, jadi demo tidak mengirim pesan sungguhan." }; render(); break;
+    case "partnerInfo": UI.modal = { kind: "info", title: "Ajukan kerja sama (preview)", text: "Di paket A, form kerja sama dikirim ke admin. Portal mitra dengan tarif khusus dan booking mandiri ada di paket C." }; render(); break;
+    case "openNav": document.getElementById("app").classList.add("open"); break;
+    case "closeNav": document.getElementById("app").classList.remove("open"); break;
+    case "notif": toast(DB.bookings.filter(b => b.status === "Menunggu").length + " booking menunggu konfirmasi"); break;
+    case "closeDrawer": if (e.target === el || el.tagName === "BUTTON") { UI.drawer = null; if (location.hash.includes("?")) history.replaceState(null, "", location.hash.split("?")[0]); render(); } break;
+    case "closeModal": UI.modal = null; render(); break;
+    case "confirm": { const b = B(UI.drawer); b.status = "Dikonfirmasi"; addLog(b, "Dikonfirmasi admin" + (paid(b) ? ", DP " + sar(paid(b)) + " tercatat" : ", belum ada DP")); UI.dtab = "dispatch"; toast(b.id + " dikonfirmasi. Lanjut tugaskan armada."); rerender(); break; }
+    case "askCancel": UI.modal = { kind: "confirm", title: "Batalkan " + UI.drawer + "?", text: "Status menjadi Dibatalkan. Riwayat dan pembayaran tetap tersimpan dan tidak dihapus.", yes: "doCancel", yesLabel: "Batalkan booking", danger: true }; render(); break;
+    case "doCancel": { const b = B(UI.drawer); b.status = "Dibatalkan"; addLog(b, "Dibatalkan admin, penugasan dilepas"); b.veh = ""; b.drv = ""; UI.modal = null; toast(b.id + " dibatalkan"); rerender(); break; }
+    case "payDP": document.getElementById("payAmt").value = Math.min(remain(B(UI.drawer)), Math.round(B(UI.drawer).price / 2)); break;
+    case "payFull": document.getElementById("payAmt").value = remain(B(UI.drawer)); break;
+    case "pay": {
+      const b = B(UI.drawer), amt = Math.round(+document.getElementById("payAmt").value), err = document.getElementById("payErr");
+      if (!(amt > 0)) { err.textContent = "Isi jumlah lebih dari 0"; break; }
+      if (amt > remain(b)) { err.textContent = "Melebihi sisa tagihan " + sar(remain(b)); break; }
+      DB.payments.push({ id: "PAY-" + (DB.payments.length + 1), bk: b.id, amt, method: document.getElementById("payMethod").value, note: paid(b) ? "Pembayaran" : "DP" });
+      addLog(b, "Pembayaran " + sar(amt) + " dicatat"); toast(sar(amt) + " tercatat. Sisa " + sar(remain(b))); rerender(); break;
+    }
+    case "reschedule": {
+      const b = B(UI.drawer), nd = document.getElementById("rsDate").value, nt = document.getElementById("rsTime").value;
+      if (!nd || nd < DEMO_DATE || !nt) { toast("Tanggal atau jam tidak valid"); break; }
+      b.date = nd; b.time = nt; addLog(b, "Jadwal diubah ke " + dateLabel(nd) + " " + nt); toast("Jadwal " + b.id + " diubah"); rerender(); break;
+    }
+    case "assign": {
+      const b = B(UI.drawer), v = UI.assignV || b.veh, dd = UI.assignD || b.drv;
+      if (conflicts(b, v, dd).length) { toast("Masih ada bentrok"); break; }
+      b.veh = v; b.drv = dd; b.type = V(v).type; b.status = "Ditugaskan"; addLog(b, "Ditugaskan: " + V(v).plate + " dan driver " + Dr(dd).n);
+      UI.assignV = UI.assignD = ""; toast(b.id + " ditugaskan ke " + Dr(dd).n + ". Tugas muncul di portal driver."); rerender(); break;
+    }
+    case "newBooking": UI.modal = { kind: "newbk", f: { cust: "", src: "WhatsApp", partner: DB.partners[0].id, route: "jed-mak", type: "staria", date: DEMO_DATE, time: "19:00", pax: 4, pickup: "Bandara Jeddah", drop: "Hotel di Makkah" } }; render(); break;
+    case "saveNewBk": {
+      const f = UI.modal.f, E = {};
+      if (!f.cust.trim()) E.cust = "Nama wajib diisi";
+      if (!(f.pax >= 1)) E.pax = "Minimal 1"; else if (f.pax > T(f.type).cap) E.pax = "Melebihi kapasitas " + T(f.type).cap;
+      if (Object.keys(E).length) { UI.modal.e = E; render(); break; }
+      const partner = f.src === "Mitra" ? f.partner : "";
+      const id = "TRP-" + String(DB.seq++).padStart(3, "0");
+      const b = { id, cust: partner ? P(partner).n : f.cust, partner, src: f.src, route: f.route, type: f.type, pax: +f.pax, bag: +f.pax, date: f.date, time: f.time, price: partner ? partnerPrice(f.route, f.type) : publicPrice(f.route, f.type), veh: "", drv: "", status: "Menunggu", pickup: f.pickup, drop: f.drop, flight: "", phone: "+62 8XX XXXX XXXX", note: "", log: [] };
+      DB.bookings.push(b); addLog(b, "Booking dibuat admin (" + f.src + ")"); UI.modal = null; UI.drawer = id; UI.dtab = "overview"; toast(id + " tersimpan sebagai Menunggu"); rerender(); break;
+    }
+    case "newMaint": UI.modal = { kind: "maint" }; render(); break;
+    case "saveMaint": {
+      const m = { id: "M" + (DB.maint.length + 2), veh: document.getElementById("mtVeh").value, date: document.getElementById("mtDate").value, start: document.getElementById("mtS").value, end: document.getElementById("mtE").value, note: document.getElementById("mtNote").value || "Servis" };
+      if (!m.date || !m.start || !m.end || mins(m.end) <= mins(m.start)) { document.getElementById("mtErr").textContent = "Jam selesai harus setelah jam mulai"; break; }
+      const clash = DB.bookings.filter(b => b.veh === m.veh && b.date === m.date && live(b) && b.status !== "Selesai" && mins(b.time) < mins(m.end) && mins(m.start) < endOf(b));
+      if (clash.length) { document.getElementById("mtErr").textContent = "Bentrok dengan " + clash.map(b => b.id).join(", ") + ". Pindahkan penugasan dulu."; break; }
+      DB.maint.push(m); UI.modal = null; toast("Jadwal maintenance tersimpan"); rerender(); break;
+    }
+    case "finish": {
+      const b = B(UI.modal.id), c = Math.round(+document.getElementById("finCost").value);
+      if (!(c >= 0) || document.getElementById("finCost").value === "") { document.getElementById("finErr").textContent = "Isi biaya aktual"; break; }
+      DB.expenses.push({ id: "EXP-" + (DB.expenses.length + 1), bk: b.id, amt: c, note: "Biaya aktual dari driver " + Dr(b.drv).n });
+      b.status = "Selesai"; addLog(b, "Selesai, biaya aktual " + sar(c) + ", margin kotor " + sar(b.price - c)); UI.modal = null; toast(b.id + " selesai. Margin kotor " + sar(b.price - c)); rerender(); break;
+    }
+    case "lookup": UI.lookup = document.getElementById("lookRef").value.trim(); render(); break;
+    case "partnerSubmit": {
+      const f = UI.pf, p = DB.partners[0];
+      if (!(f.pax >= 1) || f.pax > T(f.type).cap) { UI.perr = { pax: "Pax harus 1 sampai " + T(f.type).cap + " untuk " + T(f.type).t }; render(); break; }
+      UI.perr = {};
+      const id = "TRP-" + String(DB.seq++).padStart(3, "0");
+      const b = { id, cust: p.n, partner: p.id, src: "Mitra", route: f.route, type: f.type, pax: +f.pax, bag: +f.pax, date: f.date, time: f.time, price: partnerPrice(f.route, f.type), veh: "", drv: "", status: "Menunggu", pickup: f.pickup, drop: f.drop, flight: "", phone: "+62 8XX XXXX XXXX", note: f.group, log: [] };
+      DB.bookings.push(b); addLog(b, "Booking dikirim dari portal mitra " + p.n); DB.focus = id; UI.pf = null; toast(id + " terkirim ke admin dengan harga mitra " + sar(b.price)); save(); location.hash = "#/c/partner/bookings"; break;
+    }
+    case "askReset": UI.modal = { kind: "confirm", title: "Reset simulasi?", text: "Semua booking, pembayaran, dan perubahan demo kembali ke data awal.", yes: "doReset", yesLabel: "Reset" }; render(); break;
+    case "doReset": DB = seed(); save(); Object.assign(UI, { drawer: null, modal: null, sent: null, bf: null, step: 1, lookup: "", pf: null }); toast("Simulasi direset"); render(); break;
+    case "pvPdf": toast("Invoice dan voucher PDF tersedia di versi produksi"); break;
+    case "pvExport": toast("Export Excel tersedia di versi produksi"); break;
+    case "pvAdd": toast("Tambah dan ubah data armada tersedia di versi produksi"); break;
+    case "pvVoucher": toast("Voucher PDF tersedia di versi produksi"); break;
+    case "pvHelp": UI.modal = { kind: "info", title: "Bantuan", text: "Di produksi, tombol ini menghubungkan pelanggan ke admin AbdanPro lewat nomor resmi." }; render(); break;
+  }
+});
+document.addEventListener("change", e => {
+  const t = e.target, d = t.dataset;
+  if (d.q) { UI.q[d.q] = d.q === "pax" ? +t.value : t.value; return render(); }
+  if (d.bf) { UI.bf[d.bf] = ["pax", "bag"].includes(d.bf) ? +t.value : t.value; if (["pax", "bag", "route"].includes(d.bf) && UI.bf.type && (T(UI.bf.type).cap < UI.bf.pax || T(UI.bf.type).bag < UI.bf.bag)) UI.bf.type = ""; return render(); }
+  if (d.f) { if (d.f === "driver") { UI.driver = t.value; } else UI[d.f] = t.value; return render(); }
+  if (d.assign) { if (d.assign === "v") UI.assignV = t.value; else UI.assignD = t.value; return render(); }
+  if (d.nb) { UI.modal.f[d.nb] = d.nb === "pax" ? +t.value : t.value; return render(); }
+  if (d.pf) { UI.pf[d.pf] = d.pf === "pax" ? +t.value : t.value; return render(); }
+  if (d.rate) { const v = Math.round(+t.value); if (v >= 50) { DB.rates[d.rate] = v; DB.cmsLog.unshift({ at: "15 Des", t: "Tarif " + R(d.rate).t + " diubah ke " + sar(v) }); toast("Tarif diperbarui. Booking lama tetap memakai harga lamanya."); rerender(); } else { toast("Tarif minimal SAR 50"); render(); } return; }
+  if (d.faq) { DB.faq[+d.faq].on = t.checked; DB.cmsLog.unshift({ at: "15 Des", t: (t.checked ? "Menampilkan" : "Menyembunyikan") + " tanya jawab" }); return rerender(); }
+});
+document.addEventListener("input", e => { if (e.target.dataset.f === "resQ") { UI.resQ = e.target.value; const pos = e.target.selectionStart; render(); const i = document.querySelector('[data-f="resQ"]'); if (i) { i.focus(); i.setSelectionRange(pos, pos); } } });
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") { if (UI.modal) { UI.modal = null; render(); } else if (UI.drawer) { UI.drawer = null; render(); } }
+  if (e.key === "Enter" && e.target.matches("tr[data-open]")) e.target.click();
+  if (e.key === "Enter" && e.target.dataset.act === "gsearch") { const v = e.target.value.trim().toUpperCase(); const b = DB.bookings.find(x => x.id === v || x.cust.toUpperCase().includes(v)); if (b) { UI.drawer = b.id; UI.dtab = "overview"; render(); } else toast("Booking tidak ditemukan"); }
+});
+
+/* Skenario C: form customer sudah terisi supaya angka sesuai brief (SAR 300, DP 150, biaya 180) */
+function prefillC() { if (parse().pkg === "c" && !UI.bf) UI.bf = newBF({ route: "zmak", type: "hiace", date: DEMO_DATE, time: "15:00", pax: 8, bag: 6, name: "Keluarga Hasan", phone: "+62 812 0000 0000", pickup: "Hotel di Makkah", drop: "Hotel di Makkah", note: "Mohon driver berbahasa Indonesia" }); }
+window.addEventListener("hashchange", prefillC);
+if (!location.hash) location.replace("#/c");
+lastPath = location.hash.split("?")[0];
+prefillC(); render();
+</script>
+</body>
+</html>

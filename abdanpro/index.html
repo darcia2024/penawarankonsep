@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proposal Digital AbdanPro · Dar Dev</title>
+<meta name="description" content="Proposal Dar Dev untuk AbdanPro Transport Umroh: website pemasaran, sistem operasional, atau platform terintegrasi, lengkap dengan demo yang bisa dicoba.">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap">
+<style>
+  :root {
+    --paper: #f4f3ef; --ivory: #fbfaf7; --ink: #151a2b; --ink-2: #474d61; --faint: #6f7486; --line: #dcdbe4;
+    --blue: #2f45a8; --navy: #141f52; --soft: #e6e9f7; --gold: #b8892a; --gold-2: #e6c25c; --gold-soft: #f6ecd2; --ok: #2c7a55; --red: #b5523b;
+    --sans: "Satoshi", "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.6 var(--sans); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, h4, p, ul, ol { margin: 0; padding: 0; }
+  ul, ol { list-style: none; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; padding: 0; }
+  :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
+  h1, h2 { font-weight: 700; letter-spacing: -.045em; }
+  h2 { font-size: clamp(30px, 3.8vw, 46px); line-height: 1.06; max-width: 17em; }
+  .lead { color: var(--ink-2); font-size: 17px; max-width: 38em; margin-top: 14px; }
+  section { padding: 110px 0 0; }
+  .rule { display: flex; align-items: center; gap: 12px; color: var(--gold); font-size: 13.5px; font-weight: 500; margin-bottom: 16px; }
+  .rule::before { content: ""; width: 34px; height: 1px; background: currentColor; }
+  .btn { display: inline-flex; align-items: center; gap: 12px; border-radius: 999px; padding: 6px 6px 6px 20px; background: var(--blue); color: #fff; font-weight: 700; font-size: 15px; line-height: 1; white-space: nowrap; }
+  .btn i { width: 34px; height: 34px; border-radius: 50%; background: var(--gold-2); color: var(--navy); display: grid; place-items: center; font-style: normal; transition: transform .25s; }
+  .btn:hover i { transform: translateX(3px); }
+  .btn.line { background: transparent; color: var(--blue); box-shadow: inset 0 0 0 1px var(--blue); }
+  .btn.line i { background: var(--soft); color: var(--blue); }
+  .btn.plain { padding: 11px 18px; }
+  .pv { font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; vertical-align: 2px; }
+
+  /* Navigasi */
+  .nav { position: sticky; top: 0; z-index: 30; background: rgba(244,243,239,.92); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .nav .wrap { height: 70px; display: flex; align-items: center; gap: 22px; }
+  .pair { display: flex; align-items: center; gap: 12px; flex: none; }
+  .dar { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 15px; }
+  .dar img { width: 34px; height: 34px; border-radius: 50%; background: #fff; border: 1px solid var(--line); }
+  .x { color: var(--faint); font-size: 13.5px; }
+  .logo-slot { width: 36px; height: 36px; border-radius: 50%; background: var(--blue); border: 2px solid var(--gold-2); display: grid; place-items: center; color: var(--gold-2); font-size: 8px; font-weight: 900; line-height: 1.05; text-align: center; flex: none; }
+  .nav nav { display: flex; gap: 22px; font-size: 14.5px; color: var(--ink-2); margin-left: auto; }
+  .nav nav a:hover { color: var(--blue); }
+  .nav .btn { font-size: 14px; padding: 4px 4px 4px 16px; }
+  .nav .btn i { width: 30px; height: 30px; }
+
+  /* Pembuka */
+  .hero { padding: 70px 0 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 50px; align-items: center; }
+  .hero h1 { font-size: clamp(42px, 5.6vw, 70px); line-height: .98; }
+  .hero h1 em { font-style: normal; color: var(--blue); }
+  .hero .lead { font-size: 18px; }
+  .acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+  .facts { margin-top: 28px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--ink); }
+  .facts div { padding: 14px 14px 0 0; }
+  .facts div + div { padding-left: 14px; border-left: 1px solid var(--line); }
+  .facts b { display: block; font-size: 22px; letter-spacing: -.03em; color: var(--navy); }
+  .facts span { font-size: 13.5px; color: var(--ink-2); }
+
+  .stage { position: relative; height: 460px; }
+  .lap { position: absolute; right: 0; top: 6px; width: 88%; }
+  .scr { background: #fff; border: 8px solid #1b1f2e; border-bottom-width: 10px; border-radius: 14px 14px 0 0; aspect-ratio: 16 / 10.6; overflow: hidden; display: grid; grid-template-columns: 23% 1fr; font-size: 10px; }
+  .base { height: 12px; background: #2a2f40; border-radius: 0 0 14px 14px; margin: 0 -5%; }
+  .side { background: var(--navy); color: #fff; padding: 11px 8px; display: flex; flex-direction: column; gap: 3px; }
+  .side .brand { display: flex; align-items: center; gap: 6px; font-weight: 900; font-size: 10px; margin-bottom: 7px; color: var(--gold-2); }
+  .side .brand i { width: 15px; height: 15px; border-radius: 50%; background: var(--blue); border: 1.5px solid var(--gold-2); }
+  .side span { padding: 4px 6px; border-radius: 5px; opacity: .72; font-size: 9px; }
+  .side span.on { background: rgba(255,255,255,.13); opacity: 1; font-weight: 700; }
+  .op { padding: 10px 11px; display: flex; flex-direction: column; gap: 7px; min-width: 0; background: #f6f7fb; }
+  .op .hd b { font-size: 12.5px; }
+  .op .hd small { display: block; color: var(--faint); font-size: 8px; }
+  .kp { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+  .kp div { background: #fff; border: 1px solid #e5e7ef; border-radius: 6px; padding: 4px 6px; }
+  .kp small { display: block; color: var(--faint); font-size: 7px; }
+  .kp b { font-size: 10.5px; color: var(--navy); }
+  .rw { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 7px; align-items: center; background: #fff; border: 1px solid #e5e7ef; border-radius: 6px; padding: 5px 7px; }
+  .rw b { font-size: 9px; font-weight: 700; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rw small { font-size: 7.5px; color: var(--faint); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rw .id { font-size: 8.5px; font-weight: 700; color: var(--navy); }
+  .sp { font-size: 7px; font-weight: 700; border-radius: 99px; padding: 2px 6px; white-space: nowrap; }
+  .sp.a { background: #e1f2f3; color: #1f7f86; } .sp.b { background: #efeaf9; color: #6a4fb0; } .sp.c { background: #e2f3ea; color: var(--ok); } .sp.d { background: var(--gold-soft); color: #86621c; }
+  .ph { position: absolute; left: 0; bottom: 0; width: 168px; height: 336px; background: #10131d; border-radius: 28px; padding: 6px; box-shadow: 0 30px 50px -24px rgba(20,31,82,.55); }
+  .ph .in { height: 100%; border-radius: 23px; overflow: hidden; background: #f4f5f9; display: flex; flex-direction: column; font-size: 9px; }
+  .ph .top { background: var(--navy); color: #fff; padding: 14px 10px 11px; }
+  .ph .top small { opacity: .65; font-size: 7.5px; }
+  .ph .top b { display: block; font-size: 12px; }
+  .ph .jb { margin: 8px; background: #fff; border: 1px solid #e5e7ef; border-radius: 10px; padding: 8px; display: grid; gap: 4px; }
+  .ph .jb .t { font-size: 13px; font-weight: 900; color: var(--navy); }
+  .ph .go { margin: 2px 8px 0; background: var(--blue); color: #fff; text-align: center; border-radius: 99px; padding: 6px; font-weight: 700; }
+  .hint { position: absolute; right: 0; bottom: -30px; font-size: 12px; color: var(--faint); }
+
+  /* Paket */
+  .pk3 { margin-top: 44px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+  .pk { position: relative; border-radius: 24px; padding: 30px 26px 26px; background: var(--ivory); display: flex; flex-direction: column; }
+  .pk.rec { background: var(--navy); color: #fff; }
+  .pk .badge { position: absolute; top: -12px; left: 26px; background: var(--gold-2); color: var(--navy); font-size: 12.5px; font-weight: 700; padding: 4px 13px; border-radius: 999px; }
+  .pk .k { font-size: 12.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); }
+  .pk.rec .k { color: var(--gold-2); }
+  .pk h3 { margin-top: 6px; font-size: 25px; font-weight: 700; letter-spacing: -.035em; line-height: 1.1; }
+  .pk .for { margin-top: 8px; font-size: 15px; opacity: .8; }
+  .amt { margin-top: 20px; padding-top: 18px; border-top: 1px solid rgba(184,137,42,.4); display: flex; align-items: flex-start; gap: 6px; line-height: 1; }
+  .amt sup { font-size: 14px; font-weight: 500; margin-top: 7px; opacity: .7; }
+  .amt b { font-weight: 700; font-size: 54px; letter-spacing: -.055em; }
+  .amt span { align-self: flex-end; font-size: 22px; font-weight: 500; margin-bottom: 5px; }
+  .pk .per { margin-top: 6px; font-size: 13.5px; opacity: .72; }
+  .pk ul { margin: 20px 0 22px; display: grid; gap: 9px; font-size: 15px; }
+  .pk li { display: grid; grid-template-columns: 18px 1fr; gap: 8px; }
+  .pk li::before { content: "✓"; color: var(--gold); }
+  .pk.rec li::before { color: var(--gold-2); }
+  .pk .cta { margin-top: auto; display: grid; gap: 8px; }
+  .pk .cta a { display: flex; justify-content: space-between; align-items: center; border-radius: 999px; padding: 11px 18px; font-weight: 700; font-size: 14.5px; }
+  .pk .cta a.m { background: var(--ink); color: #fff; }
+  .pk.rec .cta a.m { background: var(--gold-2); color: var(--navy); }
+  .pk .cta a.s { box-shadow: inset 0 0 0 1px var(--line); }
+  .pk.rec .cta a.s { box-shadow: inset 0 0 0 1px rgba(255,255,255,.25); }
+
+  /* Detail paket */
+  .tabs { margin-top: 36px; display: inline-flex; background: var(--ivory); border-radius: 14px; padding: 4px; gap: 4px; flex-wrap: wrap; }
+  .tabs button { padding: 10px 16px; border-radius: 11px; font-weight: 700; font-size: 14.5px; color: var(--ink-2); }
+  .tabs button.on { background: var(--navy); color: #fff; }
+  .detail { margin-top: 18px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+  .detail > div { background: var(--ivory); border-radius: 22px; padding: 28px; }
+  .detail h3 { font-size: 20px; letter-spacing: -.025em; }
+  .detail .lbl { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); margin: 18px 0 8px; }
+  .detail .lbl:first-child { margin-top: 0; }
+  .detail ul { display: grid; gap: 7px; font-size: 15px; }
+  .detail ul li { display: grid; grid-template-columns: 16px 1fr; gap: 8px; }
+  .detail ul li::before { content: "·"; font-weight: 900; color: var(--gold); font-size: 20px; line-height: .9; }
+  .mods { display: flex; flex-wrap: wrap; gap: 6px; }
+  .mods span { font-size: 13.5px; background: #fff; border: 1px solid var(--line); border-radius: 99px; padding: 5px 11px; }
+  .flowlist { counter-reset: f; display: grid; gap: 8px; }
+  .flowlist li { counter-increment: f; display: grid; grid-template-columns: 30px 1fr; gap: 10px; font-size: 15px; }
+  .flowlist li::before { content: counter(f); width: 26px; height: 26px; border-radius: 50%; background: var(--navy); color: #fff; font-size: 12.5px; font-weight: 700; display: grid; place-items: center; }
+
+  /* Demo */
+  .demo { margin-top: 36px; background: var(--navy); border-radius: 26px; padding: 18px; color: #fff; }
+  .demo .bar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; padding: 4px 4px 14px; }
+  .demo .seg { display: flex; gap: 4px; background: rgba(255,255,255,.08); border-radius: 12px; padding: 4px; flex-wrap: wrap; }
+  .demo .seg button { padding: 8px 14px; border-radius: 9px; font-weight: 700; font-size: 14px; color: rgba(255,255,255,.72); }
+  .demo .seg button.on { background: #fff; color: var(--navy); }
+  .demo .sim { font-size: 12px; font-weight: 900; letter-spacing: .1em; background: var(--gold-2); color: var(--navy); border-radius: 6px; padding: 3px 8px; }
+  .demo .bar a { margin-left: auto; }
+  .frame { background: #fff; border-radius: 16px; overflow: hidden; height: 640px; }
+  .frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .try { margin-top: 14px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; font-size: 14px; color: rgba(255,255,255,.82); }
+  .try li { background: rgba(255,255,255,.06); border-radius: 12px; padding: 11px 13px; }
+  .try b { color: var(--gold-2); }
+
+  /* Matriks */
+  .mx { margin-top: 36px; border-radius: 22px; overflow-x: auto; background: var(--ivory); }
+  .mx table { width: 100%; border-collapse: collapse; min-width: 680px; }
+  .mx th, .mx td { padding: 13px 16px; border-bottom: 1px solid var(--line); text-align: center; font-size: 15px; }
+  .mx th:first-child, .mx td:first-child { text-align: left; }
+  .mx thead th { font-size: 16px; font-weight: 700; padding-top: 18px; }
+  .mx td:nth-child(4), .mx th:nth-child(4) { background: rgba(47,69,168,.06); }
+  .mx .y { color: var(--blue); font-weight: 900; }
+  .mx .n { color: #b5b7c2; }
+  .mx .p { font-size: 13px; color: var(--ink-2); }
+  .mx tfoot td { font-weight: 700; font-size: 16px; border-bottom: 0; }
+
+  /* Investasi */
+  .inv { margin-top: 36px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+  .choose { display: grid; gap: 10px; }
+  .choose label { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: center; background: var(--ivory); border: 1.5px solid transparent; border-radius: 16px; padding: 15px 18px; cursor: pointer; }
+  .choose label:has(input:checked) { border-color: var(--blue); background: #fff; }
+  .choose input { width: 18px; height: 18px; accent-color: var(--blue); }
+  .choose b { display: block; font-size: 16px; }
+  .choose small { color: var(--faint); font-size: 13.5px; }
+  .choose .p { font-weight: 700; font-size: 17px; letter-spacing: -.02em; white-space: nowrap; }
+  .calc { background: var(--navy); color: #fff; border-radius: 22px; padding: 28px; }
+  .calc .row { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid rgba(255,255,255,.12); font-size: 15.5px; }
+  .calc .row b { font-size: 18px; letter-spacing: -.02em; }
+  .calc .big b { font-size: 30px; color: var(--gold-2); }
+  .calc label { display: flex; gap: 10px; align-items: center; margin-top: 14px; font-size: 14px; opacity: .85; }
+  .calc input[type=range] { flex: 1; accent-color: var(--gold-2); }
+  .scope { margin-top: 16px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+  .scope > div { background: var(--ivory); border-radius: 22px; padding: 26px; }
+  .scope h3 { font-size: 18px; letter-spacing: -.02em; }
+  .scope ul { margin-top: 12px; display: grid; gap: 8px; font-size: 15px; }
+  .scope li { display: grid; grid-template-columns: 18px 1fr; gap: 8px; }
+  .scope .in li::before { content: "✓"; color: var(--ok); font-weight: 700; }
+  .scope .out li::before { content: "×"; color: var(--red); font-weight: 700; }
+  .disc { margin-top: 16px; background: var(--gold-soft); border-radius: 22px; padding: 26px; }
+  .disc h3 { font-size: 18px; letter-spacing: -.02em; }
+  .disc ul { margin-top: 12px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 24px; font-size: 15px; color: #5b4615; }
+  .disc li::before { content: "? "; font-weight: 900; color: var(--gold); }
+
+  .end { margin: 110px 0 0; background: var(--navy); color: #fff; border-radius: 30px; padding: 56px 46px; display: grid; grid-template-columns: minmax(0, 1.3fr) auto; gap: 26px; align-items: end; }
+  .end h2 { color: #fff; }
+  .end p { color: rgba(255,255,255,.8); margin-top: 12px; max-width: 32em; }
+  .end .acts { margin-top: 0; flex-direction: column; align-items: stretch; }
+  .end .btn { background: var(--gold-2); color: var(--navy); justify-content: space-between; }
+  .end .btn i { background: var(--navy); color: var(--gold-2); }
+  .end .btn.line { background: transparent; color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.35); }
+  .end .btn.line i { background: rgba(255,255,255,.12); color: #fff; }
+  .foot { padding: 30px 0 44px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 14px; color: var(--ink-2); }
+  .toast { position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 20px); background: var(--ink); color: #fff; border-radius: 12px; padding: 11px 16px; font-size: 14px; opacity: 0; pointer-events: none; transition: .25s; z-index: 50; }
+  .toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (max-width: 1000px) {
+    .nav nav { display: none; }
+    .nav .btn { margin-left: auto; }
+    .hero { grid-template-columns: minmax(0, 1fr); }
+    .stage { max-width: 560px; width: 100%; margin: 6px auto 0; }
+    .pk3, .inv, .scope { grid-template-columns: minmax(0, 1fr); }
+    .pk3 { gap: 22px; }
+    .detail { grid-template-columns: minmax(0, 1fr); }
+    .try { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 620px) {
+    .wrap { padding: 0 16px; }
+    section { padding-top: 84px; }
+    .hero { padding-top: 36px; }
+    .x, .pair .cl { display: none; }
+    .facts { grid-template-columns: minmax(0, 1fr); }
+    .facts div, .facts div + div { padding: 12px 0 0; border-left: 0; }
+    .stage { height: 540px; }
+    .lap { width: 100%; top: 0; }
+    .scr { grid-template-columns: 1fr; border-width: 6px; }
+    .side { display: none; }
+    .kp { grid-template-columns: 1fr 1fr; }
+    .ph { left: auto; right: 6px; bottom: 28px; width: 150px; height: 300px; }
+    .hint { left: 0; right: auto; bottom: 34px; width: calc(100% - 175px); }
+    .detail > div, .scope > div, .disc, .calc { padding: 22px 18px; }
+    .disc ul { grid-template-columns: minmax(0, 1fr); }
+    .frame { height: 560px; }
+    .demo { padding: 10px; border-radius: 20px; }
+    .demo .bar a { margin-left: 0; }
+    .end { grid-template-columns: minmax(0, 1fr); padding: 40px 22px; border-radius: 24px; }
+    .amt b { font-size: 50px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <div class="pair">
+      <span class="dar"><img src="assets/dar-mascot-128.png" alt="Maskot Dar Dev" width="34" height="34">Dar Dev</span>
+      <span class="x">untuk</span>
+      <span class="logo-slot" role="img" aria-label="Logo AbdanPro (sementara)">Abdan<br>Pro</span><b class="cl">AbdanPro</b>
+    </div>
+    <nav aria-label="Navigasi proposal"><a href="#overview">Overview</a><a href="#paket">Paket</a><a href="#demo">Demo</a><a href="#perbandingan">Perbandingan</a><a href="#investasi">Investasi</a></nav>
+    <a class="btn" href="#demo">Coba demo <i aria-hidden="true">→</i></a>
+  </div>
+</header>
+
+<main class="wrap" id="overview">
+  <section class="hero" style="padding-top:70px">
+    <div>
+      <p class="rule">Proposal digital untuk AbdanPro Transport Umroh</p>
+      <h1>Dari booking jamaah sampai laporan owner, <em>semua di satu sistem.</em></h1>
+      <p class="lead">Tiga pilihan pengembangan: website yang membangun kepercayaan dan menerima booking, sistem kerja untuk reservasi, dispatch, driver, dan keuangan, atau keduanya terhubung dalam satu database. Setiap pilihan punya demo yang bisa langsung dicoba.</p>
+      <div class="acts">
+        <a class="btn" href="#paket">Bandingkan paket <i aria-hidden="true">→</i></a>
+        <a class="btn line" href="demo/#/c" target="_blank" rel="noopener">Coba demo <i aria-hidden="true">↗</i></a>
+      </div>
+      <div class="facts">
+        <div><b>3 paket</b><span>bisa dimulai dari salah satu</span></div>
+        <div><b>3 demo</b><span>berjalan dengan data simulasi</span></div>
+        <div><b data-price="A">Rp 5 juta</b><span>harga mulai, paket A</span></div>
+      </div>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <div class="lap"><div class="scr">
+        <div class="side"><span class="brand"><i></i>AbdanPro</span><span class="on">Overview</span><span>Reservasi</span><span>Dispatch</span><span>Kalender</span><span>Armada</span><span>Keuangan</span></div>
+        <div class="op">
+          <div class="hd"><small>Sel, 15 Des 2026 · simulasi</small><b>Business overview</b></div>
+          <div class="kp"><div><small>Nilai booking</small><b>SAR 1.750</b></div><div><small>Kas diterima</small><b>SAR 1.025</b></div><div><small>Piutang</small><b>SAR 725</b></div><div><small>Margin kotor</small><b>SAR 130</b></div></div>
+          <div class="rw"><span class="id">TRP-001</span><div><b>Bandara Jeddah → Makkah</b><small>Al Hikmah Travel · Hiace · Ahmad</small></div><span class="sp a">Berlangsung</span></div>
+          <div class="rw"><span class="id">TRP-002</span><div><b>Makkah → Madinah</b><small>Keluarga Abdullah · Staria · Yusuf</small></div><span class="sp b">Ditugaskan</span></div>
+          <div class="rw"><span class="id">TRP-003</span><div><b>Ziarah Madinah</b><small>Safar Travel · Hiace · Khalid</small></div><span class="sp c">Selesai</span></div>
+          <div class="rw"><span class="id">TRP-004</span><div><b>Bandara Jeddah → Makkah</b><small>Jamaah mandiri · GMC · dari website</small></div><span class="sp d">Menunggu</span></div>
+        </div></div><div class="base"></div></div>
+      <div class="ph"><div class="in">
+        <div class="top"><small>Portal driver</small><b>Assalamu'alaikum, Ahmad</b></div>
+        <div class="jb"><span class="t">08:00</span><b>Bandara Jeddah → Makkah</b><small>Terminal Haji · 10 penumpang</small><small>Penerbangan SV 3304</small></div>
+        <span class="go">Selesaikan perjalanan</span>
+      </div></div>
+      <span class="hint">Tampilan dari demo. Semua data simulasi.</span>
+    </div>
+  </section>
+
+  <section id="paket">
+    <p class="rule">Tiga paket</p>
+    <h2>Pilih titik mulai yang paling dibutuhkan</h2>
+    <p class="lead">Harga indikatif sebelum discovery. Paket C direkomendasikan untuk jangka panjang karena website dan sistem kerja memakai data yang sama.</p>
+    <div class="pk3">
+      <article class="pk">
+        <p class="k">Paket A</p><h3>Marketing Website</h3>
+        <p class="for">Membangun kepercayaan dan mendatangkan booking dari jamaah dan travel.</p>
+        <p class="amt"><sup>Rp</sup><b data-amt="A">5</b><span>juta</span></p>
+        <p class="per">estimasi <span data-weeks="A">2</span> minggu</p>
+        <ul><li>Company profile, layanan, armada, rute dan tarif</li><li>Kalkulator estimasi dan booking 4 langkah</li><li>Ringkasan booking ke WhatsApp admin</li><li>CMS sederhana, SEO dasar, analytics</li></ul>
+        <div class="cta"><a class="m" href="demo/#/a" target="_blank" rel="noopener">Coba demo A <span>↗</span></a><a class="s" href="#detail" data-detail="A">Lihat detail <span>→</span></a></div>
+      </article>
+      <article class="pk">
+        <p class="k">Paket B</p><h3>Operational System</h3>
+        <p class="for">Mengelola reservasi, jadwal, armada, driver, dan keuangan di satu tempat.</p>
+        <p class="amt"><sup>Rp</sup><b data-amt="B">12</b><span>juta</span></p>
+        <p class="per">estimasi <span data-weeks="B">4</span> minggu</p>
+        <ul><li>Dashboard owner dengan kas, piutang, dan margin</li><li>Reservasi, dispatch, dan kalender armada</li><li>Cek bentrok jadwal dan maintenance otomatis</li><li>Portal driver, keuangan, laporan, hak akses</li></ul>
+        <div class="cta"><a class="m" href="demo/#/b" target="_blank" rel="noopener">Coba demo B <span>↗</span></a><a class="s" href="#detail" data-detail="B">Lihat detail <span>→</span></a></div>
+      </article>
+      <article class="pk rec">
+        <span class="badge">Direkomendasikan</span>
+        <p class="k">Paket C</p><h3>Integrated Platform</h3>
+        <p class="for">Website dan sistem kerja terhubung. Booking dari website langsung masuk ke operasional.</p>
+        <p class="amt"><sup>Rp</sup><b data-amt="C">15</b><span>juta</span></p>
+        <p class="per">estimasi <span data-weeks="C">6</span> minggu · hemat <span data-save>Rp 2 juta</span> dibanding A + B</p>
+        <ul><li>Semua isi paket A dan B</li><li>Booking online masuk operasional otomatis</li><li>Portal pelanggan untuk cek status perjalanan</li><li>Portal mitra travel dengan tarif B2B</li></ul>
+        <div class="cta"><a class="m" href="demo/#/c" target="_blank" rel="noopener">Coba demo C <span>↗</span></a><a class="s" href="#detail" data-detail="C">Lihat detail <span>→</span></a></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="detail">
+    <p class="rule">Detail paket</p>
+    <h2>Masalah yang diselesaikan, dan cara kerjanya</h2>
+    <div class="tabs" role="tablist" aria-label="Pilih paket">
+      <button role="tab" data-tab="A">Paket A · Marketing</button><button role="tab" data-tab="B">Paket B · Operasional</button><button role="tab" data-tab="C" class="on">Paket C · Terintegrasi</button>
+    </div>
+    <div class="detail" id="detailBody"></div>
+  </section>
+
+  <section id="demo">
+    <p class="rule">Demo</p>
+    <h2>Coba langsung, tanpa instalasi</h2>
+    <p class="lead">Demo berjalan di browser dengan data simulasi. Tidak ada transaksi, pembayaran, atau pesan WhatsApp sungguhan. Fitur yang baru ada di versi produksi diberi label preview.</p>
+    <div class="demo">
+      <div class="bar">
+        <div class="seg" role="tablist" aria-label="Pilih demo"><button data-demo="a">A · Website</button><button data-demo="b">B · Operasional</button><button data-demo="c" class="on">C · Terintegrasi</button></div>
+        <span class="sim">DATA SIMULASI</span>
+        <a class="btn plain" id="fullBtn" href="demo/#/c" target="_blank" rel="noopener">Buka layar penuh ↗</a>
+      </div>
+      <div class="frame"><iframe id="demoFrame" title="Demo AbdanPro" src="demo/#/c" loading="lazy"></iframe></div>
+      <ul class="try" id="tryList"></ul>
+    </div>
+  </section>
+
+  <section id="perbandingan">
+    <p class="rule">Perbandingan</p>
+    <h2>Yang termasuk di tiap paket</h2>
+    <div class="mx"><table>
+      <thead><tr><th>Fitur</th><th>A · Marketing</th><th>B · Operasional</th><th>C · Terintegrasi</th></tr></thead>
+      <tbody>
+        <tr><td>Company profile, katalog, rute, kalkulator</td><td class="y">✓</td><td class="n" aria-label="Tidak termasuk">·</td><td class="y">✓</td></tr>
+        <tr><td>Pengajuan booking via WhatsApp</td><td class="y">✓</td><td class="n" aria-label="Tidak termasuk">·</td><td class="y">✓</td></tr>
+        <tr><td>CMS, SEO dasar, analytics</td><td class="y">✓</td><td class="n" aria-label="Tidak termasuk">·</td><td class="y">✓</td></tr>
+        <tr><td>Dashboard owner, reservasi internal</td><td class="n" aria-label="Tidak termasuk">·</td><td class="y">✓</td><td class="y">✓</td></tr>
+        <tr><td>Armada, driver, dispatch, kalender, maintenance</td><td class="n" aria-label="Tidak termasuk">·</td><td class="y">✓</td><td class="y">✓</td></tr>
+        <tr><td>Manajemen pelanggan dan mitra</td><td class="n" aria-label="Tidak termasuk">·</td><td class="y">✓</td><td class="y">✓</td></tr>
+        <tr><td>Keuangan, invoice dan voucher PDF, laporan</td><td class="n" aria-label="Tidak termasuk">·</td><td class="y">✓</td><td class="y">✓</td></tr>
+        <tr><td>Portal driver</td><td class="n" aria-label="Tidak termasuk">·</td><td class="y">✓</td><td class="y">✓</td></tr>
+        <tr><td>Hak akses pengguna dan activity log</td><td class="p">CMS saja</td><td class="y">✓</td><td class="y">✓</td></tr>
+        <tr><td>Booking online masuk operasional otomatis</td><td class="n" aria-label="Tidak termasuk">·</td><td class="n" aria-label="Tidak termasuk">·</td><td class="y">✓</td></tr>
+        <tr><td>Pelanggan memantau status perjalanan</td><td class="n" aria-label="Tidak termasuk">·</td><td class="n" aria-label="Tidak termasuk">·</td><td class="y">✓</td></tr>
+        <tr><td>Portal mitra dan tarif B2B</td><td class="n" aria-label="Tidak termasuk">·</td><td class="n" aria-label="Tidak termasuk">·</td><td class="y">✓</td></tr>
+        <tr><td>Estimasi pengerjaan</td><td data-weeksl="A"></td><td data-weeksl="B"></td><td data-weeksl="C"></td></tr>
+      </tbody>
+      <tfoot><tr><td>Investasi</td><td data-price="A"></td><td data-price="B"></td><td data-price="C"></td></tr></tfoot>
+    </table></div>
+  </section>
+
+  <section id="investasi">
+    <p class="rule">Investasi</p>
+    <h2>Hitung pembayaran awal dan pelunasan</h2>
+    <p class="lead">Usulan DP 50% di awal dan pelunasan setelah acceptance. Harga dan estimasi dievaluasi ulang setelah discovery.</p>
+    <div class="inv">
+      <div class="choose" role="radiogroup" aria-label="Pilih paket">
+        <label><input type="radio" name="pkg" value="A"><span><b>Paket A · Marketing Website</b><small data-weeksl="A"></small></span><span class="p" data-price="A"></span></label>
+        <label><input type="radio" name="pkg" value="B"><span><b>Paket B · Operational System</b><small data-weeksl="B"></small></span><span class="p" data-price="B"></span></label>
+        <label><input type="radio" name="pkg" value="C" checked><span><b>Paket C · Integrated Platform</b><small data-weeksl="C"></small></span><span class="p" data-price="C"></span></label>
+      </div>
+      <div class="calc" aria-live="polite">
+        <div class="row"><span>Paket</span><b id="cName"></b></div>
+        <div class="row"><span>Total investasi</span><b id="cTotal"></b></div>
+        <div class="row big"><span>Pembayaran awal (DP <span id="cPct">50</span>%)</span><b id="cDp"></b></div>
+        <div class="row"><span>Pelunasan setelah acceptance</span><b id="cRest"></b></div>
+        <div class="row" style="border:0"><span>Estimasi pengerjaan</span><b id="cWeeks"></b></div>
+        <label for="dpRange">DP <input type="range" id="dpRange" min="30" max="70" step="10" value="50"> <span id="dpLbl">50%</span></label>
+      </div>
+    </div>
+    <div class="scope">
+      <div class="in"><h3>Sudah termasuk</h3><ul><li>Desain dan development sesuai paket</li><li>Konfigurasi dan deployment</li><li>Onboarding tim lewat video call</li><li>Dua putaran revisi desain</li><li>Garansi bug 30 hari setelah tayang</li></ul></div>
+      <div class="out"><h3>Dihitung terpisah</h3><ul><li>Domain dan hosting berbayar</li><li>WhatsApp API dan payment gateway</li><li>GPS real-time dan integrasi berbayar lain</li><li>Fitur tambahan di luar cakupan paket</li><li>Maintenance opsional Rp 500 ribu sampai Rp 1,5 juta per bulan</li></ul></div>
+    </div>
+    <div class="disc"><h3>Yang dikonfirmasi saat discovery</h3><ul>
+      <li>Logo dan foto resmi AbdanPro</li><li>Layanan, rute, dan tarif yang berlaku</li><li>Armada sendiri atau vendor, kapasitas dan bagasi</li><li>Alur booking dan siapa yang menyetujui</li><li>Cara pembayaran pelanggan dan driver atau vendor</li><li>Peran tim dan pembagian akses</li><li>Kontak resmi dan nomor WhatsApp</li><li>Bahasa yang dibutuhkan dan integrasi lain</li>
+    </ul></div>
+  </section>
+
+  <div class="end">
+    <div>
+      <h2>Mau mulai dari paket yang mana?</h2>
+      <p>Diskusikan kebutuhan AbdanPro lewat WhatsApp, atau salin ringkasan penawaran ini untuk dibahas bersama tim.</p>
+    </div>
+    <div class="acts">
+      <a class="btn" href="https://wa.me/6281311506025?text=Assalamu%27alaikum%20Dar%2C%20saya%20dari%20AbdanPro%20mau%20diskusi%20soal%20proposal%20website%20dan%20sistem." target="_blank" rel="noopener">Diskusikan kebutuhan <i aria-hidden="true">↗</i></a>
+      <button class="btn line" id="copyBtn">Salin ringkasan penawaran <i aria-hidden="true">⧉</i></button>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <span class="dar"><img src="assets/dar-mascot-128.png" alt="" width="34" height="34">Dar Dev · WhatsApp 0813 1150 6025</span>
+    <span>Proposal untuk AbdanPro · Desember 2026 · semua dikerjakan online</span>
+  </footer>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+  /* Konfigurasi harga di satu tempat */
+  const PKG = {
+    A: { name: "Paket A · Marketing Website", price: 5000000, weeks: 2 },
+    B: { name: "Paket B · Operational System", price: 12000000, weeks: 4 },
+    C: { name: "Paket C · Integrated Platform", price: 15000000, weeks: 6 }
+  };
+  const rp = n => "Rp " + n.toLocaleString("id-ID");
+  const juta = n => (n / 1e6).toLocaleString("id-ID") + " juta";
+  document.querySelectorAll("[data-amt]").forEach(el => el.textContent = (PKG[el.dataset.amt].price / 1e6).toLocaleString("id-ID"));
+  document.querySelectorAll("[data-weeks]").forEach(el => el.textContent = PKG[el.dataset.weeks].weeks);
+  document.querySelectorAll("[data-weeksl]").forEach(el => el.textContent = "Estimasi " + PKG[el.dataset.weeksl].weeks + " minggu");
+  document.querySelectorAll("[data-price]").forEach(el => el.textContent = "Rp " + juta(PKG[el.dataset.price].price));
+  document.querySelectorAll("[data-save]").forEach(el => el.textContent = "Rp " + juta(PKG.A.price + PKG.B.price - PKG.C.price));
+
+  /* Detail paket */
+  const DETAIL = {
+    A: { prob: ["Calon jamaah menanyakan harga dan rute yang sama berulang kali", "abdanpro.com belum bisa dibuka, link di bio kurang meyakinkan", "Booking datang tidak lengkap, admin perlu bertanya balik"], gain: ["Layanan, armada, dan estimasi tarif terbaca tanpa bertanya", "Pengajuan booking datang lengkap: rute, jadwal, penumpang, penerbangan", "Konten bisa diubah sendiri lewat CMS"], mods: ["Home", "Layanan", "Armada", "Rute & tarif", "Booking 4 langkah", "Partnership", "Tentang", "Kontak", "CMS", "SEO dasar", "Analytics"], flow: ["Calon jamaah memilih rute, tanggal, dan penumpang", "Memilih kendaraan sesuai kapasitas, estimasi muncul", "Mengisi data penjemputan", "Ringkasan dikirim ke WhatsApp admin"], demo: "a" },
+    B: { prob: ["Pesanan, jadwal, dan pembayaran tersebar di chat dan catatan", "Risiko satu kendaraan atau driver dijadwalkan dua kali", "Owner sulit melihat kas masuk, piutang, dan margin per trip"], gain: ["Satu daftar reservasi dengan status dan riwayat", "Penugasan ditolak otomatis bila bentrok atau kendaraan sedang servis", "Dashboard membedakan nilai booking, kas, piutang, dan margin"], mods: ["Overview", "Reservasi", "Trips & Dispatch", "Kalender", "Armada", "Driver", "Pelanggan", "Mitra", "Keuangan", "Laporan", "Maintenance", "Pengaturan", "Portal driver"], flow: ["Admin mencatat booking dari WhatsApp atau mitra", "Admin mencatat DP lalu mengonfirmasi", "Dispatch memilih kendaraan dan driver yang tersedia", "Driver memulai dan menyelesaikan perjalanan, mencatat biaya aktual", "Owner melihat kas, piutang, dan margin"], demo: "b" },
+    C: { prob: ["Booking dari website tetap harus diketik ulang ke catatan operasional", "Jamaah bertanya status jemputan lewat chat", "Travel mitra memesan lewat chat dan sulit melacak tagihannya"], gain: ["Satu booking mengalir dari website ke admin, driver, dan owner tanpa input ulang", "Pelanggan memantau status dan sisa pembayaran lewat kode booking", "Mitra memesan dengan tarif khusus dan melihat tagihannya sendiri"], mods: ["Semua modul A", "Semua modul B", "Portal pelanggan", "Portal mitra", "Tarif B2B", "Satu database"], flow: ["Customer atau mitra mengirim booking", "Booking masuk admin sebagai Menunggu, lengkap dengan sumbernya", "Admin mencatat DP dan mengonfirmasi", "Dispatch menugaskan kendaraan dan driver, bentrok dicek", "Driver memulai lalu menyelesaikan perjalanan dengan biaya aktual", "Customer melihat status selesai, owner melihat margin dan piutang"], demo: "c" }
+  };
+  const TRY = {
+    a: ["<b>Cek harga:</b> ubah rute, tanggal, dan penumpang, estimasi berubah", "<b>Booking:</b> 4 langkah dengan validasi kapasitas, lalu salin ringkasan", "<b>CMS:</b> ubah tarif, website ikut berubah"],
+    b: ["<b>Reservasi:</b> buka TRP-004, catat DP, lalu konfirmasi", "<b>Dispatch:</b> coba tugaskan kendaraan yang bentrok, sistem menolak", "<b>Portal driver:</b> selesaikan TRP-001, dashboard ikut berubah"],
+    c: ["<b>Ikuti petunjuk</b> di bilah biru: satu booking berpindah dari customer ke admin, driver, dan owner", "<b>Ganti peran</b> kapan saja tanpa kehilangan data", "<b>Reset</b> untuk mengulang dari awal"]
+  };
+  function showDetail(k) {
+    const d = DETAIL[k];
+    document.querySelectorAll("[data-tab]").forEach(b => { const on = b.dataset.tab === k; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
+    document.getElementById("detailBody").innerHTML = `
+      <div><p class="lbl">Masalah yang diselesaikan</p><ul>${d.prob.map(x => "<li>" + x + "</li>").join("")}</ul><p class="lbl">Manfaat</p><ul>${d.gain.map(x => "<li>" + x + "</li>").join("")}</ul></div>
+      <div><p class="lbl">Modul</p><div class="mods">${d.mods.map(x => "<span>" + x + "</span>").join("")}</div><p class="lbl">Alur pengguna</p><ol class="flowlist">${d.flow.map(x => "<li>" + x + "</li>").join("")}</ol>
+      <p style="margin-top:18px"><a class="btn plain" href="demo/#/${d.demo}" target="_blank" rel="noopener">Coba demo paket ${k} ↗</a></p></div>`;
+  }
+  document.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click", () => showDetail(b.dataset.tab)));
+  document.querySelectorAll("[data-detail]").forEach(a => a.addEventListener("click", () => showDetail(a.dataset.detail)));
+  showDetail("C");
+
+  /* Demo tersemat */
+  function showDemo(k) {
+    document.querySelectorAll("[data-demo]").forEach(b => b.classList.toggle("on", b.dataset.demo === k));
+    const url = "demo/#/" + k;
+    document.getElementById("demoFrame").src = url;
+    document.getElementById("fullBtn").href = url;
+    document.getElementById("tryList").innerHTML = TRY[k].map(x => "<li>" + x + "</li>").join("");
+  }
+  document.querySelectorAll("[data-demo]").forEach(b => b.addEventListener("click", () => showDemo(b.dataset.demo)));
+  document.getElementById("tryList").innerHTML = TRY.c.map(x => "<li>" + x + "</li>").join("");
+
+  /* Kalkulator investasi */
+  function calc() {
+    const k = document.querySelector("input[name=pkg]:checked").value, p = PKG[k], pct = +document.getElementById("dpRange").value;
+    document.getElementById("cName").textContent = p.name.split(" · ")[0];
+    document.getElementById("cTotal").textContent = rp(p.price);
+    document.getElementById("cDp").textContent = rp(p.price * pct / 100);
+    document.getElementById("cRest").textContent = rp(p.price * (100 - pct) / 100);
+    document.getElementById("cWeeks").textContent = p.weeks + " minggu";
+    document.getElementById("cPct").textContent = pct; document.getElementById("dpLbl").textContent = pct + "%";
+  }
+  document.querySelectorAll("input[name=pkg], #dpRange").forEach(el => el.addEventListener("input", calc));
+  calc();
+
+  /* Salin ringkasan */
+  function toast(m) { const t = document.getElementById("toast"); t.textContent = m; t.classList.add("on"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("on"), 2600); }
+  document.getElementById("copyBtn").addEventListener("click", () => {
+    const k = document.querySelector("input[name=pkg]:checked").value, pct = +document.getElementById("dpRange").value;
+    const lines = ["Ringkasan penawaran Dar Dev untuk AbdanPro Transport Umroh", ""];
+    Object.entries(PKG).forEach(([key, p]) => lines.push(p.name + ": " + rp(p.price) + ", estimasi " + p.weeks + " minggu"));
+    lines.push("", "Pilihan saat ini: " + PKG[k].name, "DP " + pct + "%: " + rp(PKG[k].price * pct / 100), "Pelunasan setelah acceptance: " + rp(PKG[k].price * (100 - pct) / 100), "", "Termasuk: desain, development, deployment, onboarding, 2 putaran revisi desain, garansi bug 30 hari.", "Terpisah: domain, hosting berbayar, WhatsApp API, payment gateway, GPS, fitur tambahan.", "Harga indikatif, dievaluasi ulang setelah discovery.", "", "Proposal dan demo: " + location.href.split("#")[0]);
+    const text = lines.join("\n");
+    (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(() => toast("Ringkasan penawaran disalin"), () => toast("Browser tidak mengizinkan salin otomatis"));
+  });
+</script>
+</body>
+</html>
