@@ -738,6 +738,159 @@
     .band figure:last-child { display: none; }
     .line { grid-template-columns: minmax(0, 1fr); }
   }
+  /* ===== Dashboard: serasi dengan website (krem, biru tua, emas) ===== */
+  :root {
+    --bg: #F6F2EA; --surface: #FFFDF8; --surface-2: #F0EADD; --line: #E6DECE; --line-2: #D8CEBA;
+    --brand: #2948B0; --brand-d: #16204A; --brand-l: #E4E9F7; --accent: #C9A24B;
+    --ink: #1C2030; --ink-2: #6A6760; --faint: #9A958A;
+    --board: #16204A; --board-2: #233168; --board-ink: #F6F1E4; --board-dim: #98A3C8;
+    --r: 12px; --rc: 20px; --rm: 22px;
+    --shadow: 0 18px 40px -24px rgba(22, 32, 74, .35);
+  }
+  h1, h2 { text-transform: none; font-weight: 600; letter-spacing: -.025em; line-height: 1.1; }
+  .ph { margin-bottom: 22px; }
+  .ph h1 { font-size: 30px; color: var(--ink); }
+  .ph p { color: var(--ink-2); }
+  .pt-head h1, .bk h1 { font-size: 34px; line-height: 1.08; }
+  .cap { font: 600 11px/1 var(--sans); letter-spacing: .12em; color: var(--brand); background: var(--brand-l); padding: 7px 11px; border-radius: 999px; }
+  .cap::before { width: 6px; height: 6px; border: 0; border-radius: 50%; background: var(--accent); }
+  .partner .cap, .refcard .cap { background: rgba(255,255,255,.1); color: var(--accent); }
+  .crumb { font: 500 13px var(--sans); text-transform: none; letter-spacing: 0; color: var(--ink-2); }
+  .crumb b, .crumb strong { color: var(--ink); }
+
+  /* Tombol, label, tabel */
+  .btn { border-radius: 999px; padding: 0 18px; }
+  .btn:not(.ghost):not(.danger):not(.text):not(.ok):not(.gold) { background: var(--brand-d); }
+  .btn:not(.ghost):not(.danger):not(.text):not(.ok):not(.gold):hover:not(:disabled) { background: var(--brand); }
+  .btn.gold { background: var(--accent); color: var(--brand-d); }
+  .btn.gold:hover:not(:disabled) { background: #D8B25E; }
+  .btn.ghost { background: var(--surface); }
+  .pill { border-radius: 999px; font: 600 11.5px/1.6 var(--sans); letter-spacing: .01em; text-transform: none; padding: 2px 10px; }
+  th { font: 600 11px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+  .stat b, .num, .kv dd, .sumbox .tot b, .vopt .pr, .rt .p b { font-family: var(--sans); letter-spacing: -.02em; }
+  .num { font-variant-numeric: tabular-nums; }
+  .card, .tbl, .cal, .fleet, .stat { border-radius: var(--rc); border-color: var(--line); box-shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 10px 30px -26px rgba(22, 32, 74, .35); }
+  .tbl .tb, .tbl .tf, .drawer .df { background: transparent; }
+  .tbl tbody tr { transition: background var(--t); }
+  .tbl tbody tr:hover { background: #FBF7EF; }
+  .stat { position: relative; overflow: hidden; padding: 18px 20px; }
+  .stat::after { content: ""; position: absolute; right: -26px; top: -26px; width: 84px; height: 84px; border-radius: 50%; background: var(--brand-l); opacity: .55; }
+  .stat small { position: relative; z-index: 1; }
+  .stat b { font-size: 28px; font-weight: 600; color: var(--brand-d); }
+  .seg { border-radius: 999px; background: var(--surface-2); }
+  .seg button { border-radius: 999px; padding: 0 14px; }
+  .tabs button.on { border-color: var(--accent); }
+  .field input, .field select, .field textarea { border-radius: 12px; background: var(--surface); }
+  .note { border-radius: 14px; }
+
+  /* Sidebar biru tua, penanda emas */
+  .sb { background: var(--board); padding: 18px 14px; }
+  .sb .logo { padding: 2px 6px 20px; }
+  .sb .grp { font: 600 10.5px var(--sans); letter-spacing: .14em; color: #6F7BA6; }
+  .sb a.it { height: 38px; border-radius: 12px; color: #C9D0E8; }
+  .sb a.it:hover { background: rgba(255,255,255,.06); color: #fff; }
+  .sb a.it.on { background: rgba(255,255,255,.1); color: #fff; box-shadow: none; }
+  .sb a.it.on::after { content: ""; margin-left: auto; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .sb a.it.on:has(.n)::after, .sb a.it.on:has(.pv)::after { display: none; }
+  .sb a.it .n { border-radius: 999px; padding: 0 7px; }
+  .sb .me { border-radius: 14px; background: rgba(255,255,255,.05); border-top: 0; padding: 10px; margin-top: auto; }
+
+  /* Bilah atas */
+  .topbar { background: rgba(246, 242, 234, .9); border-bottom-color: var(--line); }
+  .search { border-radius: 999px; background: var(--surface); border-color: var(--line); }
+  .icbtn { border-radius: 999px; background: var(--surface); border-color: var(--line); }
+  .profile .av { background: var(--brand-d); color: #fff; }
+
+  /* Papan jemput tetap gaya bandara, dibuat lebih lembut */
+  .dboard { background: radial-gradient(600px 260px at 100% 0%, #233168 0%, rgba(35, 49, 104, 0) 70%), var(--board); border-radius: 24px; padding: 22px 22px 12px; box-shadow: 0 30px 60px -32px rgba(22, 32, 74, .6); }
+  .dhead { border-bottom: 1px solid rgba(201, 162, 75, .55); }
+  .dhead > span:first-child { font: 600 22px/1.1 var(--sans); text-transform: none; letter-spacing: -.01em; }
+  .dhead small { font-family: var(--sans); }
+  .rt2 { font: 600 17px/1.15 var(--sans); text-transform: none; letter-spacing: 0; }
+  .fl i { background: var(--board-2); border-radius: 4px; }
+
+  /* Kalender, laci, modal */
+  .cal .hrs, .cal .corner { background: #FBF7EF; }
+  .cal .ev { border-radius: 10px; background: var(--brand-l); border-color: #CBD5F0; }
+  .drawer { border-radius: 24px 0 0 24px; background: var(--surface); }
+  .modal .box { border-radius: var(--rm); }
+
+  /* Armada */
+  .fleet .pic small { border-radius: 999px; padding: 3px 10px; font-weight: 600; color: var(--ink); }
+
+  /* Halaman booking dan portal */
+  .qbook, .sumbox, .refcard, .job { border-radius: 20px; }
+  .sumbox::before { border-radius: 20px 20px 0 0; }
+  .job .top b { color: var(--brand-d); }
+  .driver-pg { background: radial-gradient(700px 360px at 50% 0%, #E8DFCC 0%, rgba(232, 223, 204, 0) 70%), var(--bg); }
+  .fleet .pic, .vcard .vpic, .vthumb { background: #E9E3D7; }
+  .prog span { overflow: hidden; text-overflow: ellipsis; font-family: var(--sans); font-size: 11.5px; }
+
+  @media (max-width: 640px) {
+    .ph h1 { font-size: 24px; }
+    .stat b { font-size: 22px; }
+    .dboard { border-radius: 18px; padding: 16px 12px 6px; }
+    .dhead > span:first-child { font-size: 18px; }
+    .rt2 { font-size: 14.5px; }
+    .drawer { border-radius: 0; }
+    .grid.g2:has(> .stat) { grid-template-columns: 1fr 1fr; gap: 10px !important; }
+    .grid.g2 > .stat { padding: 14px; }
+    .grid.g2 > .stat small { font-size: 12px; }
+    .grid.g2 > .stat em { font-size: 11.5px; }
+    .subbar .muted { display: none; }
+  }
+
+  /* Papan jemput hari ini */
+  .jb { padding: 22px; }
+  .jb-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .jb-title { display: block; font: 600 22px/1.1 var(--sans); letter-spacing: -.01em; color: #fff; }
+  .jb-head small { display: block; margin-top: 6px; font-size: 12.5px; color: var(--board-dim); }
+  .jb-head .ar { font: 500 20px/1.2 var(--ar); color: var(--accent); direction: rtl; }
+  .jb-chips { margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .jb-chips > span { display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px; border-radius: 999px; background: rgba(255,255,255,.07); font-size: 12px; font-weight: 500; color: #E4E8F5; }
+  .jb-list { margin-top: 16px; display: grid; gap: 8px; }
+  .jb-row { --c: #8FA0D6; position: relative; display: grid; grid-template-columns: 108px minmax(0, 1fr) 150px 118px; gap: 16px; align-items: center; width: 100%; padding: 12px 14px 12px 16px; border-radius: 16px; background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.06); text-align: left; color: var(--board-ink); overflow: hidden; transition: background .2s, border-color .2s, transform .2s; }
+  .jb-row::before { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 3px; border-radius: 0 3px 3px 0; background: var(--c); }
+  button.jb-row { cursor: pointer; }
+  button.jb-row:hover { background: rgba(255,255,255,.08); border-color: rgba(201,162,75,.35); transform: translateX(2px); }
+  .jb-row.w { --c: #E2B651; } .jb-row.g { --c: #6FD3A0; } .jb-row.b { --c: #F0C566; } .jb-row.d { --c: #7E89B2; } .jb-row.r { --c: #FF8E8E; } .jb-row.c { --c: #8FA0D6; }
+  .jb-row.d { opacity: .72; }
+  .jb-time { display: grid; gap: 5px; }
+  .jb-time .fl i { font-size: 17px; width: 1.05em; height: 1.6em; line-height: 1.6em; background: #0E1638; color: #fff; }
+  .jb-time small { font: 500 11px var(--mono); color: var(--board-dim); letter-spacing: .02em; white-space: nowrap; }
+  .jb-route { min-width: 0; display: grid; gap: 5px; }
+  .jb-codes { display: flex; align-items: center; gap: 10px; }
+  .jb-codes b { font: 600 18px/1 var(--mono); letter-spacing: .04em; color: #fff; }
+  .jb-line { position: relative; flex: 1; max-width: 120px; height: 2px; background: repeating-linear-gradient(90deg, rgba(255,255,255,.28) 0 5px, transparent 5px 9px); }
+  .jb-line em { position: absolute; left: 0; top: 50%; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 4px rgba(255,255,255,.06); }
+  .jb-row.g .jb-line em, .jb-row.w .jb-line em, .jb-row.c .jb-line em { left: 0; }
+  .jb-row.b .jb-line em { left: 55%; animation: jb-move 2.4s ease-in-out infinite alternate; }
+  .jb-row.d .jb-line em { left: calc(100% - 8px); }
+  @keyframes jb-move { from { left: 30%; } to { left: 70%; } }
+  .jb-route small { font-size: 12.5px; color: var(--board-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .jb-route small strong { color: #DDE2F2; font-weight: 600; }
+  .jb-who { display: flex; align-items: center; gap: 10px; min-width: 0; font-size: 12px; color: var(--board-dim); line-height: 1.3; }
+  .jb-who .i { width: 30px; height: 30px; padding: 6px; border-radius: 10px; background: rgba(255,255,255,.07); color: var(--accent); flex: none; }
+  .jb-who b { display: block; font: 600 12.5px var(--sans); color: #fff; white-space: nowrap; }
+  .jb-st { justify-self: end; display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 999px; background: color-mix(in srgb, var(--c) 16%, transparent); color: var(--c); font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+  .jb .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; flex: none; }
+  .jb-chips > span.b .dot { color: #F0C566; } .jb-chips > span.g .dot { color: #6FD3A0; } .jb-chips > span.w .dot { color: #E2B651; } .jb-chips > span.d .dot { color: #7E89B2; }
+  .jb-row.b .jb-st .dot { animation: blink 1.4s steps(2) infinite; }
+  @media (prefers-reduced-motion: no-preference) { .jb-row { animation: jb-in .5s calc(var(--i) * 70ms) cubic-bezier(.2,.8,.2,1) both; } }
+  @keyframes jb-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .jb-row.b .jb-line em { animation: none; } }
+  @media (max-width: 1180px) { .jb-row { grid-template-columns: 100px minmax(0, 1fr) 112px; } .jb-who { display: none; } }
+  @media (max-width: 640px) {
+    .jb { padding: 16px 12px 12px; }
+    .jb-title { font-size: 18px; }
+    .jb-head .ar { font-size: 16px; }
+    .jb-row { grid-template-columns: 72px minmax(0, 1fr); gap: 6px 12px; padding: 12px 12px 12px 14px; border-radius: 14px; }
+    .jb-time .fl i { font-size: 12.5px; }
+    .jb-time small { font-size: 10px; }
+    .jb-codes b { font-size: 15px; }
+    .jb-st { grid-column: 2; justify-self: start; padding: 4px 10px; font-size: 11.5px; }
+  }
+
   /* ===== Website: editorial elegan ===== */
   .ed { --e-bg: #F6F2EA; --e-paper: #FFFDF8; --e-soft: #EDE5D6; --e-ink: #1C2030; --e-mute: #6E6B64; --e-line: #DDD5C6; --e-acc: #2948B0; --e-navy: #16204A; --e-gold: #C9A24B; --e-serif: "DM Sans", "Helvetica Neue", Arial, sans-serif; --e-sans: "DM Sans", "Helvetica Neue", Arial, sans-serif;
     background: var(--e-bg); color: var(--e-ink); font-family: var(--e-sans); -webkit-font-smoothing: antialiased; }
@@ -1230,10 +1383,25 @@ const bookHref = pkg => pkg === "c" ? "#/c/customer/booking" : "#/a/booking";
 const CODE = { "jed-mak": ["JED", "MKH"], "mak-jed": ["MKH", "JED"], "mak-mad": ["MKH", "MED"], "zmak": ["MKH", "ZRH"], "zmad": ["MED", "ZRH"] };
 const BSTAT = { Menunggu: ["MENUNGGU", "w"], Dikonfirmasi: ["TERJADWAL", ""], Ditugaskan: ["SIAP JEMPUT", "g"], Berlangsung: ["DI JALAN", "b"], Selesai: ["TIBA", "d"], Dibatalkan: ["BATAL", "r"] };
 const flap = (s, n) => [...String(s).toUpperCase().padEnd(n || 0, " ")].map((c, i) => `<i style="--d:${i * 30}ms">${c === " " ? "&nbsp;" : esc(c)}</i>`).join("");
+const JBST = { Menunggu: ["Menunggu", "w"], Dikonfirmasi: ["Terjadwal", "c"], Ditugaskan: ["Siap jemput", "g"], Berlangsung: ["Di jalan", "b"], Selesai: ["Tiba", "d"], Dibatalkan: ["Batal", "r"] };
 function depBoard(list, opts) {
   opts = opts || {};
-  const rows = list.map(b => { const c = CODE[b.route], s = BSTAT[b.status], tag = opts.click ? `button data-open="${b.id}" aria-label="Detail ${b.id}"` : "div"; return `<${tag} class="brow"><span class="fl">${flap(b.time, 5)}</span><span class="fl">${flap((b.flight || "DARAT").slice(0, 7), 7)}</span><span class="rt2">${c[0]} <b>→</b> ${c[1]}<small>${esc(b.cust)} · ${b.pax} org · ${R(b.route).t}</small></span><span class="fl st ${s[1]}">${flap(s[0], 11)}</span></${opts.click ? "button" : "div"}>`; }).join("");
-  return `<div class="dboard"><div class="dhead"><span>${opts.title || "Jadwal jemput"}<small>${opts.sub || ""}</small></span><span class="ar">${opts.ar || "مواعيد الاستقبال"}</span></div><div class="brow bh"><span>Jam</span><span>Penerbangan</span><span>Rute</span><span>Status</span></div>${rows || '<p class="empty">Belum ada jadwal.</p>'}</div>`;
+  const tag = opts.click ? "button" : "div";
+  const rows = list.map((b, i) => {
+    const c = CODE[b.route], s = JBST[b.status] || [b.status, ""], v = b.veh ? V(b.veh) : null, d = b.drv ? Dr(b.drv) : null;
+    const who = v ? `${ic.car}<span><b>${v.plate}</b>${d ? d.n : "Driver belum ada"}</span>` : `${ic.car}<span><b>${T(b.type).t}</b>Belum ditugaskan</span>`;
+    return `<${tag} class="jb-row ${s[1]}" style="--i:${i}" ${opts.click ? `data-open="${b.id}" aria-label="Detail ${b.id}"` : ""}>
+      <span class="jb-time"><span class="fl">${flap(b.time)}</span><small>${b.flight ? "✈ " + esc(b.flight) : "Jalur darat"}</small></span>
+      <span class="jb-route"><span class="jb-codes"><b>${c[0]}</b><i class="jb-line"><em></em></i><b>${c[1]}</b></span><small><strong>${esc(b.cust)}</strong> · ${b.pax} org · ${R(b.route).t}</small></span>
+      <span class="jb-who">${who}</span>
+      <span class="jb-st"><span class="dot"></span>${s[0]}</span>
+    </${tag}>`;
+  }).join("");
+  const count = k => list.filter(b => b.status === k).length;
+  const chips = [["Berlangsung", "Di jalan", "b"], ["Ditugaskan", "Siap jemput", "g"], ["Menunggu", "Menunggu", "w"], ["Selesai", "Tiba", "d"]].filter(x => count(x[0])).map(x => `<span class="${x[2]}"><span class="dot"></span>${count(x[0])} ${x[1].toLowerCase()}</span>`).join("");
+  return `<div class="dboard jb"><div class="jb-head"><div><span class="jb-title">${opts.title || "Jadwal jemput"}</span><small>${opts.sub || ""}</small></div><span class="ar">${opts.ar || "مواعيد الاستقبال"}</span></div>
+    ${chips ? `<div class="jb-chips">${chips}</div>` : ""}
+    <div class="jb-list">${rows || '<p class="empty">Belum ada jadwal.</p>'}</div></div>`;
 }
 
 const FCAT = { staria: "Keluarga kecil", hiace: "Rombongan", gmc: "Keluarga" };
