@@ -5,396 +5,860 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Demo AbdanPro · Data simulasi</title>
 <meta name="description" content="Demo interaktif AbdanPro dari Dar Dev: website pemasaran, sistem operasional, dan platform terintegrasi. Semua data adalah simulasi.">
-<meta name="theme-color" content="#141f52">
-<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap">
+<meta name="theme-color" content="#0F1B44">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@500&display=swap" rel="stylesheet">
 <style>
+  /* AbdanPro design system: Modern Corporate Luxury. Netral 80%, biru logo untuk aksi, emas logo hanya untuk detail kecil. */
   :root {
-    --bg: #f4f5f9; --white: #fff; --ink: #121730; --ink-2: #474d66; --faint: #7a8098; --line: #e3e5ee; --line-2: #d2d6e4;
-    --blue: #2f45a8; --blue-2: #4a62c9; --navy: #141f52; --navy-2: #0d1640; --soft: #e8ebf8; --gold: #b8892a; --gold-2: #e6c25c; --gold-soft: #f7eed6;
-    --ok: #2c7a55; --ok-soft: #e2f3ea; --red: #b5523b; --red-soft: #fbece8; --vio: #6a4fb0; --vio-soft: #efeaf9; --teal: #1f7f86; --teal-soft: #e1f2f3;
-    --sans: "Satoshi", "Segoe UI", system-ui, sans-serif;
-    --shadow: 0 1px 2px rgba(18,23,48,.05), 0 12px 30px -16px rgba(18,23,48,.25);
+    --bg: #F6F7FA; --surface: #FFFFFF; --surface-2: #EEF1F8; --line: #E0E5EF; --line-2: #CDD5E4;
+    --brand: #3552B5; --brand-d: #1C2E6B; --brand-l: #E5EAF8; --accent: #C9A44C;
+    --ink: #1D2433; --ink-2: #5E6778; --faint: #8A93A4;
+    --ok-bg: #EAF3EC; --ok: #39734D; --warn-bg: #FBF4E5; --warn: #96712D; --err-bg: #FBEDED; --err: #B34F4F; --info-bg: #EDF2F8; --info: #506E96;
+    /* alias untuk markup lama */
+    --white: #fff; --blue: var(--brand); --blue-2: var(--brand); --navy: var(--brand-d); --navy-2: #14214F; --soft: var(--surface-2);
+    --gold: var(--warn); --gold-2: var(--accent); --gold-soft: var(--warn-bg); --ok-soft: var(--ok-bg); --red: var(--err); --red-soft: var(--err-bg);
+    --vio: var(--info); --vio-soft: var(--info-bg); --teal: var(--brand-d); --teal-soft: var(--brand-l);
+    --head: "DM Sans", "Helvetica Neue", Arial, sans-serif; --sans: "DM Sans", "Helvetica Neue", Arial, sans-serif; --mono: "DM Mono", ui-monospace, monospace;
+    --r: 8px; --rc: 12px; --rm: 16px;
+    --shadow: 0 1px 2px rgba(29,36,51,.04), 0 8px 24px -16px rgba(29,36,51,.18);
+    --t: 180ms cubic-bezier(.2,.7,.2,1);
   }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 15px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14.5px/1.55 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
   h1, h2, h3, h4, p, ul, ol, dl, dd { margin: 0; padding: 0; }
+  h1, h2, h3, h4 { font-family: var(--head); font-weight: 600; letter-spacing: -.02em; }
   ul, ol { list-style: none; }
   a { color: inherit; text-decoration: none; }
   button, input, select, textarea { font: inherit; color: inherit; }
   button { cursor: pointer; background: none; border: 0; padding: 0; }
   button:disabled { cursor: not-allowed; }
-  :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
-  svg.i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: none; }
-  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
-  .cap { font-size: 11.5px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: var(--gold); }
-  .muted { color: var(--faint); }
+  :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 4px; }
+  svg.i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 56px; }
+  .cap { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--brand); }
+  .muted { color: var(--ink-2); }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 999px; padding: 10px 18px; background: var(--blue); color: #fff; font-weight: 700; font-size: 14px; line-height: 1.2; white-space: nowrap; transition: background .2s, transform .15s, opacity .2s; }
-  .btn:hover:not(:disabled) { background: var(--navy); }
-  .btn:active:not(:disabled) { transform: scale(.98); }
+  /* Tombol */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; border-radius: var(--r); padding: 0 16px; background: var(--brand); color: #fff; font-weight: 600; font-size: 14px; line-height: 1.2; white-space: nowrap; transition: background var(--t), border-color var(--t), color var(--t), opacity var(--t); }
+  .btn:hover:not(:disabled) { background: var(--brand-d); }
   .btn:disabled { opacity: .45; }
-  .btn.gold { background: var(--gold-2); color: var(--navy); }
-  .btn.gold:hover:not(:disabled) { background: #f0d073; }
-  .btn.ghost { background: #fff; color: var(--blue); box-shadow: inset 0 0 0 1px var(--line-2); }
-  .btn.ghost:hover:not(:disabled) { background: var(--soft); }
-  .btn.danger { background: #fff; color: var(--red); box-shadow: inset 0 0 0 1px #efc6bb; }
-  .btn.danger:hover:not(:disabled) { background: var(--red-soft); }
+  .btn.gold { background: var(--brand-d); color: #fff; }
+  .btn.gold:hover:not(:disabled) { background: #152459; }
+  .btn.ghost { background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-2); }
+  .btn.ghost:hover:not(:disabled) { background: var(--surface-2); }
+  .btn.danger { background: var(--surface); color: var(--err); box-shadow: inset 0 0 0 1px #EBCACA; }
+  .btn.danger:hover:not(:disabled) { background: var(--err-bg); }
   .btn.ok { background: var(--ok); }
-  .btn.sm { padding: 6px 12px; font-size: 12.5px; }
+  .btn.ok:hover:not(:disabled) { background: #2d5c3d; }
+  .btn.sm { min-height: 32px; padding: 0 12px; font-size: 13px; }
+  .btn.lg { min-height: 48px; padding: 0 22px; font-size: 15px; }
   .btn.block { width: 100%; }
-  .pill { display: inline-flex; align-items: center; gap: 5px; border-radius: 99px; padding: 3px 10px; font-size: 12px; font-weight: 700; white-space: nowrap; background: var(--soft); color: var(--blue); }
-  .s-Menunggu { background: var(--gold-soft); color: #86621c; }
-  .s-Dikonfirmasi { background: var(--soft); color: var(--blue); }
-  .s-Ditugaskan { background: var(--vio-soft); color: var(--vio); }
-  .s-Berlangsung { background: var(--teal-soft); color: var(--teal); }
-  .s-Selesai { background: var(--ok-soft); color: var(--ok); }
-  .s-Dibatalkan { background: var(--red-soft); color: var(--red); }
-  .p-lunas { background: var(--ok-soft); color: var(--ok); }
-  .p-dp { background: var(--gold-soft); color: #86621c; }
-  .p-belum { background: var(--red-soft); color: var(--red); }
-  .p-gray { background: #eef0f5; color: var(--ink-2); }
-  .card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
-  .card h3 { font-size: 15.5px; letter-spacing: -.01em; }
-  .grid { display: grid; gap: 14px; }
+  .btn.text { background: none; color: var(--brand); padding: 0 4px; min-height: 32px; }
+  .btn.text:hover:not(:disabled) { background: none; color: var(--brand-d); text-decoration: underline; text-underline-offset: 3px; }
+
+  /* Badge status */
+  .pill { display: inline-flex; align-items: center; gap: 5px; border-radius: 6px; padding: 2px 8px; font-size: 12px; font-weight: 500; white-space: nowrap; background: var(--surface-2); color: var(--ink-2); line-height: 1.5; }
+  .pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .8; }
+  .s-Menunggu, .p-dp { background: var(--warn-bg); color: var(--warn); }
+  .s-Dikonfirmasi { background: var(--info-bg); color: var(--info); }
+  .s-Ditugaskan { background: var(--surface-2); color: var(--brand-d); }
+  .s-Berlangsung { background: var(--brand-l); color: var(--brand-d); }
+  .s-Selesai, .p-lunas { background: var(--ok-bg); color: var(--ok); }
+  .s-Dibatalkan, .p-belum { background: var(--err-bg); color: var(--err); }
+  .p-gray { background: var(--surface-2); color: var(--ink-2); }
+  .p-gray::before { display: none; }
+  .pvlabel { display: inline-block; font-size: 10.5px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--faint); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; line-height: 1.6; vertical-align: 1px; }
+
+  /* Kartu dan grid */
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--rc); padding: 20px; }
+  .card h3 { font-size: 15.5px; }
+  .card-h { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .grid { display: grid; gap: 16px; }
   .g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .g5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  .field { display: grid; gap: 6px; font-size: 13px; font-weight: 700; color: var(--ink-2); }
-  .field input, .field select, .field textarea { border: 1px solid var(--line-2); border-radius: 11px; padding: 10px 12px; font-weight: 500; font-size: 14.5px; background: #fff; color: var(--ink); width: 100%; min-width: 0; }
-  .field textarea { min-height: 70px; resize: vertical; }
-  .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(47,69,168,.14); }
-  .field.bad input, .field.bad select { border-color: var(--red); }
-  .err { font-size: 12.5px; color: var(--red); font-weight: 600; }
-  .note { font-size: 13px; border-radius: 12px; padding: 10px 12px; background: var(--gold-soft); color: #74561a; }
-  .note.blue { background: var(--soft); color: var(--navy); }
-  .note.red { background: var(--red-soft); color: #8e3d29; }
-  .note.ok { background: var(--ok-soft); color: #1f5c3f; }
-  table { width: 100%; border-collapse: collapse; font-size: 14px; }
-  th { text-align: left; font-size: 11.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--faint); padding: 11px 14px; border-bottom: 1px solid var(--line); background: #fafbfd; white-space: nowrap; }
+  .split-65 { display: grid; gap: 16px; grid-template-columns: minmax(0, 65fr) minmax(0, 35fr); align-items: start; }
+  .split-70 { display: grid; gap: 16px; grid-template-columns: minmax(0, 70fr) minmax(0, 30fr); align-items: start; }
+
+  /* Form */
+  .field { display: grid; gap: 6px; font-size: 13px; font-weight: 500; color: var(--ink); }
+  .field input, .field select, .field textarea { height: 44px; border: 1px solid var(--line-2); border-radius: var(--r); padding: 0 12px; font-weight: 400; font-size: 14.5px; background: var(--surface); color: var(--ink); width: 100%; min-width: 0; transition: border-color var(--t), box-shadow var(--t); }
+  .field textarea { height: auto; min-height: 80px; padding: 10px 12px; resize: vertical; }
+  .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px rgba(53,82,181,.15); }
+  .field.bad input, .field.bad select { border-color: var(--err); }
+  .err { font-size: 12.5px; color: var(--err); font-weight: 500; }
+  .note { font-size: 13px; border-radius: var(--r); padding: 10px 12px; background: var(--warn-bg); color: #6f5420; }
+  .note.blue { background: var(--info-bg); color: #3f5878; }
+  .note.red { background: var(--err-bg); color: #8f3c3c; }
+  .note.ok { background: var(--ok-bg); color: #2c5a3c; }
+
+  /* Tabel */
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th { text-align: left; font-size: 12px; font-weight: 500; color: var(--ink-2); padding: 10px 14px; border-bottom: 1px solid var(--line); background: #F9FAFC; white-space: nowrap; }
   td { padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: middle; }
   tr:last-child td { border-bottom: 0; }
-  tr.click { cursor: pointer; }
-  tr.click:hover td { background: #fafbff; }
+  tr.click { cursor: pointer; transition: background var(--t); }
+  tr.click:hover td { background: #F9FAFC; }
   .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .tbl { background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+  .tbl { background: var(--surface); border: 1px solid var(--line); border-radius: var(--rc); overflow: hidden; }
   .tbl .scroll { overflow-x: auto; }
-  .tbl table { min-width: 720px; }
-  .tbl .tb { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  .tbl table { min-width: 760px; }
+  .tbl .tb { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
   .tbl .tb h3 { font-size: 15px; }
-  .empty { padding: 34px 16px; text-align: center; color: var(--faint); }
+  .tbl .tf { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 16px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-2); }
+  .empty { padding: 36px 16px; text-align: center; color: var(--ink-2); }
+  .empty b { display: block; color: var(--ink); font-family: var(--head); font-weight: 600; margin-bottom: 4px; }
   .row-flex { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-  .kv { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 6px 12px; font-size: 14px; }
-  .kv dt { color: var(--faint); }
-  .kv dd { font-weight: 600; min-width: 0; }
+  .kv { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 8px 14px; font-size: 14px; }
+  .kv dt { color: var(--ink-2); }
+  .kv dd { font-weight: 500; min-width: 0; }
+  .sub { color: var(--ink-2); font-size: 12.5px; display: block; }
 
-  /* Bilah demo (alat presentasi, bukan bagian produk) */
-  .demobar { position: sticky; top: 0; z-index: 40; background: #0a0d1c; color: #fff; font-size: 13px; }
-  .demobar .in { max-width: 1400px; margin: 0 auto; padding: 8px 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-  .demobar .tag { background: var(--gold-2); color: var(--navy); font-weight: 900; font-size: 11px; letter-spacing: .1em; padding: 3px 8px; border-radius: 6px; }
-  .demobar .dar { display: flex; align-items: center; gap: 8px; font-weight: 700; }
-  .demobar .dar img { width: 24px; height: 24px; border-radius: 50%; background: #fff; }
-  .demobar .pk { display: flex; gap: 4px; background: rgba(255,255,255,.08); border-radius: 10px; padding: 3px; }
-  .demobar .pk a { padding: 5px 10px; border-radius: 8px; font-weight: 700; color: rgba(255,255,255,.7); white-space: nowrap; }
-  .demobar .pk a.on { background: #fff; color: var(--navy); }
-  .demobar .r { margin-left: auto; display: flex; gap: 8px; align-items: center; }
-  .demobar .r button, .demobar .r a { color: rgba(255,255,255,.8); font-weight: 700; padding: 5px 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,.18); }
+  /* Bilah demo: alat presentasi, bukan bagian produk */
+  .demobar { position: sticky; top: 0; z-index: 40; background: #121A33; color: #fff; font-size: 13px; }
+  .demobar .in { max-width: 1440px; margin: 0 auto; padding: 0 20px; height: 44px; display: flex; align-items: center; gap: 14px; }
+  .demobar .tag { color: var(--accent); font-weight: 600; font-size: 11.5px; letter-spacing: .08em; }
+  .demobar .dar { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+  .demobar .dar img { width: 22px; height: 22px; border-radius: 50%; background: #fff; }
+  .demobar .pk { display: flex; gap: 2px; }
+  .demobar .pk a { height: 30px; display: inline-flex; align-items: center; padding: 0 10px; border-radius: 6px; font-weight: 500; color: rgba(255,255,255,.62); white-space: nowrap; transition: background var(--t), color var(--t); }
+  .demobar .pk a:hover { color: #fff; }
+  .demobar .pk a.on { background: rgba(255,255,255,.12); color: #fff; }
+  .demobar .r { margin-left: auto; display: flex; gap: 6px; align-items: center; }
+  .demobar .r button, .demobar .r a { height: 30px; display: inline-flex; align-items: center; color: rgba(255,255,255,.78); font-weight: 500; padding: 0 10px; border-radius: 6px; }
   .demobar .r button:hover, .demobar .r a:hover { background: rgba(255,255,255,.08); color: #fff; }
-  .subbar { background: #fff; border-bottom: 1px solid var(--line); }
-  .subbar .in { max-width: 1400px; margin: 0 auto; padding: 8px 16px; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; font-size: 13px; }
-  .subbar a { padding: 6px 12px; border-radius: 9px; font-weight: 700; color: var(--ink-2); }
-  .subbar a.on { background: var(--soft); color: var(--blue); }
-  .subbar .lab { color: var(--faint); font-weight: 600; margin-right: 4px; }
+  .subbar { background: var(--surface); border-bottom: 1px solid var(--line); }
+  .subbar .in { max-width: 1440px; margin: 0 auto; padding: 0 20px; display: flex; gap: 4px; align-items: center; font-size: 13px; min-height: 44px; flex-wrap: wrap; }
+  .subbar a { height: 32px; display: inline-flex; align-items: center; padding: 0 12px; border-radius: 6px; font-weight: 500; color: var(--ink-2); }
+  .subbar a.on { background: var(--surface-2); color: var(--ink); }
+  .subbar .lab { color: var(--faint); margin-right: 6px; }
 
-  /* Bilah integrasi C */
-  .cbar { background: var(--navy); color: #fff; }
-  .cbar .in { max-width: 1400px; margin: 0 auto; padding: 12px 16px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px 22px; align-items: center; }
-  .roles { display: flex; gap: 4px; background: rgba(255,255,255,.08); border-radius: 12px; padding: 4px; flex-wrap: wrap; }
-  .roles a { padding: 7px 12px; border-radius: 9px; font-weight: 700; font-size: 13px; color: rgba(255,255,255,.72); }
-  .roles a.on { background: var(--gold-2); color: var(--navy); }
-  .prog { display: flex; gap: 4px; align-items: center; min-width: 0; overflow-x: auto; scrollbar-width: none; }
-  .prog span { flex: 1; min-width: 92px; font-size: 11.5px; font-weight: 700; color: rgba(255,255,255,.5); padding-top: 8px; border-top: 3px solid rgba(255,255,255,.15); white-space: nowrap; }
-  .prog span.dn { color: #fff; border-color: var(--gold-2); }
-  .prog span.now { color: var(--gold-2); border-color: var(--gold-2); }
-  .nextact { grid-column: 1 / -1; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; background: rgba(255,255,255,.07); border-radius: 12px; padding: 9px 12px; font-size: 13.5px; }
-  .nextact b { color: var(--gold-2); }
-  .nextact .btn { margin-left: auto; }
-  .nextact .ref { font-variant-numeric: tabular-nums; background: rgba(255,255,255,.12); border-radius: 6px; padding: 2px 8px; font-weight: 700; }
+  /* Bilah alur terintegrasi */
+  .cbar { background: var(--brand-d); color: #fff; }
+  .cbar .in { max-width: 1440px; margin: 0 auto; padding: 12px 20px 14px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px 24px; align-items: center; }
+  .roles { display: flex; gap: 2px; background: rgba(255,255,255,.07); border-radius: 8px; padding: 3px; flex-wrap: wrap; }
+  .roles a { height: 32px; display: inline-flex; align-items: center; padding: 0 12px; border-radius: 6px; font-weight: 500; font-size: 13px; color: rgba(255,255,255,.7); transition: background var(--t), color var(--t); }
+  .roles a:hover { color: #fff; }
+  .roles a.on { background: #fff; color: var(--brand-d); }
+  .prog { display: flex; gap: 6px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  .prog span { flex: 1; min-width: 96px; font-size: 11.5px; font-weight: 500; color: rgba(255,255,255,.45); padding-top: 8px; border-top: 2px solid rgba(255,255,255,.14); white-space: nowrap; }
+  .prog span.dn { color: rgba(255,255,255,.9); border-color: #9DB0E6; }
+  .prog span.now { color: #fff; border-color: var(--accent); }
+  .nextact { grid-column: 1 / -1; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; border-top: 1px solid rgba(255,255,255,.1); padding-top: 12px; font-size: 13.5px; color: rgba(255,255,255,.85); }
+  .nextact b { color: #fff; font-weight: 600; }
+  .nextact .btn { margin-left: auto; background: #fff; color: var(--brand-d); min-height: 36px; }
+  .nextact .btn:hover { background: var(--surface-2); }
+  .nextact .ref { font-variant-numeric: tabular-nums; font-weight: 600; color: #fff; }
+  .nextact .pill { background: rgba(255,255,255,.1); color: #fff; }
 
   /* Logo sementara */
-  .logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 900; font-size: 18px; letter-spacing: -.02em; color: var(--navy); }
-  .logo .mk { width: 38px; height: 38px; border-radius: 50%; background: var(--blue); border: 2px solid var(--gold-2); display: grid; place-items: center; color: var(--gold-2); flex: none; }
-  .logo .mk svg { width: 22px; height: 22px; }
-  .logo small { display: block; font-size: 11px; font-weight: 500; color: var(--faint); letter-spacing: 0; line-height: 1.2; }
+  .logo { display: inline-flex; align-items: center; gap: 10px; font-family: var(--head); font-weight: 700; font-size: 17px; letter-spacing: -.02em; color: var(--brand-d); }
+  .logo .mk { width: 34px; height: 34px; border-radius: 8px; background: var(--brand-d); display: grid; place-items: center; color: var(--accent); flex: none; }
+  .logo .mk svg { width: 20px; height: 20px; }
+  .logo small { display: block; font-family: var(--sans); font-size: 11px; font-weight: 400; color: var(--ink-2); letter-spacing: 0; line-height: 1.2; }
 
-  /* ===== A: Website ===== */
-  .snav { background: #fff; border-bottom: 1px solid var(--line); }
-  .snav .wrap { height: 70px; display: flex; align-items: center; gap: 26px; }
-  .snav nav { display: flex; gap: 20px; font-size: 14.5px; font-weight: 500; color: var(--ink-2); margin-left: auto; }
-  .snav nav button:hover { color: var(--blue); }
-  .hero { background: var(--navy); color: #fff; padding: 64px 0 110px; position: relative; overflow: hidden; }
-  .hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 44px; align-items: center; }
-  .hero .cap { color: var(--gold-2); }
-  .hero h1 { margin-top: 14px; font-size: clamp(36px, 4.8vw, 58px); line-height: 1.03; letter-spacing: -.04em; font-weight: 700; }
-  .hero h1 em { font-style: normal; color: var(--gold-2); }
-  .hero p.lead { margin-top: 16px; font-size: 17px; opacity: .82; max-width: 31em; }
-  .hero .acts { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 24px; }
-  .photo { position: relative; aspect-ratio: 5 / 4; border-radius: 22px; overflow: hidden; background: linear-gradient(180deg, #f1c27d 0%, #e9a35b 38%, #c9784a 62%, #6b4a3a 100%); }
+  /* ===== Website ===== */
+  .snav { background: var(--surface); border-bottom: 1px solid var(--line); position: relative; }
+  .snav .wrap { height: 68px; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 24px; }
+  .snav nav { display: flex; gap: 4px; justify-content: center; font-size: 14px; color: var(--ink-2); }
+  .snav nav button { height: 40px; padding: 0 12px; border-radius: 6px; transition: color var(--t), background var(--t); }
+  .snav nav button:hover { color: var(--ink); background: var(--surface-2); }
+  .snav .mmenu { display: none; }
+  .snav .r { display: flex; gap: 8px; align-items: center; }
+  .mdrawer { display: none; }
+  .hero { background: var(--bg); padding: 72px 0 40px; }
+  .hero > .wrap:first-child { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px; align-items: center; }
+  .hero h1 { margin-top: 14px; font-size: clamp(38px, 4.6vw, 60px); line-height: 1.05; letter-spacing: -.035em; font-weight: 600; color: var(--brand-d); }
+  .hero p.lead { margin-top: 18px; font-size: 17px; color: var(--ink-2); max-width: 30em; line-height: 1.6; }
+  .hero .acts { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 28px; }
+  .trustline { margin-top: 32px; display: flex; gap: 28px; flex-wrap: wrap; padding-top: 20px; border-top: 1px solid var(--line); }
+  .trustline div { font-size: 13px; color: var(--ink-2); max-width: 14em; }
+  .trustline b { display: block; font-family: var(--head); font-weight: 600; color: var(--ink); font-size: 14.5px; }
+  .photo { position: relative; aspect-ratio: 4 / 3; border-radius: var(--rc); overflow: hidden; background: #DCE2EE; }
   .photo svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .photo .lbl { position: absolute; left: 14px; bottom: 14px; background: rgba(10,13,28,.72); color: #fff; font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 8px; }
-  .qbook { position: relative; z-index: 2; margin-top: -64px; background: #fff; border-radius: 20px; box-shadow: var(--shadow); border: 1px solid var(--line); padding: 18px; display: grid; grid-template-columns: 1.6fr 1fr .8fr auto; gap: 12px; align-items: end; }
-  .qbook .est { grid-column: 1 / -1; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; font-size: 14px; }
-  .qbook .est b { font-size: 20px; color: var(--blue); letter-spacing: -.02em; }
-  .sec { padding: 80px 0 0; }
-  .sec-h { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin-bottom: 26px; }
-  .sec-h h2 { font-size: clamp(26px, 3.2vw, 38px); line-height: 1.1; letter-spacing: -.035em; color: var(--navy); margin-top: 8px; max-width: 18em; }
-  .sec-h p { color: var(--ink-2); max-width: 32em; }
-  .trust { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line-2); }
-  .trust div { padding: 20px 20px 0 0; }
-  .trust div + div { padding-left: 20px; border-left: 1px solid var(--line); }
-  .trust b { display: block; font-size: 17px; color: var(--navy); letter-spacing: -.01em; }
-  .trust p { margin-top: 6px; font-size: 14px; color: var(--ink-2); }
-  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
-  .chips button { padding: 7px 14px; border-radius: 99px; font-size: 13.5px; font-weight: 700; color: var(--ink-2); background: #fff; border: 1px solid var(--line); }
-  .chips button.on { background: var(--navy); color: #fff; border-color: var(--navy); }
-  .svc { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 20px; display: grid; gap: 8px; align-content: start; }
-  .svc .k { font-size: 12px; font-weight: 700; color: var(--gold); }
+  .photo .lbl { position: absolute; left: 14px; bottom: 14px; background: rgba(255,255,255,.92); color: var(--ink); font-size: 12px; font-weight: 500; padding: 5px 10px; border-radius: 6px; }
+  .hphotos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+  .hphotos figure { margin: 0; position: relative; border-radius: var(--rc); overflow: hidden; background: var(--surface-2); aspect-ratio: 4 / 5; }
+  .hphotos .hp2 { margin-top: 48px; }
+  .hphotos img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hphotos .hp1 img { object-position: center 0%; }
+  .hphotos .hp2 img { object-position: center 45%; }
+  .hphotos figcaption { position: absolute; left: 10px; bottom: 10px; background: rgba(255,255,255,.94); color: var(--ink); font-size: 12px; font-weight: 500; border-radius: 6px; padding: 4px 9px; }
+  .hphotos .src { grid-column: 1 / -1; font-size: 12px; color: var(--ink-2); text-align: right; margin-top: -4px; }
+  .docs { margin-top: 48px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .docs figure { margin: 0; }
+  .docs img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; border-radius: var(--rc); background: var(--surface-2); }
+  .docs figcaption { margin-top: 10px; font-size: 13px; color: var(--ink-2); }
+  .docs figcaption b { display: block; font-family: var(--head); font-weight: 600; font-size: 14.5px; color: var(--ink); }
+  .logo img.mk { object-fit: cover; background: #3B5BC4; }
+  .qbook { position: relative; z-index: 2; background: var(--surface); border-radius: var(--rc); box-shadow: var(--shadow); border: 1px solid var(--line); padding: 16px; display: grid; grid-template-columns: 1.2fr 1.2fr 1fr .7fr auto; gap: 12px; align-items: end; }
+  .qbook .est { grid-column: 1 / -1; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; font-size: 13.5px; color: var(--ink-2); padding-top: 4px; border-top: 1px solid var(--line); padding-top: 12px; }
+  .qbook .est b { font-family: var(--head); font-size: 18px; font-weight: 600; color: var(--brand-d); }
+  .qbook .btn { min-height: 44px; }
+  .sec { padding: 96px 0 0; }
+  .sec.alt { margin-top: 96px; padding: 88px 0; background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .sec.alt + .sec { padding-top: 96px; }
+  .sec-h { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: end; margin-bottom: 36px; }
+  .sec-h h2 { font-size: clamp(26px, 2.8vw, 34px); line-height: 1.15; letter-spacing: -.03em; color: var(--brand-d); margin-top: 10px; }
+  .sec-h > p { color: var(--ink-2); max-width: 32em; justify-self: end; }
+  .sec-h.solo { grid-template-columns: minmax(0, 1fr); }
+  .adv { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
+  .adv div { padding-top: 16px; border-top: 2px solid var(--brand-d); }
+  .adv b { display: block; font-family: var(--head); font-size: 16px; font-weight: 600; color: var(--ink); }
+  .adv p { margin-top: 8px; font-size: 14px; color: var(--ink-2); }
+  .chips { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 20px; }
+  .chips button { height: 36px; padding: 0 14px; border-radius: 6px; font-size: 13.5px; font-weight: 500; color: var(--ink-2); transition: background var(--t), color var(--t); }
+  .chips button:hover { background: var(--surface-2); color: var(--ink); }
+  .chips button.on { background: var(--brand-d); color: #fff; }
+  .svcs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+  .svc { padding: 24px 24px 24px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 16px; }
+  .svc:nth-child(even) { padding-left: 24px; border-left: 1px solid var(--line); }
+  .svc .k { font-family: var(--head); font-size: 13px; font-weight: 600; color: var(--faint); padding-top: 2px; }
   .svc h3 { font-size: 17px; }
-  .svc p { font-size: 14px; color: var(--ink-2); }
-  .fleet { background: #fff; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; }
-  .fleet .pic { height: 140px; background: linear-gradient(135deg, var(--soft), #f8f9fd); display: grid; place-items: center; color: var(--blue); position: relative; }
-  .fleet .pic svg { width: 150px; height: 70px; }
-  .fleet .pic small { position: absolute; left: 10px; top: 10px; font-size: 11px; font-weight: 700; background: #fff; border-radius: 6px; padding: 2px 7px; color: var(--faint); }
-  .fleet .b { padding: 16px 18px 18px; display: grid; gap: 8px; flex: 1; }
+  .svc p { margin-top: 6px; font-size: 14px; color: var(--ink-2); }
+  .fleet { background: var(--surface); border: 1px solid var(--line); border-radius: var(--rc); overflow: hidden; display: flex; flex-direction: column; transition: box-shadow var(--t); }
+  .fleet:hover { box-shadow: var(--shadow); }
+  .fleet .pic { aspect-ratio: 16 / 10; position: relative; overflow: hidden; background: #E4E8F2; }
+  .fleet .pic svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .fleet .pic small { position: absolute; left: 12px; top: 12px; font-size: 11.5px; font-weight: 500; background: rgba(255,255,255,.92); border-radius: 5px; padding: 2px 8px; color: var(--ink-2); }
+  .fleet .b { padding: 18px 20px 20px; display: grid; gap: 10px; flex: 1; }
   .fleet h3 { font-size: 17px; }
-  .specs { display: flex; gap: 14px; font-size: 13px; color: var(--ink-2); flex-wrap: wrap; }
-  .specs span { display: inline-flex; gap: 5px; align-items: center; }
+  .specs { display: flex; gap: 16px; font-size: 13.5px; color: var(--ink-2); flex-wrap: wrap; }
+  .specs span { display: inline-flex; gap: 6px; align-items: center; }
   .fleet .btn { margin-top: auto; justify-self: start; }
-  .how { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; counter-reset: s; }
-  .how li { counter-increment: s; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
-  .how li::before { content: "0" counter(s); display: block; font-size: 13px; font-weight: 900; color: var(--gold); margin-bottom: 10px; }
-  .how b { display: block; font-size: 15.5px; color: var(--navy); }
-  .how p { margin-top: 4px; font-size: 13.5px; color: var(--ink-2); }
-  .testi { background: #fff; border: 1px dashed var(--line-2); border-radius: 18px; padding: 20px; display: grid; gap: 10px; }
-  .testi p { font-size: 14.5px; color: var(--ink-2); }
-  .partner { background: linear-gradient(120deg, var(--navy), #24359a); color: #fff; border-radius: 22px; padding: 34px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 22px; align-items: center; }
-  .partner h2 { font-size: clamp(24px, 2.8vw, 32px); letter-spacing: -.03em; line-height: 1.12; }
-  .partner p { opacity: .8; margin-top: 8px; max-width: 36em; }
-  .faqs { display: grid; gap: 8px; max-width: 840px; }
-  .faqs details { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 0 18px; }
-  .faqs summary { list-style: none; cursor: pointer; padding: 15px 0; font-weight: 700; display: flex; justify-content: space-between; gap: 16px; }
+  .routes { background: var(--surface); border: 1px solid var(--line); border-radius: var(--rc); }
+  .rt { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) auto; gap: 20px; align-items: center; padding: 18px 20px; border-bottom: 1px solid var(--line); }
+  .rt:last-child { border-bottom: 0; }
+  .rt .od { display: flex; align-items: center; gap: 10px; font-family: var(--head); font-weight: 600; font-size: 15.5px; color: var(--ink); }
+  .rt .od svg { color: var(--faint); }
+  .rt small { display: block; font-size: 12.5px; color: var(--ink-2); font-family: var(--sans); font-weight: 400; }
+  .rt .p { text-align: right; }
+  .rt .p b { font-family: var(--head); font-weight: 600; font-size: 16px; color: var(--brand-d); }
+  .how { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; counter-reset: s; }
+  .how li { counter-increment: s; }
+  .how li::before { content: "0" counter(s); display: block; font-family: var(--head); font-size: 13px; font-weight: 600; color: var(--accent); margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .how b { display: block; font-family: var(--head); font-size: 16px; font-weight: 600; }
+  .how p { margin-top: 6px; font-size: 14px; color: var(--ink-2); }
+  .testi { border-left: 2px solid var(--line-2); padding: 4px 0 4px 20px; display: grid; gap: 10px; }
+  .testi p { font-size: 15px; color: var(--ink-2); line-height: 1.6; }
+  .partner { background: var(--brand-d); color: #fff; border-radius: var(--rc); padding: 44px 48px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center; }
+  .partner .cap { color: var(--accent); }
+  .partner h2 { margin-top: 10px; font-size: clamp(24px, 2.6vw, 30px); letter-spacing: -.03em; line-height: 1.2; font-weight: 600; }
+  .partner p { color: rgba(255,255,255,.78); margin-top: 10px; max-width: 36em; }
+  .partner .btn { background: #fff; color: var(--brand-d); min-height: 44px; }
+  .partner .btn:hover { background: var(--surface-2); }
+  .faqs { display: grid; max-width: 820px; border-top: 1px solid var(--line); }
+  .faqs details { border-bottom: 1px solid var(--line); }
+  .faqs summary { list-style: none; cursor: pointer; padding: 18px 0; font-family: var(--head); font-weight: 600; font-size: 15.5px; display: flex; justify-content: space-between; gap: 16px; min-height: 44px; }
   .faqs summary::-webkit-details-marker { display: none; }
-  .faqs summary::after { content: "+"; font-size: 20px; line-height: 1; color: var(--gold); transition: transform .2s; }
+  .faqs summary::after { content: "+"; font-size: 20px; line-height: 1; color: var(--ink-2); transition: transform var(--t); }
   .faqs details[open] summary::after { transform: rotate(45deg); }
-  .faqs p { padding: 0 0 15px; color: var(--ink-2); font-size: 14.5px; }
-  .sfoot { margin-top: 80px; background: var(--navy-2); color: rgba(255,255,255,.78); }
-  .sfoot .wrap { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 28px; padding-top: 44px; padding-bottom: 32px; }
-  .sfoot h4 { color: #fff; font-size: 13.5px; margin-bottom: 10px; }
-  .sfoot li { font-size: 14px; margin-bottom: 6px; }
+  .faqs p { padding: 0 0 18px; color: var(--ink-2); font-size: 14.5px; max-width: 46em; }
+  .sfoot { margin-top: 96px; background: var(--brand-d); color: rgba(255,255,255,.72); }
+  .sfoot .wrap { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 32px; padding-top: 56px; padding-bottom: 40px; }
+  .sfoot h4 { color: #fff; font-size: 13.5px; margin-bottom: 12px; }
+  .sfoot li { font-size: 14px; margin-bottom: 8px; }
   .sfoot .logo { color: #fff; }
-  .sfoot .copy { border-top: 1px solid rgba(255,255,255,.1); text-align: center; padding: 14px; font-size: 12.5px; opacity: .6; }
+  .sfoot .logo .mk { background: rgba(255,255,255,.1); }
+  .sfoot .logo small { color: rgba(255,255,255,.55); }
+  .sfoot .copy { border-top: 1px solid rgba(255,255,255,.1); padding: 16px 56px; max-width: 1280px; margin: 0 auto; font-size: 12.5px; color: rgba(255,255,255,.5); }
 
   /* Booking */
-  .bk { max-width: 1120px; margin: 0 auto; padding: 30px 24px 90px; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 22px; align-items: start; }
-  .bk h1 { font-size: 27px; letter-spacing: -.03em; color: var(--navy); line-height: 1.2; }
-  .steps { display: flex; gap: 6px; margin: 14px 0 18px; flex-wrap: wrap; }
-  .steps span { font-size: 12.5px; font-weight: 700; color: var(--faint); padding: 6px 11px; border-radius: 99px; background: #fff; border: 1px solid var(--line); }
-  .steps span.on { background: var(--navy); color: #fff; border-color: var(--navy); }
-  .steps span.dn { background: var(--ok-soft); color: var(--ok); border-color: var(--ok-soft); }
-  .vopt { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: center; border: 1.5px solid var(--line); border-radius: 14px; padding: 13px 15px; background: #fff; text-align: left; width: 100%; }
-  .vopt .rd { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--line-2); }
-  .vopt.on { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(47,69,168,.12); }
-  .vopt.on .rd { border-color: var(--blue); background: var(--blue); box-shadow: inset 0 0 0 3px #fff; }
-  .vopt:disabled { opacity: .45; }
-  .vopt b { display: block; font-size: 15px; }
-  .vopt small { color: var(--faint); font-size: 13px; }
-  .vopt .pr { text-align: right; font-weight: 700; color: var(--blue); }
+  .bk { max-width: 1180px; margin: 0 auto; padding: 40px 40px 96px; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+  .bk h1 { font-size: 32px; letter-spacing: -.03em; color: var(--brand-d); line-height: 1.2; margin-top: 8px; }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 22px 0 22px; }
+  .steps span { font-size: 12.5px; font-weight: 500; color: var(--faint); padding-top: 10px; border-top: 2px solid var(--line); }
+  .steps span.on { color: var(--ink); border-color: var(--brand); }
+  .steps span.dn { color: var(--ok); border-color: var(--ok); }
+  .vopt { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: center; border: 1px solid var(--line-2); border-radius: var(--rc); padding: 14px 16px; background: var(--surface); text-align: left; width: 100%; min-height: 64px; transition: border-color var(--t), box-shadow var(--t); }
+  .vopt:hover:not(:disabled) { border-color: var(--brand); }
+  .vopt .rd { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--line-2); }
+  .vopt.on { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(53,82,181,.12); }
+  .vopt.on .rd { border-color: var(--brand); background: var(--brand); box-shadow: inset 0 0 0 3px #fff; }
+  .vopt:disabled { opacity: .5; background: var(--bg); }
+  .vopt b { display: block; font-family: var(--head); font-weight: 600; font-size: 15px; }
+  .vopt small { color: var(--ink-2); font-size: 13px; }
+  .vopt .pr { text-align: right; font-weight: 600; color: var(--brand-d); }
   .sumbox { position: sticky; top: 64px; }
-  .sumbox .row { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; font-size: 14px; }
-  .sumbox .row span:last-child { text-align: right; font-weight: 600; }
-  .sumbox .tot { border-top: 1px dashed var(--line-2); margin-top: 8px; padding-top: 12px; font-weight: 700; }
-  .sumbox .tot b { font-size: 22px; color: var(--blue); }
-  .copybox { background: #f7f8fb; border: 1px solid var(--line); border-radius: 12px; padding: 14px; font: 500 13.5px/1.6 ui-monospace, "Cascadia Mono", Menlo, monospace; white-space: pre-wrap; }
+  .sumbox .row { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; font-size: 14px; }
+  .sumbox .row span:last-child { text-align: right; font-weight: 500; }
+  .sumbox .tot { border-top: 1px solid var(--line); margin-top: 10px; padding-top: 14px; font-weight: 600; }
+  .sumbox .tot b { font-family: var(--head); font-size: 22px; font-weight: 600; color: var(--brand-d); }
+  .copybox { background: var(--bg); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; font: 400 13px/1.7 ui-monospace, "Cascadia Mono", Menlo, monospace; white-space: pre-wrap; color: var(--ink); }
 
-  /* ===== B: Aplikasi operasional ===== */
-  .app { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: calc(100vh - 41px); }
-  .sb { background: var(--navy); color: #fff; position: sticky; top: 41px; height: calc(100vh - 41px); display: flex; flex-direction: column; padding: 16px 12px; overflow-y: auto; }
-  .sb .logo { color: #fff; padding: 0 6px 16px; font-size: 16px; }
-  .sb .logo small { color: rgba(255,255,255,.55); }
-  .sb .grp { font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.42); padding: 12px 10px 6px; }
-  .sb a.it { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; font-size: 14px; font-weight: 500; color: rgba(255,255,255,.75); }
-  .sb a.it:hover { background: rgba(255,255,255,.06); color: #fff; }
-  .sb a.it.on { background: rgba(255,255,255,.13); color: #fff; font-weight: 700; }
-  .sb a.it .n { margin-left: auto; background: var(--gold-2); color: var(--navy); font-size: 11px; font-weight: 900; border-radius: 99px; padding: 0 7px; }
-  .sb a.it .pv { margin-left: auto; font-size: 10px; font-weight: 700; color: rgba(255,255,255,.5); border: 1px solid rgba(255,255,255,.2); border-radius: 5px; padding: 0 5px; }
-  .sb .me { margin-top: auto; border-top: 1px solid rgba(255,255,255,.12); padding: 14px 6px 0; display: flex; align-items: center; gap: 10px; }
-  .sb .me b { display: block; font-size: 13.5px; }
-  .sb .me small { color: rgba(255,255,255,.55); font-size: 12px; }
-  .av { width: 34px; height: 34px; border-radius: 50%; display: inline-grid; place-items: center; font-size: 12px; font-weight: 700; color: #fff; flex: none; background: var(--blue-2); }
+  /* ===== Aplikasi operasional ===== */
+  .app { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: calc(100vh - 44px); transition: grid-template-columns var(--t); }
+  .app.mini { grid-template-columns: 72px minmax(0, 1fr); }
+  .sb { background: var(--surface); border-right: 1px solid var(--line); position: sticky; top: 44px; height: calc(100vh - 44px); display: flex; flex-direction: column; padding: 16px 12px; overflow-y: auto; overflow-x: hidden; }
+  .sb .logo { padding: 0 6px 18px; font-size: 15.5px; }
+  .sb .grp { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); padding: 14px 10px 6px; white-space: nowrap; }
+  .sb a.it { display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border-radius: 6px; font-size: 13.5px; font-weight: 500; color: var(--ink-2); white-space: nowrap; transition: background var(--t), color var(--t); }
+  .sb a.it:hover { background: var(--bg); color: var(--ink); }
+  .sb a.it.on { background: var(--surface-2); color: var(--brand-d); }
+  .sb a.it.on svg { color: var(--brand); }
+  .sb a.it .n { margin-left: auto; background: var(--brand-d); color: #fff; font-size: 11px; font-weight: 600; border-radius: 5px; padding: 0 6px; line-height: 18px; }
+  .sb a.it .pv { margin-left: auto; font-size: 10px; font-weight: 600; color: var(--faint); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; }
+  .sb .me { margin-top: auto; border-top: 1px solid var(--line); padding: 14px 6px 0; display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+  .sb .me b { display: block; font-size: 13.5px; font-weight: 600; }
+  .sb .me small { color: var(--ink-2); font-size: 12px; }
+  .sb .collapse { margin-top: 10px; height: 32px; display: flex; align-items: center; gap: 10px; padding: 0 10px; border-radius: 6px; font-size: 13px; color: var(--ink-2); }
+  .sb .collapse:hover { background: var(--bg); color: var(--ink); }
+  .app.mini .sb .lbl, .app.mini .sb .grp, .app.mini .sb .logo > span:last-child, .app.mini .sb .me div, .app.mini .sb .n, .app.mini .sb .pv { display: none; }
+  .app.mini .sb a.it, .app.mini .sb .collapse { justify-content: center; padding: 0; }
+  .app.mini .sb .grp + a.it, .app.mini .sb .grpline { margin-top: 10px; }
+  .app.mini .sb .collapse svg { transform: rotate(180deg); }
+  .av { width: 32px; height: 32px; border-radius: 50%; display: inline-grid; place-items: center; font-size: 12px; font-weight: 600; color: var(--brand-d); flex: none; background: var(--surface-2); }
   .main { min-width: 0; }
-  .topbar { position: sticky; top: 41px; z-index: 15; height: 58px; background: rgba(244,245,249,.94); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 12px; padding: 0 22px; }
+  .topbar { position: sticky; top: 44px; z-index: 15; height: 64px; background: rgba(246,247,250,.92); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 12px; padding: 0 28px; }
   .topbar .menu { display: none; }
-  .crumb { font-size: 13.5px; color: var(--faint); white-space: nowrap; }
-  .crumb b { color: var(--ink); }
-  .search { flex: 1; max-width: 360px; margin-left: auto; display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--line); border-radius: 11px; padding: 7px 11px; color: var(--faint); font-size: 13.5px; }
-  .search input { border: 0; outline: 0; background: none; flex: 1; min-width: 0; }
-  .icbtn { width: 38px; height: 38px; border-radius: 11px; background: #fff; border: 1px solid var(--line); display: grid; place-items: center; color: var(--ink-2); position: relative; flex: none; }
-  .icbtn .dot { position: absolute; top: 8px; right: 9px; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); border: 2px solid #fff; }
-  .content { padding: 22px; max-width: 1320px; }
-  .ph { display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
-  .ph h1 { font-size: 24px; letter-spacing: -.03em; line-height: 1.2; color: var(--navy); }
-  .ph p { color: var(--faint); font-size: 14px; margin-top: 2px; max-width: 46em; }
-  .stat { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 15px 16px; }
-  .stat small { display: block; color: var(--faint); font-size: 12.5px; font-weight: 600; }
-  .stat b { display: block; font-size: 22px; color: var(--navy); letter-spacing: -.03em; margin-top: 2px; line-height: 1.2; font-variant-numeric: tabular-nums; }
-  .stat em { display: block; font-style: normal; font-size: 12px; color: var(--faint); margin-top: 2px; }
-  .seg { display: inline-flex; background: #fff; border: 1px solid var(--line); border-radius: 11px; padding: 3px; gap: 2px; }
-  .seg button { padding: 6px 12px; border-radius: 8px; font-size: 13px; font-weight: 700; color: var(--ink-2); }
-  .seg button.on { background: var(--navy); color: #fff; }
+  .crumb { font-size: 13.5px; color: var(--ink-2); white-space: nowrap; display: flex; gap: 8px; align-items: center; }
+  .crumb b { color: var(--ink); font-weight: 500; }
+  .crumb i { color: var(--faint); font-style: normal; }
+  .search { flex: 1; max-width: 340px; margin-left: auto; display: flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 0 12px; height: 40px; color: var(--faint); font-size: 13.5px; }
+  .search input { border: 0; outline: 0; background: none; flex: 1; min-width: 0; color: var(--ink); }
+  .search kbd { font: 500 11px var(--sans); color: var(--faint); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; }
+  .icbtn { width: 40px; height: 40px; border-radius: var(--r); background: var(--surface); border: 1px solid var(--line); display: grid; place-items: center; color: var(--ink-2); position: relative; flex: none; transition: background var(--t); }
+  .icbtn:hover { background: var(--surface-2); }
+  .icbtn .dot { position: absolute; top: 9px; right: 10px; width: 7px; height: 7px; border-radius: 50%; background: var(--err); border: 2px solid #fff; }
+  .profile { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; padding-left: 4px; }
+  .content { padding: 28px 32px 48px; max-width: 1360px; }
+  .ph { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+  .ph h1 { font-size: 26px; letter-spacing: -.025em; line-height: 1.2; color: var(--ink); }
+  .ph p { color: var(--ink-2); font-size: 14px; margin-top: 4px; max-width: 48em; }
+  .stat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--rc); padding: 18px 20px; }
+  .stat small { display: flex; justify-content: space-between; align-items: center; color: var(--ink-2); font-size: 13px; font-weight: 500; }
+  .stat small svg { color: var(--faint); }
+  .stat b { display: block; font-family: var(--head); font-size: 26px; font-weight: 600; color: var(--ink); letter-spacing: -.03em; margin-top: 8px; line-height: 1.15; font-variant-numeric: tabular-nums; }
+  .stat em { display: block; font-style: normal; font-size: 12.5px; color: var(--ink-2); margin-top: 4px; }
+  .stat em b { display: inline; font-family: var(--sans); font-size: 12.5px; font-weight: 600; letter-spacing: 0; color: var(--ink); margin: 0; }
+  .seg { display: inline-flex; background: var(--surface-2); border-radius: var(--r); padding: 3px; gap: 2px; }
+  .seg button { height: 32px; padding: 0 12px; border-radius: 6px; font-size: 13px; font-weight: 500; color: var(--ink-2); transition: background var(--t), color var(--t); }
+  .seg button:hover { color: var(--ink); }
+  .seg button.on { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(29,36,51,.08); }
   .filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-  .filters select, .filters input { border: 1px solid var(--line-2); border-radius: 10px; padding: 7px 10px; background: #fff; font-size: 13.5px; font-weight: 600; }
-  .alert { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .filters select, .filters input { height: 36px; border: 1px solid var(--line-2); border-radius: var(--r); padding: 0 10px; background: var(--surface); font-size: 13.5px; }
+  .alert { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; width: 100%; text-align: left; }
   .alert:last-child { border-bottom: 0; }
-  .alert i { width: 8px; height: 8px; border-radius: 50%; margin-top: 7px; flex: none; background: var(--gold); }
-  .alert i.r { background: var(--red); }
-  .alert i.b { background: var(--blue); }
-  .bars { display: flex; align-items: flex-end; gap: 10px; height: 150px; padding-top: 8px; }
-  .bars div { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
-  .bars i { width: 100%; max-width: 36px; border-radius: 7px 7px 3px 3px; background: var(--soft); display: block; min-height: 3px; }
-  .bars i.on { background: var(--blue); }
-  .bars small { font-size: 11.5px; color: var(--faint); }
-  .bars em { font-style: normal; font-size: 11px; font-weight: 700; color: var(--navy); }
-  .hbar { display: grid; grid-template-columns: 160px minmax(0, 1fr) 110px; gap: 12px; align-items: center; font-size: 13.5px; padding: 6px 0; }
-  .hbar > span { height: 9px; border-radius: 99px; background: var(--soft); overflow: hidden; }
-  .hbar > span i { display: block; height: 100%; background: var(--blue); border-radius: 99px; }
-  .hbar small { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
-  .vcard { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px; display: grid; gap: 10px; align-content: start; }
+  .alert i { width: 7px; height: 7px; border-radius: 50%; margin-top: 7px; flex: none; background: var(--warn); }
+  .alert i.r { background: var(--err); }
+  .alert i.b { background: var(--info); }
+  .chart { position: relative; height: 200px; }
+  .chart svg { width: 100%; height: 100%; overflow: visible; }
+  .legend { display: flex; gap: 16px; font-size: 12.5px; color: var(--ink-2); }
+  .legend span { display: inline-flex; gap: 6px; align-items: center; }
+  .legend i { width: 10px; height: 3px; border-radius: 2px; display: inline-block; }
+  .stbar { display: flex; height: 10px; border-radius: 5px; overflow: hidden; background: var(--surface-2); margin: 6px 0 16px; }
+  .stbar i { display: block; height: 100%; }
+  .stlist div { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; font-size: 13.5px; border-bottom: 1px solid var(--line); }
+  .stlist div:last-child { border-bottom: 0; }
+  .avl { display: grid; gap: 0; }
+  .avl div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; }
+  .avl div:last-child { border-bottom: 0; }
+  .hbar { display: grid; grid-template-columns: 170px minmax(0, 1fr) 120px; gap: 12px; align-items: center; font-size: 13.5px; padding: 7px 0; }
+  .hbar > span { height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
+  .hbar > span i { display: block; height: 100%; background: var(--brand); border-radius: 4px; }
+  .hbar small { text-align: right; font-weight: 500; font-variant-numeric: tabular-nums; }
+  .vcard { background: var(--surface); border: 1px solid var(--line); border-radius: var(--rc); overflow: hidden; display: flex; flex-direction: column; }
+  .vcard .vpic { aspect-ratio: 16 / 9; position: relative; background: #E4E8F2; }
+  .vcard .vpic svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .vcard .vb { padding: 16px; display: grid; gap: 10px; }
+  .vcard:not(:has(.vb)) { padding: 16px; gap: 10px; }
   .vcard .top { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
-  .vcard h3 { font-size: 16px; }
-  .vcard .sched { display: grid; gap: 5px; font-size: 13px; border-top: 1px solid var(--line); padding-top: 9px; }
+  .vcard h3 { font-size: 15.5px; }
+  .vcard .sched { display: grid; gap: 6px; font-size: 13px; border-top: 1px solid var(--line); padding-top: 10px; }
   .vcard .sched div { display: flex; justify-content: space-between; gap: 10px; }
+  .vthumb { width: 56px; height: 36px; border-radius: 6px; background: #E4E8F2; position: relative; overflow: hidden; flex: none; }
+  .vthumb svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .board { display: grid; grid-template-columns: repeat(5, minmax(220px, 1fr)); gap: 12px; overflow-x: auto; padding-bottom: 6px; }
+  .bcol { background: var(--surface-2); border-radius: var(--rc); padding: 12px; }
+  .bcol h3 { font-size: 13.5px; }
+  .bcard { width: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 12px; text-align: left; display: grid; gap: 4px; transition: border-color var(--t); }
+  .bcard:hover { border-color: var(--brand); }
 
   /* Kalender */
-  .cal { background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow-x: auto; }
-  .cal .grid-c { min-width: 860px; display: grid; grid-template-columns: 150px minmax(0, 1fr); }
-  .cal .hrs { display: grid; grid-template-columns: repeat(17, 1fr); border-bottom: 1px solid var(--line); background: #fafbfd; }
-  .cal .hrs span { font-size: 11px; color: var(--faint); padding: 8px 0 8px 4px; border-left: 1px solid var(--line); }
-  .cal .rl { padding: 12px 14px; border-bottom: 1px solid var(--line); font-size: 13.5px; font-weight: 700; display: flex; flex-direction: column; justify-content: center; }
-  .cal .rl small { font-weight: 500; color: var(--faint); font-size: 12px; }
-  .cal .lane { position: relative; border-bottom: 1px solid var(--line); min-height: 58px; background-image: repeating-linear-gradient(90deg, transparent 0, transparent calc(100% / 17 - 1px), var(--line) calc(100% / 17 - 1px), var(--line) calc(100% / 17)); }
-  .cal .ev { position: absolute; top: 8px; bottom: 8px; border-radius: 9px; padding: 4px 8px; font-size: 11.5px; line-height: 1.25; overflow: hidden; text-align: left; border: 1px solid transparent; }
-  .cal .ev b { display: block; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cal { background: var(--surface); border: 1px solid var(--line); border-radius: var(--rc); overflow-x: auto; }
+  .cal .grid-c { min-width: 900px; display: grid; grid-template-columns: 170px minmax(0, 1fr); }
+  .cal .hrs { display: grid; grid-template-columns: repeat(17, 1fr); border-bottom: 1px solid var(--line); background: #F9FAFC; }
+  .cal .hrs span { font-size: 11px; color: var(--faint); padding: 9px 0 9px 5px; border-left: 1px solid var(--line); }
+  .cal .rl { padding: 12px 16px; border-bottom: 1px solid var(--line); font-size: 13.5px; font-weight: 600; display: flex; flex-direction: column; justify-content: center; }
+  .cal .rl small { font-weight: 400; color: var(--ink-2); font-size: 12px; }
+  .cal .lane { position: relative; border-bottom: 1px solid var(--line); min-height: 64px; background-image: repeating-linear-gradient(90deg, transparent 0, transparent calc(100% / 17 - 1px), var(--line) calc(100% / 17 - 1px), var(--line) calc(100% / 17)); }
+  .cal .ev { position: absolute; top: 8px; bottom: 8px; border-radius: 6px; padding: 5px 8px; font-size: 11.5px; line-height: 1.3; overflow: hidden; text-align: left; border: 1px solid var(--line-2); background: var(--surface-2); color: var(--brand-d); transition: box-shadow var(--t); }
+  .cal .ev:hover { box-shadow: var(--shadow); }
+  .cal .ev b { display: block; font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .cal .ev span { white-space: nowrap; }
-  .cal .ev.mt { background: repeating-linear-gradient(135deg, #fbece8 0 8px, #f6dcd4 8px 16px); color: var(--red); cursor: default; }
-  .cal .corner { border-bottom: 1px solid var(--line); background: #fafbfd; }
+  .cal .ev.mt { background: repeating-linear-gradient(135deg, #FBEDED 0 8px, #F6E2E2 8px 16px); color: var(--err); border-color: #EBCACA; cursor: default; }
+  .cal .ev.cf { border: 1.5px solid var(--err); box-shadow: 0 0 0 2px rgba(179,79,79,.15); }
+  .cal .corner { border-bottom: 1px solid var(--line); background: #F9FAFC; }
+  .month { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); background: var(--surface); border: 1px solid var(--line); border-radius: var(--rc); overflow: hidden; }
+  .month .dh { font-size: 12px; color: var(--ink-2); padding: 8px 10px; border-bottom: 1px solid var(--line); background: #F9FAFC; }
+  .month .d { min-height: 96px; padding: 8px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 12px; text-align: left; display: flex; flex-direction: column; gap: 4px; }
+  .month .d:nth-child(7n) { border-right: 0; }
+  .month .d.out { background: #F9FAFC; color: var(--faint); }
+  .month .d.today .n { background: var(--brand-d); color: #fff; }
+  .month .d .n { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-weight: 500; }
+  .month .d em { font-style: normal; font-size: 11.5px; border-radius: 4px; padding: 1px 6px; background: var(--surface-2); color: var(--brand-d); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .month .d em.w { background: var(--warn-bg); color: var(--warn); }
 
   /* Drawer dan dialog */
-  .overlay { position: fixed; inset: 0; z-index: 60; background: rgba(18,23,48,.45); }
-  .drawer { position: fixed; z-index: 61; top: 0; right: 0; bottom: 0; width: min(560px, 100%); background: #fff; box-shadow: -20px 0 60px -20px rgba(0,0,0,.35); display: flex; flex-direction: column; }
-  .drawer .dh { padding: 18px 20px 0; border-bottom: 1px solid var(--line); }
+  .overlay { position: fixed; inset: 0; z-index: 60; background: rgba(29,36,51,.32); animation: fade var(--t) both; }
+  .drawer { position: fixed; z-index: 61; top: 0; right: 0; bottom: 0; width: min(560px, 100%); background: var(--surface); box-shadow: -16px 0 48px -24px rgba(29,36,51,.3); display: flex; flex-direction: column; animation: slidein 220ms cubic-bezier(.2,.7,.2,1) both; }
+  .drawer .dh { padding: 20px 24px 0; border-bottom: 1px solid var(--line); }
   .drawer .dh .row-flex { justify-content: space-between; }
-  .drawer .dh h2 { font-size: 20px; letter-spacing: -.02em; }
-  .tabs { display: flex; gap: 2px; margin-top: 12px; overflow-x: auto; }
-  .tabs button { padding: 10px 12px; font-size: 13.5px; font-weight: 700; color: var(--faint); border-bottom: 2px solid transparent; white-space: nowrap; }
-  .tabs button.on { color: var(--blue); border-color: var(--blue); }
-  .drawer .db { padding: 18px 20px 24px; overflow-y: auto; flex: 1; display: grid; gap: 16px; align-content: start; }
-  .drawer .df { padding: 14px 20px; border-top: 1px solid var(--line); display: flex; gap: 8px; flex-wrap: wrap; }
-  .modal { position: fixed; inset: 0; z-index: 70; background: rgba(18,23,48,.5); display: grid; place-items: center; padding: 16px; }
-  .modal .box { background: #fff; border-radius: 20px; padding: 20px; width: 100%; max-width: 560px; max-height: calc(100vh - 32px); overflow-y: auto; box-shadow: 0 30px 80px -20px rgba(0,0,0,.45); display: grid; gap: 14px; }
+  .drawer .dh h2 { font-size: 20px; }
+  .tabs { display: flex; gap: 4px; margin-top: 14px; overflow-x: auto; }
+  .tabs button { height: 40px; padding: 0 12px; font-size: 13.5px; font-weight: 500; color: var(--ink-2); border-bottom: 2px solid transparent; white-space: nowrap; transition: color var(--t), border-color var(--t); }
+  .tabs button:hover { color: var(--ink); }
+  .tabs button.on { color: var(--ink); border-color: var(--brand); }
+  .drawer .db { padding: 20px 24px 24px; overflow-y: auto; flex: 1; display: grid; gap: 16px; align-content: start; }
+  .drawer .df { padding: 14px 24px; border-top: 1px solid var(--line); display: flex; gap: 8px; flex-wrap: wrap; background: #F9FAFC; }
+  .modal { position: fixed; inset: 0; z-index: 70; background: rgba(29,36,51,.36); display: grid; place-items: center; padding: 16px; animation: fade var(--t) both; }
+  .modal .box { background: var(--surface); border-radius: var(--rm); padding: 24px; width: 100%; max-width: 560px; max-height: calc(100vh - 32px); overflow-y: auto; box-shadow: 0 24px 64px -24px rgba(29,36,51,.4); display: grid; gap: 16px; animation: pop 200ms cubic-bezier(.2,.7,.2,1) both; }
   .modal .box.sm { max-width: 420px; }
-  .modal h2 { font-size: 19px; letter-spacing: -.02em; }
-  .log li { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 10px; font-size: 13.5px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+  .modal h2 { font-size: 18px; }
+  @keyframes fade { from { opacity: 0; } }
+  @keyframes slidein { from { transform: translateX(24px); opacity: 0; } }
+  @keyframes pop { from { transform: translateY(8px) scale(.98); opacity: 0; } }
+  .log li { display: grid; grid-template-columns: 80px minmax(0, 1fr); gap: 12px; font-size: 13.5px; padding: 9px 0; border-bottom: 1px solid var(--line); }
   .log li:last-child { border-bottom: 0; }
-  .log small { color: var(--faint); font-variant-numeric: tabular-nums; }
+  .log small { color: var(--ink-2); font-variant-numeric: tabular-nums; }
   .conf { display: grid; gap: 6px; }
-  .conf li { font-size: 13.5px; color: #8e3d29; background: var(--red-soft); border-radius: 10px; padding: 8px 10px; }
-  .conf li.okc { color: #1f5c3f; background: var(--ok-soft); }
+  .conf li { font-size: 13.5px; color: #8f3c3c; background: var(--err-bg); border-radius: var(--r); padding: 9px 12px; }
+  .conf li.okc { color: #2c5a3c; background: var(--ok-bg); }
 
-  /* Portal driver */
-  .driver-pg { min-height: calc(100vh - 41px); background: #0d1230; padding: 22px 14px 60px; display: grid; place-items: start center; }
-  .phone { width: 100%; max-width: 400px; background: var(--bg); border-radius: 30px; overflow: hidden; box-shadow: 0 40px 80px -30px rgba(0,0,0,.6); border: 8px solid #05081a; }
-  .phone .hd { background: var(--navy); color: #fff; padding: 18px 18px 16px; }
-  .phone .hd small { opacity: .65; font-size: 12.5px; }
-  .phone .hd h2 { font-size: 22px; letter-spacing: -.02em; }
-  .phone .bd { padding: 14px; display: grid; gap: 12px; }
-  .job { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 16px; display: grid; gap: 10px; }
+  /* Portal driver (mobile first) */
+  .driver-pg { min-height: calc(100vh - 44px); background: #E8ECF5; padding: 24px 16px 64px; display: grid; place-items: start center; }
+  .phone { width: 100%; max-width: 400px; background: var(--bg); border-radius: 32px; overflow: hidden; box-shadow: 0 32px 64px -32px rgba(29,36,51,.45); border: 8px solid #151B2B; }
+  .phone .hd { background: var(--surface); padding: 20px 18px 16px; border-bottom: 1px solid var(--line); }
+  .phone .hd small { color: var(--ink-2); font-size: 12.5px; }
+  .phone .hd h2 { font-size: 20px; margin-top: 2px; }
+  .phone .hd select { margin-top: 12px; width: 100%; height: 44px; border-radius: var(--r); padding: 0 10px; border: 1px solid var(--line-2); background: var(--bg); font-weight: 500; }
+  .phone .bd { padding: 16px; display: grid; gap: 12px; }
+  .phone .sect { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); margin-top: 4px; }
+  .job { background: var(--surface); border: 1px solid var(--line); border-radius: var(--rc); padding: 18px; display: grid; gap: 12px; }
+  .job.focus { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(53,82,181,.1); }
   .job .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-  .job .top b { font-size: 20px; color: var(--navy); letter-spacing: -.02em; }
-  .job h3 { font-size: 15.5px; }
-  .job .kv { grid-template-columns: 96px minmax(0, 1fr); font-size: 13.5px; }
+  .job .top b { font-family: var(--head); font-size: 26px; font-weight: 600; color: var(--ink); letter-spacing: -.03em; }
+  .job h3 { font-size: 16px; }
+  .job .leg { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 4px 10px; font-size: 14px; }
+  .job .leg i { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--brand); margin-top: 5px; }
+  .job .leg i.end { background: var(--brand); }
+  .job .leg small { display: block; color: var(--ink-2); font-size: 12px; }
+  .job .meta { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--ink-2); border-top: 1px solid var(--line); padding-top: 10px; }
+  .job .meta b { color: var(--ink); font-weight: 500; }
+  .job .acts { display: grid; grid-template-columns: auto 1fr; gap: 8px; }
+  .job .btn.lg { min-height: 52px; font-size: 15.5px; }
+  .job.done { opacity: .7; }
 
-  /* Portal mitra dan pelanggan */
-  .pt { max-width: 1120px; margin: 0 auto; padding: 24px 24px 80px; }
-  .pt-head { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
-  .ptabs { display: flex; gap: 4px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 4px; flex-wrap: wrap; margin-bottom: 18px; }
-  .ptabs a { padding: 7px 13px; border-radius: 9px; font-weight: 700; font-size: 13.5px; color: var(--ink-2); }
-  .ptabs a.on { background: var(--navy); color: #fff; }
+  /* Portal pelanggan dan mitra */
+  .pt { max-width: 1180px; margin: 0 auto; padding: 32px 40px 96px; }
+  .pt-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+  .pt-head h1 { font-size: 28px; letter-spacing: -.03em; color: var(--brand-d); margin-top: 6px; }
+  .ptabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 24px; overflow-x: auto; }
+  .ptabs a { height: 44px; display: inline-flex; align-items: center; padding: 0 12px; font-weight: 500; font-size: 14px; color: var(--ink-2); border-bottom: 2px solid transparent; white-space: nowrap; }
+  .ptabs a:hover { color: var(--ink); }
+  .ptabs a.on { color: var(--ink); border-color: var(--brand); }
+  .refcard { background: var(--brand-d); color: #fff; border-radius: var(--rc); padding: 24px; display: grid; gap: 4px; }
+  .refcard small { color: rgba(255,255,255,.65); }
+  .refcard b { font-family: var(--head); font-size: 26px; font-weight: 600; letter-spacing: -.02em; }
   .tl { display: grid; }
-  .tl li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; position: relative; padding-bottom: 18px; }
-  .tl li:not(:last-child)::before { content: ""; position: absolute; left: 14px; top: 28px; bottom: 0; width: 2px; background: var(--line-2); }
-  .tl li.dn:not(:last-child)::before { background: var(--blue); }
-  .tl .d { width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--line-2); background: #fff; display: grid; place-items: center; color: #fff; }
-  .tl li.dn .d { background: var(--blue); border-color: var(--blue); }
-  .tl li.now .d { box-shadow: 0 0 0 5px var(--gold-soft); }
-  .tl .d svg { width: 15px; height: 15px; }
-  .tl b { display: block; font-size: 15px; }
-  .tl small { color: var(--faint); font-size: 13px; }
+  .tl li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 14px; position: relative; padding-bottom: 20px; }
+  .tl li:not(:last-child)::before { content: ""; position: absolute; left: 13px; top: 28px; bottom: 0; width: 2px; background: var(--line); }
+  .tl li.dn:not(:last-child)::before { background: var(--brand); }
+  .tl .d { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--line-2); background: var(--surface); display: grid; place-items: center; color: #fff; }
+  .tl li.dn .d { background: var(--brand); border-color: var(--brand); }
+  .tl li.now .d { box-shadow: 0 0 0 4px var(--brand-l); }
+  .tl .d svg { width: 14px; height: 14px; }
+  .tl b { display: block; font-family: var(--head); font-weight: 600; font-size: 14.5px; }
+  .tl small { color: var(--ink-2); font-size: 13px; }
 
-  .toast { position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 20px); background: var(--ink); color: #fff; border-radius: 12px; padding: 11px 16px; font-size: 14px; opacity: 0; pointer-events: none; transition: .25s; z-index: 90; max-width: calc(100% - 32px); display: flex; gap: 8px; align-items: center; }
-  .toast svg { color: var(--gold-2); }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 12px); background: var(--ink); color: #fff; border-radius: var(--r); padding: 12px 16px; font-size: 13.5px; opacity: 0; pointer-events: none; transition: opacity var(--t), transform var(--t); z-index: 90; max-width: calc(100% - 32px); display: flex; gap: 10px; align-items: center; box-shadow: var(--shadow); }
+  .toast svg { color: #9DC5AE; }
   .toast.on { opacity: 1; transform: translate(-50%, 0); }
   .scrim { display: none; }
-  .pvlabel { font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); border: 1px solid var(--line-2); border-radius: 5px; padding: 1px 6px; vertical-align: 2px; }
+  .skel { background: linear-gradient(90deg, var(--surface-2) 0, #F4F6FB 50%, var(--surface-2) 100%); background-size: 200% 100%; animation: shimmer 1.2s linear infinite; border-radius: 6px; }
+  @keyframes shimmer { to { background-position: -200% 0; } }
 
-  @media (max-width: 1100px) {
+  @media (max-width: 1180px) {
+    .wrap { padding: 0 32px; }
     .g5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .split-65, .split-70 { grid-template-columns: minmax(0, 1fr); }
+    .qbook { grid-template-columns: 1fr 1fr 1fr; }
+    .qbook .btn { grid-column: span 3; }
   }
   @media (max-width: 960px) {
+    .wrap { padding: 0 24px; }
+    .snav .wrap { grid-template-columns: auto 1fr auto; }
     .snav nav { display: none; }
-    .hero .wrap { grid-template-columns: minmax(0, 1fr); }
+    .snav .mmenu { display: grid; }
+    .mdrawer.open { display: grid; position: absolute; left: 0; right: 0; top: 68px; z-index: 30; background: var(--surface); border-bottom: 1px solid var(--line); padding: 8px 24px 16px; box-shadow: var(--shadow); }
+    .mdrawer button { height: 48px; text-align: left; font-size: 15px; border-bottom: 1px solid var(--line); }
+    .hero > .wrap:first-child { grid-template-columns: minmax(0, 1fr); gap: 32px; }
     .photo { aspect-ratio: 16 / 9; }
-    .qbook { grid-template-columns: 1fr 1fr; }
-    .trust { grid-template-columns: 1fr 1fr; }
-    .trust div:nth-child(3) { padding-left: 0; border-left: 0; }
-    .how { grid-template-columns: 1fr 1fr; }
+    .hphotos { max-width: 560px; }
+    .sec-h { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .sec-h > p, .sec-h > .chips { justify-self: start !important; }
+    .adv, .how { grid-template-columns: 1fr 1fr; }
     .g3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .bk { grid-template-columns: minmax(0, 1fr); }
+    .bk { grid-template-columns: minmax(0, 1fr); padding: 28px 24px 80px; }
     .sumbox { position: static; }
-    .partner { grid-template-columns: minmax(0, 1fr); }
+    .partner { grid-template-columns: minmax(0, 1fr); padding: 32px; }
     .sfoot .wrap { grid-template-columns: 1fr 1fr; }
-    .app { grid-template-columns: minmax(0, 1fr); }
-    .sb { position: fixed; z-index: 50; left: 0; top: 0; height: 100vh; width: 260px; transform: translateX(-100%); transition: transform .25s; }
+    .rt { grid-template-columns: minmax(0, 1fr) auto; }
+    .rt .dur { display: none; }
+    .rt .btn { grid-column: 1 / -1; justify-self: start; }
+    .app, .app.mini { grid-template-columns: minmax(0, 1fr); }
+    .sb { position: fixed; z-index: 50; left: 0; top: 0; height: 100vh; width: 270px; transform: translateX(-100%); transition: transform 220ms cubic-bezier(.2,.7,.2,1); }
+    .app.mini .sb .lbl, .app.mini .sb .grp, .app.mini .sb .logo > span:last-child, .app.mini .sb .me div { display: initial; }
+    .sb .collapse { display: none; }
     .app.open .sb { transform: none; }
-    .app.open .scrim { display: block; position: fixed; inset: 0; z-index: 45; background: rgba(18,23,48,.4); }
-    .topbar { padding: 0 12px; }
+    .app.open .scrim { display: block; position: fixed; inset: 0; z-index: 45; background: rgba(29,36,51,.36); }
+    .topbar { padding: 0 16px; top: 0; }
     .topbar .menu { display: grid; }
     .search { display: none; }
-    .crumb { margin-right: auto; overflow: hidden; text-overflow: ellipsis; }
-    .content { padding: 16px 12px; }
+    .profile span { display: none; }
+    .crumb { margin-right: auto; overflow: hidden; }
+    .content { padding: 20px 16px 48px; }
     .cbar .in { grid-template-columns: minmax(0, 1fr); }
     .demobar { position: static; }
-    .topbar { top: 0; }
-    .sumbox { top: 0; }
+    .demobar .in { height: auto; padding: 8px 16px; flex-wrap: wrap; row-gap: 4px; }
+    .pt { padding: 24px 24px 80px; }
   }
   @media (max-width: 640px) {
     .wrap { padding: 0 16px; }
-    .demobar .dar span, .demobar .r a span { display: none; }
-    .hero { padding: 40px 0 96px; }
-    .qbook { grid-template-columns: minmax(0, 1fr); margin-top: -70px; }
-    .trust, .how { grid-template-columns: minmax(0, 1fr); }
-    .trust div, .trust div + div { padding: 16px 0 0; border-left: 0; }
+    .demobar .dar span, .demobar .tag, .demobar .r a span { display: none; }
+    .hero { padding: 40px 0 28px; }
+    .qbook { grid-template-columns: minmax(0, 1fr); }
+    .docs { grid-template-columns: 1fr 1fr; }
+    .docs figure:last-child { display: none; }
+    .hphotos .hp2 { margin-top: 32px; }
+    .qbook .btn { grid-column: auto; }
+    .adv, .how { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .svcs { grid-template-columns: minmax(0, 1fr); }
+    .svc, .svc:nth-child(even) { padding: 20px 0; border-left: 0; }
     .g2, .g3, .g4 { grid-template-columns: minmax(0, 1fr); }
     .g5 { grid-template-columns: 1fr 1fr; }
+    .sec { padding-top: 72px; }
+    .sec.alt { margin-top: 72px; padding: 64px 0; }
     .sfoot .wrap { grid-template-columns: minmax(0, 1fr); }
-    .bk { padding: 22px 16px 80px; }
+    .sfoot .copy { padding: 16px; }
+    .bk { padding: 24px 16px 72px; }
+    .steps { grid-template-columns: 1fr 1fr; }
     .kv { grid-template-columns: 110px minmax(0, 1fr); }
-    .hbar { grid-template-columns: 100px minmax(0, 1fr) 84px; font-size: 12.5px; }
-    .pt { padding: 18px 14px 70px; }
+    .hbar { grid-template-columns: 100px minmax(0, 1fr) 90px; font-size: 12.5px; }
+    .pt { padding: 20px 16px 72px; }
     .content .g4, .content .g5 { grid-template-columns: 1fr 1fr; gap: 10px; }
-    .stat b { font-size: 19px; }
+    .stat { padding: 14px; }
+    .stat b { font-size: 20px; }
+    .partner { padding: 28px 20px; }
+    .month .d { min-height: 64px; padding: 4px; }
+    .month .d em { display: none; }
+    .month .d .c { display: block; }
+    .tbl .tf { flex-direction: column; align-items: flex-start; }
+  }
+  .month .d .c { display: none; font-size: 11px; color: var(--brand); font-weight: 600; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+  /* ===== Arah visual: papan keberangkatan bandara ===== */
+  :root {
+    --bg: #F3F1EC; --surface: #FFFFFF; --surface-2: #ECEEF4; --line: #E2DED5; --line-2: #D3CEC2;
+    --brand: #2948B0; --brand-d: #0F1B44; --brand-l: #E3E8F7; --accent: #E8B93A;
+    --ink: #141A2E; --ink-2: #5A6072; --faint: #8B90A0;
+    --board: #0F1B44; --board-2: #18275A; --board-ink: #F4F1E6; --board-dim: #8E9AC4;
+    --head: "DM Sans", "Helvetica Neue", Arial, sans-serif; --sans: "DM Sans", "Helvetica Neue", Arial, sans-serif; --mono: "DM Mono", ui-monospace, monospace; --ar: "Noto Kufi Arabic", "Segoe UI", sans-serif;
+    --r: 6px;
+  }
+  body { font-family: var(--sans); }
+  h1, h2 { font-family: var(--head); font-weight: 600; text-transform: uppercase; letter-spacing: .005em; line-height: .95; }
+  h3, h4 { font-family: var(--sans); font-weight: 600; letter-spacing: -.01em; }
+  .hero h1 { font-size: clamp(52px, 6.4vw, 92px); line-height: .9; color: var(--brand-d); }
+  .hero h1 em { font-style: normal; color: var(--brand); }
+  .sec-h h2 { font-size: clamp(34px, 3.8vw, 52px); line-height: .95; }
+  .ph h1 { font-size: 34px; line-height: 1; }
+  .pt-head h1, .bk h1 { font-size: 40px; line-height: 1; }
+
+  /* Label penunjuk arah, seperti papan di terminal */
+  .cap { display: inline-flex; align-items: center; gap: 8px; font: 600 12px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--board-ink); background: var(--board); padding: 6px 9px; border-radius: 3px; }
+  .cap::before { content: ""; width: 0; height: 0; border-left: 6px solid var(--accent); border-top: 4px solid transparent; border-bottom: 4px solid transparent; }
+  .partner .cap, .refcard .cap { background: rgba(255,255,255,.1); }
+  .svc .cap { background: none; color: var(--ink-2); padding: 0; }
+  .svc .cap::before { display: none; }
+
+  /* Tombol dan angka */
+  .btn { border-radius: var(--r); font-family: var(--sans); }
+  .btn.gold { background: var(--accent); color: var(--board); }
+  .btn.gold:hover:not(:disabled) { background: #F2C85A; }
+  .stat b, .num, .kv dd, .sumbox .tot b, .vopt .pr, .rt .p b { font-family: var(--mono); letter-spacing: -.02em; }
+  .stat b { font-size: 24px; font-weight: 600; }
+  th { font: 500 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+  .pill { border-radius: 3px; font-family: var(--mono); font-size: 11.5px; letter-spacing: .02em; text-transform: uppercase; }
+
+  /* Papan split-flap */
+  .dboard { background: var(--board); color: var(--board-ink); border-radius: 14px; padding: 20px 20px 10px; box-shadow: 0 1px 0 rgba(255,255,255,.06) inset, 0 30px 60px -30px rgba(15,27,68,.55); }
+  .dhead { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; padding-bottom: 14px; border-bottom: 2px solid var(--accent); }
+  .dhead > span:first-child { font: 600 26px/1 var(--head); text-transform: uppercase; letter-spacing: .02em; }
+  .dhead small { display: block; margin-top: 6px; font: 400 12px var(--mono); color: var(--board-dim); text-transform: none; letter-spacing: 0; }
+  .dhead .ar { font: 500 18px var(--ar); color: var(--accent); direction: rtl; }
+  .brow { display: grid; grid-template-columns: 96px 122px minmax(0, 1fr) 176px; gap: 12px; align-items: center; padding: 11px 4px; border-bottom: 1px solid rgba(255,255,255,.07); width: 100%; text-align: left; color: inherit; }
+  .brow:last-child { border-bottom: 0; }
+  button.brow { cursor: pointer; transition: background 150ms; border-radius: 6px; }
+  button.brow:hover { background: rgba(255,255,255,.05); }
+  .brow.bh { font: 500 10.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--board-dim); padding: 10px 4px 6px; }
+  .fl { display: inline-flex; gap: 2px; }
+  .fl i { position: relative; display: inline-block; width: 1.1em; height: 1.55em; line-height: 1.55em; text-align: center; font: 600 15px var(--mono); font-style: normal; color: var(--board-ink); background: var(--board-2); border-radius: 3px; }
+  .fl i::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(0,0,0,.45); }
+  .fl.st.w i { color: var(--accent); }
+  .fl.st.g i { color: #86E0AE; }
+  .fl.st.b i { color: var(--accent); animation: blink 1.4s steps(2) infinite; }
+  .fl.st.d i { color: var(--board-dim); }
+  .fl.st.r i { color: #FF9A9A; }
+  .rt2 { font: 600 18px/1.1 var(--head); text-transform: uppercase; letter-spacing: .03em; min-width: 0; }
+  .rt2 b { color: var(--accent); font-weight: 600; }
+  .rt2 small { display: block; margin-top: 3px; font: 400 12px var(--sans); text-transform: none; letter-spacing: 0; color: var(--board-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dboard .mono { font: 500 13px var(--mono); color: var(--board-dim); }
+  .dboard .empty { color: var(--board-dim); }
+  .fares .brow { grid-template-columns: 120px minmax(0, 1fr) 110px 120px auto; }
+  @keyframes flipin { from { transform: rotateX(-90deg); opacity: .2; } to { transform: none; opacity: 1; } }
+  @keyframes blink { 50% { opacity: .35; } }
+  @media (prefers-reduced-motion: no-preference) { .fl i { animation: flipin 420ms var(--d, 0ms) cubic-bezier(.3,.7,.3,1) both; transform-origin: 50% 50%; } .fl.st.b i { animation: flipin 420ms var(--d, 0ms) both, blink 1.4s 1s steps(2) infinite; } }
+
+  /* Tiket dan boarding pass */
+  .qbook { border: 0; border-radius: 12px; padding: 0 18px 16px; box-shadow: 0 1px 2px rgba(20,26,46,.06), 0 20px 40px -28px rgba(15,27,68,.4); }
+  .qbook::before { content: "TIKET JEMPUT · PICKUP PASS"; grid-column: 1 / -1; font: 500 11px var(--mono); letter-spacing: .12em; color: var(--ink-2); padding: 14px 0 12px; margin: 0 -18px; padding-left: 18px; border-bottom: 1.5px dashed var(--line-2); background: linear-gradient(90deg, var(--accent) 0 6px, transparent 6px); }
+  .sumbox { border: 0; border-radius: 12px; box-shadow: 0 1px 2px rgba(20,26,46,.06), 0 20px 40px -28px rgba(15,27,68,.35); }
+  .sumbox::before { content: "BOARDING PASS · AbdanPro"; display: block; font: 500 11px var(--mono); letter-spacing: .12em; color: var(--board-ink); background: var(--board); margin: -20px -20px 16px; padding: 12px 20px; border-radius: 12px 12px 0 0; }
+  .sumbox .tot { border-top: 1.5px dashed var(--line-2); }
+  .refcard { background: var(--board); border-radius: 12px; position: relative; padding-bottom: 28px; }
+  .refcard b { font: 600 40px/1 var(--mono); letter-spacing: .02em; color: var(--accent); }
+  .refcard::after { content: ""; position: absolute; left: 20px; right: 20px; bottom: 14px; border-top: 1.5px dashed rgba(255,255,255,.2); }
+  .job { border-radius: 12px; }
+  .job .top { padding-bottom: 12px; border-bottom: 1.5px dashed var(--line-2); }
+  .job .top b { font-family: var(--mono); font-size: 30px; }
+  .bk .steps span { font-family: var(--mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: .04em; }
+
+  /* Sidebar operasional: biru tua seperti papan */
+  .sb { background: var(--board); border-right: 0; }
+  .sb .logo { color: #fff; }
+  .sb .logo small { color: var(--board-dim); }
+  .sb .grp { color: var(--board-dim); font: 500 10.5px var(--mono); letter-spacing: .12em; }
+  .sb a.it { color: #C3CBE6; }
+  .sb a.it:hover { background: rgba(255,255,255,.06); color: #fff; }
+  .sb a.it.on { background: rgba(255,255,255,.09); color: #fff; box-shadow: inset 3px 0 0 var(--accent); }
+  .sb a.it.on svg { color: var(--accent); }
+  .sb a.it .n { background: var(--accent); color: var(--board); }
+  .sb a.it .pv { color: var(--board-dim); border-color: rgba(255,255,255,.18); }
+  .sb .me { border-top-color: rgba(255,255,255,.1); }
+  .sb .me b { color: #fff; }
+  .sb .me small, .sb .collapse { color: var(--board-dim); }
+  .sb .collapse:hover { background: rgba(255,255,255,.06); color: #fff; }
+  .sb .av { background: rgba(255,255,255,.1); color: #fff; }
+  .crumb { font-family: var(--mono); font-size: 12.5px; text-transform: uppercase; letter-spacing: .04em; }
+
+  /* Bilah demo dan bilah integrasi ikut nuansa papan */
+  .demobar { background: #0A1230; }
+  .cbar { background: var(--board); }
+  .prog span { font-family: var(--mono); font-size: 11px; }
+  .prog span.now, .prog span.dn { border-color: var(--accent); }
+
+  @media (max-width: 960px) {
+    .brow { grid-template-columns: 80px minmax(0, 1fr) 150px; }
+    .brow > :nth-child(2) { display: none; }
+    .fares .brow { grid-template-columns: minmax(0, 1fr) 110px auto; }
+    .fares .brow > :nth-child(1), .fares .brow > :nth-child(3) { display: none; }
+    .fares .brow > :nth-child(2) { display: block; }
+  }
+  @media (max-width: 640px) {
+    .dboard { padding: 16px 12px 6px; border-radius: 12px; }
+    .dhead > span:first-child { font-size: 22px; }
+    .brow { grid-template-columns: 62px minmax(0, 1fr) 104px; gap: 8px; }
+    .fl i { font-size: 11px; width: 1.05em; }
+    .rt2 { font-size: 15px; }
+    .hero h1 { font-size: 50px; }
+  }
+  .band { display: grid; grid-template-columns: 1fr 1.6fr 1fr; gap: 8px; margin-top: 72px; height: 520px; }
+  .band figure { margin: 0; position: relative; overflow: hidden; background: var(--surface-2); }
+  .band img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .band figcaption { position: absolute; left: 24px; bottom: 24px; right: 24px; color: #fff; font-size: 13px; display: grid; gap: 6px; justify-items: start; text-shadow: 0 1px 12px rgba(0,0,0,.5); }
+  .band figcaption b { font: 600 34px/1 var(--head); text-transform: uppercase; }
+  .band .mid::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgba(10,18,48,.75)); }
+  .band .mid figcaption { z-index: 1; }
+  .line { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; position: relative; padding-top: 8px; }
+  .line::before { content: ""; position: absolute; left: 0; right: 0; top: 30px; height: 3px; background: repeating-linear-gradient(90deg, var(--brand-d) 0 14px, transparent 14px 22px); }
+  .line li { position: relative; padding-right: 24px; }
+  .line .code { position: relative; z-index: 1; display: inline-block; font: 600 20px/1 var(--mono); color: var(--accent); background: var(--board); padding: 10px 12px; border-radius: 6px; letter-spacing: .06em; }
+  .line .ar { display: block; margin-top: 12px; font: 500 15px var(--ar); color: var(--ink-2); }
+  .line b { display: block; margin-top: 4px; font: 600 24px/1.05 var(--head); text-transform: uppercase; color: var(--ink); }
+  .line p { margin-top: 6px; font-size: 14px; color: var(--ink-2); max-width: 22em; }
+  .wa { background: #ECE5DD; border-radius: 12px; padding: 14px; display: grid; gap: 12px; align-content: start; }
+  .wah { display: flex; gap: 10px; align-items: center; background: #075E54; color: #fff; margin: -14px -14px 0; padding: 10px 14px; border-radius: 12px 12px 0 0; }
+  .wah .av { background: rgba(255,255,255,.2); color: #fff; }
+  .wah b { display: block; font-size: 14px; }
+  .wah small { font-size: 11.5px; opacity: .8; }
+  .wab { display: grid; gap: 8px; }
+  .wab i { display: block; height: 30px; border-radius: 8px 8px 8px 2px; background: #fff; }
+  .wab i.me { justify-self: end; background: #DCF8C6; border-radius: 8px 8px 2px 8px; }
+  .wa .pvlabel { justify-self: start; background: rgba(255,255,255,.7); }
+  @media (max-width: 960px) {
+    .band { grid-template-columns: 1fr 1fr; height: 420px; }
+    .band figure:first-child { display: none; }
+    .line { grid-template-columns: 1fr 1fr; row-gap: 32px; }
+    .line::before { display: none; }
+  }
+  @media (max-width: 640px) {
+    .band { grid-template-columns: 1fr; height: 380px; }
+    .band figure:last-child { display: none; }
+    .line { grid-template-columns: minmax(0, 1fr); }
+  }
+  /* ===== Website: editorial elegan ===== */
+  .ed { --e-bg: #F6F2EA; --e-ink: #1C2030; --e-mute: #6E6B64; --e-line: #DDD5C6; --e-acc: #2948B0; --e-serif: "DM Sans", "Helvetica Neue", Arial, sans-serif; --e-sans: "DM Sans", "Helvetica Neue", Arial, sans-serif;
+    background: var(--e-bg); color: var(--e-ink); font-family: var(--e-sans); -webkit-font-smoothing: antialiased; }
+  .ed .w { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+  .ed h1, .ed h2, .ed h3 { font-family: var(--e-serif); font-weight: 500; text-transform: none; letter-spacing: -.01em; color: var(--e-ink); }
+  .ed .snav { background: var(--e-bg); border-bottom: 1px solid var(--e-line); }
+  .ed .snav nav { color: var(--e-mute); }
+  .ed .snav nav button { font: 500 13.5px var(--e-sans); }
+  .ed .snav nav button:hover { background: none; color: var(--e-ink); text-decoration: underline; text-underline-offset: 6px; }
+  .ed .logo { color: var(--e-ink); font-family: var(--e-sans); }
+  .ed .logo small { color: var(--e-mute); }
+  .ed .snav .btn { background: var(--e-ink); color: #fff; border-radius: 2px; font: 600 13.5px var(--e-sans); }
+  .ed .snav .btn:hover { background: var(--e-acc); }
+  .ed .icbtn { background: transparent; border-color: var(--e-line); color: var(--e-ink); border-radius: 2px; }
+  .ed .mdrawer.open { background: var(--e-bg); border-color: var(--e-line); box-shadow: none; }
+  .ed .mdrawer button { border-color: var(--e-line); color: var(--e-ink); }
+
+  .e-kick { font: 600 11.5px/1.4 var(--e-sans); letter-spacing: .14em; text-transform: uppercase; color: var(--e-acc); }
+  .e-kick.sm { font-size: 10.5px; color: var(--e-mute); }
+  .e-lede { font-size: 15.5px; line-height: 1.7; color: var(--e-mute); max-width: 28em; }
+  .e-note { margin-top: 18px; font-size: 13px; color: var(--e-mute); }
+  .e-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 26px; background: var(--e-ink); color: #fff; border: 1px solid var(--e-ink); border-radius: 2px; font: 600 14px var(--e-sans); white-space: nowrap; transition: background .2s, border-color .2s, color .2s; }
+  .e-btn:hover { background: var(--e-acc); border-color: var(--e-acc); }
+  .e-btn.ghost { background: transparent; color: var(--e-ink); }
+  .e-btn.ghost:hover { background: var(--e-ink); color: #fff; border-color: var(--e-ink); }
+  .e-link { font: 600 14px var(--e-sans); color: var(--e-ink); border-bottom: 1px solid currentColor; padding-bottom: 2px; white-space: nowrap; transition: color .2s; }
+  .e-link::after { content: " →"; }
+  .e-link:hover { color: var(--e-acc); }
+
+  .e-hero { padding: 88px 0 0; }
+  .e-hero h1 { margin-top: 22px; font-size: clamp(46px, 6.2vw, 86px); line-height: 1.02; max-width: 13.5em; }
+  .e-sub { margin-top: 36px; padding-top: 24px; border-top: 1px solid var(--e-line); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px; align-items: center; }
+  .e-sub p { font-size: 16.5px; line-height: 1.7; color: var(--e-mute); max-width: 34em; }
+  .e-acts { display: flex; gap: 28px; align-items: center; }
+  .e-wide { margin: 56px auto 0; max-width: 1200px; padding: 0 48px; }
+  .e-wide img { width: 100%; height: clamp(320px, 42vw, 540px); object-fit: cover; object-position: 60% 62%; display: block; }
+  .e-wide figcaption, .e-pic figcaption { margin-top: 10px; font-size: 12px; color: var(--e-mute); }
+  .e-form { margin-top: 28px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(160px, auto) auto; gap: 0; align-items: stretch; border: 1px solid var(--e-line); background: #FBF9F4; }
+  .e-form label { display: grid; gap: 6px; padding: 14px 18px; border-right: 1px solid var(--e-line); font: 600 10.5px var(--e-sans); letter-spacing: .12em; text-transform: uppercase; color: var(--e-mute); }
+  .e-form select, .e-form input { border: 0; background: transparent; padding: 0; height: 28px; font: 500 15px var(--e-sans); color: var(--e-ink); letter-spacing: 0; text-transform: none; width: 100%; min-width: 0; }
+  .e-form select:focus, .e-form input:focus { outline: none; }
+  .e-form label:focus-within { background: #fff; }
+  .e-form .est { display: grid; align-content: center; gap: 2px; padding: 12px 18px; }
+  .e-form .est b { font: 500 26px/1 var(--e-serif); }
+  .e-form .est small { font-size: 11.5px; color: var(--e-mute); }
+  .e-form .err { color: #A12A22; }
+  .e-form .e-btn { min-height: 0; height: auto; margin: 10px; }
+
+  .e-sec { padding: 120px 0 0; }
+  .e-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px; align-items: end; margin-bottom: 40px; }
+  .e-head h2, .e-faqwrap h2 { margin-top: 14px; font-size: clamp(36px, 4.2vw, 58px); line-height: 1.04; }
+  .e-head .e-lede { text-align: right; }
+
+  .e-trip { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--e-ink); }
+  .e-trip li { display: grid; grid-template-columns: 90px minmax(0, 1fr) 160px 110px auto; gap: 28px; align-items: center; padding: 24px 0; border-bottom: 1px solid var(--e-line); }
+  .e-trip .d { font: 600 11px var(--e-sans); letter-spacing: .12em; text-transform: uppercase; color: var(--e-mute); }
+  .e-trip b { display: block; font: 500 26px/1.15 var(--e-serif); }
+  .e-trip small { display: block; margin-top: 4px; font-size: 14px; line-height: 1.55; color: var(--e-mute); }
+  .e-trip .m { font-size: 12.5px; line-height: 1.6; color: var(--e-mute); }
+  .e-trip .p { font: 500 22px var(--e-serif); white-space: nowrap; }
+
+  .e-why .w { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 72px; align-items: center; }
+  .e-pic { margin: 0; }
+  .e-pic img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: center 40%; display: block; }
+  .e-quote { margin-top: 18px; font: italic 500 clamp(32px, 3.4vw, 46px)/1.15 var(--e-serif); }
+  .e-points { margin-top: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px 36px; }
+  .e-points div { padding-top: 16px; border-top: 1px solid var(--e-line); }
+  .e-points b { font-size: 15px; font-weight: 600; }
+  .e-points p { margin-top: 6px; font-size: 14px; line-height: 1.6; color: var(--e-mute); }
+
+  .e-tabs { display: flex; gap: 22px; flex-wrap: wrap; }
+  .e-tabs button { font: 500 14px var(--e-sans); color: var(--e-mute); padding-bottom: 4px; border-bottom: 1px solid transparent; }
+  .e-tabs button:hover { color: var(--e-ink); }
+  .e-tabs button.on { color: var(--e-ink); border-bottom-color: var(--e-ink); }
+  .e-fleet { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+  .e-fleet article { display: flex; flex-direction: column; }
+  .e-fleet .ph { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #E9E3D7; margin-bottom: 18px; }
+  .e-fleet .ph img { transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+  .e-fleet article:hover .ph img { transform: scale(1.03); }
+  .e-fleet h3 { margin-top: 8px; font-size: 32px; line-height: 1.05; }
+  .e-fleet .spec { margin-top: 6px; font-size: 14px; color: var(--e-ink); }
+  .e-fleet .fit { margin-top: 10px; font-size: 14px; line-height: 1.6; color: var(--e-mute); }
+  .e-fleet .row { margin-top: auto; padding-top: 18px; border-top: 1px solid var(--e-line); display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 13.5px; color: var(--e-mute); }
+  .e-fleet .fit { margin-bottom: 20px; }
+  .e-fleet .row b { font: 500 22px var(--e-serif); color: var(--e-ink); margin-left: 6px; }
+  .e-fleet .cr { margin-top: 10px; font-size: 11.5px; color: var(--e-mute); }
+  .e-fleet .cr a { color: inherit; }
+
+  .e-steps { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; border-top: 1px solid var(--e-ink); }
+  .e-steps li { padding-top: 22px; }
+  .e-steps span { font: italic 500 44px/1 var(--e-serif); color: var(--e-acc); }
+  .e-steps b { display: block; margin-top: 18px; font-size: 16px; font-weight: 600; }
+  .e-steps p { margin-top: 6px; font-size: 14px; line-height: 1.6; color: var(--e-mute); }
+
+  .e-quotes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+  .e-quotes figure { margin: 0; padding-top: 18px; border-top: 1px solid var(--e-line); display: grid; gap: 10px; }
+  .e-quotes .qm { font: 500 64px/.6 var(--e-serif); color: var(--e-acc); height: 28px; }
+  .e-quotes i { display: block; height: 10px; background: #E6DFD2; }
+  .e-quotes figcaption { margin-top: 8px; font-size: 12.5px; color: var(--e-mute); }
+
+  .e-faqwrap { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 72px; }
+  .e-faq { border-top: 1px solid var(--e-ink); }
+  .e-faq details { border-bottom: 1px solid var(--e-line); }
+  .e-faq summary { list-style: none; cursor: pointer; padding: 22px 0; font: 500 23px/1.25 var(--e-serif); display: flex; justify-content: space-between; gap: 20px; }
+  .e-faq summary::-webkit-details-marker { display: none; }
+  .e-faq summary::after { content: "+"; font: 300 24px/1 var(--e-sans); color: var(--e-mute); transition: transform .2s; }
+  .e-faq details[open] summary::after { transform: rotate(45deg); }
+  .e-faq p { padding: 0 0 22px; font-size: 15px; line-height: 1.7; color: var(--e-mute); max-width: 46em; }
+
+  .e-partner { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px; align-items: center; padding: 40px 0; border-top: 1px solid var(--e-ink); border-bottom: 1px solid var(--e-ink); }
+  .e-partner h3 { margin-top: 10px; font-size: clamp(26px, 2.6vw, 36px); line-height: 1.1; }
+  .e-partner p:not(.e-kick) { margin-top: 8px; font-size: 14.5px; color: var(--e-mute); }
+
+  .e-foot { margin-top: 120px; padding: 96px 0 32px; background: #EFE9DE; text-align: center; }
+  .e-end { font: italic 500 clamp(44px, 5.6vw, 76px)/1.05 var(--e-serif); margin-bottom: 28px; }
+  .e-foot .cols { margin-top: 80px; padding-top: 32px; border-top: 1px solid var(--e-line); display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 32px; text-align: left; }
+  .e-foot .cols p:not(.e-kick) { margin-top: 12px; font-size: 13.5px; color: var(--e-mute); }
+  .e-foot ul { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 13.5px; }
+  .e-foot .copy { margin-top: 40px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 12px; color: var(--e-mute); }
+
+  @media (max-width: 1100px) {
+    .e-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .e-form label { border-bottom: 1px solid var(--e-line); }
+    .e-form label:nth-child(2n) { border-right: 0; }
+    .e-trip li { grid-template-columns: 70px minmax(0, 1fr) 100px auto; }
+    .e-trip .m { display: none; }
+  }
+  @media (max-width: 860px) {
+    .ed .w, .e-wide { padding: 0 20px; }
+    .e-hero { padding-top: 48px; }
+    .e-sub, .e-head, .e-why .w, .e-faqwrap, .e-partner { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .e-head .e-lede { text-align: left; }
+    .e-sec { padding-top: 80px; }
+    .e-fleet, .e-quotes { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+    .e-steps { grid-template-columns: 1fr 1fr; }
+    .e-foot .cols { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 560px) {
+    .e-hero h1 { font-size: 42px; }
+    .e-form { grid-template-columns: minmax(0, 1fr); }
+    .e-form label { border-right: 0; }
+    .e-trip li { grid-template-columns: minmax(0, 1fr) auto; gap: 10px 16px; }
+    .e-trip .d { grid-column: 1 / -1; }
+    .e-trip .p { grid-column: 1; font-size: 20px; }
+    .e-points, .e-steps, .e-foot .cols { grid-template-columns: minmax(0, 1fr); }
+    .e-acts { flex-wrap: wrap; }
   }
 </style>
 </head>
@@ -541,11 +1005,26 @@ const ic = {
   pax: I('<circle cx="12" cy="7" r="3"/><path d="M6 21v-2a6 6 0 0 1 12 0v2"/>'),
   bag: I('<rect x="5" y="7" width="14" height="13" rx="2"/><path d="M9 7V4h6v3"/>'),
   doc: I('<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/>'),
-  globe: I('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>')
+  globe: I('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'),
+  chev: I('<path d="m11 17-5-5 5-5M18 17l-5-5 5-5"/>'),
+  clock: I('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
+  receipt: I('<path d="M4 2v20l3-2 3 2 3-2 3 2 3-2 1 .7V2l-1 .7-3-2-3 2-3-2-3 2-3-2z"/><path d="M8 8h8M8 12h8M8 16h5"/>'),
+  phoneCall: I('<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>'),
+  arrow: I('<path d="M5 12h14M13 6l6 6-6 6"/>')
 };
 const MARK = '<span class="mk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14l2-5h14l2 5v3h-2m-14 0H3v-3z"/><circle cx="7" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6"/><path d="M8 9l1.5-3h5L16 9"/></svg></span>';
-const LOGO = '<span class="logo">' + MARK + '<span>AbdanPro<small>Transport Umroh</small></span></span>';
-const VAN = '<svg viewBox="0 0 150 70" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 50V30l14-16h82l22 16h8v20h-14M44 50H12"/><circle cx="32" cy="52" r="9"/><circle cx="112" cy="52" r="9"/><path d="M30 26h36V16M72 16v10h40"/></svg>';
+const LOGO = '<span class="logo"><img class="mk" src="../assets/logo.jpg" alt="Logo AbdanPro" width="34" height="34"><span>AbdanPro<small>Transport Umroh</small></span></span>';
+const PHOTO_CREDIT = {
+  staria: { by: "Damian B Oh", url: "https://commons.wikimedia.org/wiki/File:Hyundai_Staria_Tourer_US4_Abyss_Black_Pearl_(1).jpg" },
+  hiace: { by: "Ominae", url: "https://commons.wikimedia.org/wiki/File:Toyota_HiAce_GL_Grandia_Tourer_van_front.jpg" }
+};
+const creditLine = type => PHOTO_CREDIT[type] ? `Foto contoh model: <a href="${PHOTO_CREDIT[type].url}" target="_blank" rel="noopener" style="text-decoration:underline">${PHOTO_CREDIT[type].by}</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener" style="text-decoration:underline">CC BY-SA 4.0</a>` : "Foto dari Instagram AbdanPro";
+function carPic(type) {
+  if (type === "staria" || type === "hiace") return '<img src="../assets/' + type + '.jpg" alt="' + T(type).t + ', foto contoh model" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%">';
+  if (type === "gmc") return '<img src="../assets/gmc.jpg" alt="GMC Yukon armada AbdanPro" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 48%">';
+  const body = { staria: '<path d="M40 150V104Q40 72 78 66L112 62Q130 44 166 44H252Q280 44 288 74V150Z" fill="#1C2E6B"/><path d="M124 64Q138 52 164 52H204V84H112Z M212 52H248Q270 52 276 76L278 84H212Z" fill="#9FB0DD"/>', hiace: '<path d="M26 150V74Q26 56 46 56H262Q290 56 294 84L298 104V150Z" fill="#1C2E6B"/><path d="M40 66H96V96H40Z M104 66H160V96H104Z M168 66H224V96H168Z M232 66H262Q282 66 286 88L288 96H232Z" fill="#9FB0DD"/>', gmc: '<path d="M40 150V100Q40 88 54 86L96 82L120 52Q128 44 142 44H246Q262 44 270 58L286 86Q300 90 300 104V150Z" fill="#1C2E6B"/><path d="M106 82L126 56H186V82Z M194 56H244Q256 56 262 68L270 82H194Z" fill="#9FB0DD"/>' }[type] || "";
+  return '<svg viewBox="0 0 340 210" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="cg' + type + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF1F8"/><stop offset="1" stop-color="#D5DCEC"/></linearGradient></defs><rect width="340" height="210" fill="url(#cg' + type + ')"/><path d="M0 168H340V210H0Z" fill="#C7D0E3"/><ellipse cx="170" cy="168" rx="150" ry="8" fill="#B3BED6"/><g transform="translate(0 4)">' + body + '<path d="M30 122H300" stroke="#22378A" stroke-width="2"/><circle cx="92" cy="152" r="19" fill="#151B2B"/><circle cx="92" cy="152" r="8" fill="#8A93A4"/><circle cx="250" cy="152" r="19" fill="#151B2B"/><circle cx="250" cy="152" r="8" fill="#8A93A4"/></g></svg>';
+}
 const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const st = s => '<span class="pill s-' + s + '">' + s + '</span>';
 const ps = b => { const p = payStatus(b); return '<span class="pill ' + p[1] + '">' + p[0] + '</span>'; };
@@ -554,117 +1033,128 @@ function toast(m) { const t = document.getElementById("toast"); t.innerHTML = ic
 
 /* ============ Keadaan tampilan ============ */
 const UI = {
-  q: { route: "jed-mak", date: DEMO_DATE, pax: 4 },
+  q: { from: "Bandara Jeddah", route: "jed-mak", date: DEMO_DATE, pax: 4 },
   bf: null, step: 1, errs: {}, sent: null,
   svcCat: "Semua", fleetCap: 0,
   resQ: "", resSt: "Semua", resSrc: "Semua",
   calDate: DEMO_DATE, calDrv: "", calView: "day",
   finTab: "invoice", drawer: null, dtab: "overview", modal: null,
-  driver: "D1", ptab: "", lookup: ""
+  driver: "D1", ptab: "", lookup: "", page: 1, range: "all", fleetView: "card", calVeh: "", mini: false, mnav: false
 };
 function newBF(pre) {
   return Object.assign({ route: UI.q.route, date: UI.q.date, time: "09:00", pax: +UI.q.pax || 1, bag: +UI.q.pax || 1, type: "", name: "", phone: "", pickup: "", drop: "", flight: "", note: "" }, pre || {});
 }
 
 /* ============ A: Website pemasaran ============ */
+const FROMS = { "Bandara Jeddah": ["jed-mak"], "Makkah": ["mak-mad", "mak-jed", "zmak"], "Madinah": ["zmad"] };
+const DEST = { "jed-mak": "Makkah", "mak-mad": "Madinah", "mak-jed": "Bandara Jeddah", "zmak": "Ziarah di Makkah", "zmad": "Ziarah di Madinah" };
+const durTxt = r => "± " + (r.dur / 60).toLocaleString("id-ID") + " jam";
+const SCEN = { name: "Keluarga Hasan", phone: "+62 812 0000 0000", pickup: "Hotel di Makkah", drop: "Hotel di Makkah", note: "Mohon driver berbahasa Indonesia" };
+const NAVITEMS = [["layanan", "Layanan"], ["armada", "Armada"], ["rute", "Rute & tarif"], ["mitra", "Partnership"], ["tentang", "Tentang"], ["kontak", "Kontak"]];
 function siteNav(pkg) {
   return `<header class="snav"><div class="wrap">
-    <a href="#/${pkg}${pkg === "c" ? "/customer" : ""}">${LOGO}</a>
-    <nav aria-label="Navigasi website"><button data-scroll="layanan">Layanan</button><button data-scroll="armada">Armada</button><button data-scroll="rute">Rute & Tarif</button><button data-scroll="mitra">Partnership</button><button data-scroll="tentang">Tentang</button><button data-scroll="kontak">Kontak</button></nav>
-    <a class="btn" href="${bookHref(pkg)}">Booking</a>
-  </div></header>`;
+    <a href="#/${pkg}${pkg === "c" ? "/customer" : ""}" aria-label="Beranda AbdanPro">${LOGO}</a>
+    <nav aria-label="Navigasi website">${NAVITEMS.map(i => `<button data-scroll="${i[0]}">${i[1]}</button>`).join("")}</nav>
+    <div class="r"><a class="btn" href="${bookHref(pkg)}">Booking</a><button class="icbtn mmenu" data-act="mnav" aria-label="Menu" aria-expanded="${UI.mnav}">${ic.menu}</button></div>
+  </div><div class="mdrawer ${UI.mnav ? "open" : ""}">${NAVITEMS.map(i => `<button data-scroll="${i[0]}">${i[1]}</button>`).join("")}</div></header>`;
 }
 const bookHref = pkg => pkg === "c" ? "#/c/customer/booking" : "#/a/booking";
+const CODE = { "jed-mak": ["JED", "MKH"], "mak-jed": ["MKH", "JED"], "mak-mad": ["MKH", "MED"], "zmak": ["MKH", "ZRH"], "zmad": ["MED", "ZRH"] };
+const BSTAT = { Menunggu: ["MENUNGGU", "w"], Dikonfirmasi: ["TERJADWAL", ""], Ditugaskan: ["SIAP JEMPUT", "g"], Berlangsung: ["DI JALAN", "b"], Selesai: ["TIBA", "d"], Dibatalkan: ["BATAL", "r"] };
+const flap = (s, n) => [...String(s).toUpperCase().padEnd(n || 0, " ")].map((c, i) => `<i style="--d:${i * 30}ms">${c === " " ? "&nbsp;" : esc(c)}</i>`).join("");
+function depBoard(list, opts) {
+  opts = opts || {};
+  const rows = list.map(b => { const c = CODE[b.route], s = BSTAT[b.status], tag = opts.click ? `button data-open="${b.id}" aria-label="Detail ${b.id}"` : "div"; return `<${tag} class="brow"><span class="fl">${flap(b.time, 5)}</span><span class="fl">${flap((b.flight || "DARAT").slice(0, 7), 7)}</span><span class="rt2">${c[0]} <b>→</b> ${c[1]}<small>${esc(b.cust)} · ${b.pax} org · ${R(b.route).t}</small></span><span class="fl st ${s[1]}">${flap(s[0], 11)}</span></${opts.click ? "button" : "div"}>`; }).join("");
+  return `<div class="dboard"><div class="dhead"><span>${opts.title || "Jadwal jemput"}<small>${opts.sub || ""}</small></span><span class="ar">${opts.ar || "مواعيد الاستقبال"}</span></div><div class="brow bh"><span>Jam</span><span>Penerbangan</span><span>Rute</span><span>Status</span></div>${rows || '<p class="empty">Belum ada jadwal.</p>'}</div>`;
+}
+
+const FCAT = { staria: "Keluarga kecil", hiace: "Rombongan", gmc: "Keluarga" };
+const FFIT = { staria: "Pintu geser lebar, orang tua mudah naik dan turun.", hiace: "Satu rombongan berangkat bersama, koper muat di belakang.", gmc: "Kabin lega untuk perjalanan antar kota yang jauh." };
+const TRIP = [
+  ["jed-mak", "Mendarat di Jeddah", "Sopir menunggu di terminal, langsung antar ke hotel di Makkah.", "Hari 1"],
+  ["zmak", "Ziarah di Makkah", "Jabal Tsur, Arafah, Muzdalifah, dan Mina dalam satu perjalanan.", "Hari 3"],
+  ["mak-mad", "Pindah ke Madinah", "Perjalanan antar kota dengan jeda istirahat di jalan.", "Hari 5"],
+  ["zmad", "Ziarah di Madinah", "Masjid Quba, Uhud, dan tempat bersejarah di sekitar Madinah.", "Hari 7"],
+  ["mak-jed", "Pulang ke tanah air", "Dijemput dari hotel dan diantar ke bandara sesuai jadwal pulang.", "Hari 9"]
+];
 function site(pkg) {
   const q = UI.q, routeEst = TYPES.map(t => ({ t, p: publicPrice(q.route, t.id), ok: t.cap >= q.pax }));
-  const fit = routeEst.filter(x => x.ok);
-  const cats = ["Semua", "Airport transfer", "Antar kota", "Ziarah", "Private trip"];
-  const svcs = [
-    ["Airport transfer", "Jemput dan antar bandara", "Penjemputan di Bandara Jeddah dan Madinah, menyesuaikan jadwal pesawat."],
-    ["Antar kota", "Makkah ke Madinah", "Perjalanan antar kota untuk keluarga dan rombongan."],
-    ["Ziarah", "Ziarah Makkah dan Madinah", "Kunjungan ke tempat bersejarah bersama driver yang paham rute."],
-    ["Private trip", "Thaif, AlUla, dan lainnya", "Perjalanan sesuai permintaan. Rute dan harga dikonfirmasi admin."]
-  ].filter(s => UI.svcCat === "Semua" || s[0] === UI.svcCat);
-  return siteNav(pkg) + `
-  <section class="hero"><div class="wrap">
-    <div>
-      <p class="cap">Transportasi jamaah di Tanah Suci</p>
-      <h1>Perjalanan umroh lebih tenang, <em>dari bandara sampai ziarah.</em></h1>
-      <p class="lead">AbdanPro melayani antar-jemput bandara, perjalanan antar kota, dan ziarah untuk jamaah mandiri, keluarga, dan biro travel.</p>
-      <div class="acts"><a class="btn gold" href="${bookHref(pkg)}">Ajukan booking</a><button class="btn ghost" data-scroll="rute">Lihat rute dan tarif</button></div>
-    </div>
-    <div class="photo" role="img" aria-label="Ilustrasi kendaraan di jalan gurun">
-      <svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice"><circle cx="380" cy="110" r="46" fill="#fbe3a6" opacity=".9"/><path d="M0 250 Q120 210 250 240 T500 230 V400 H0z" fill="#b8663f" opacity=".75"/><path d="M0 290 Q140 260 300 285 T500 280 V400 H0z" fill="#8a4f39"/><path d="M180 400 L245 280 L262 280 L330 400z" fill="#3c3333"/><path d="M252 300v14M250 330v18M248 365v22" stroke="#f3d27a" stroke-width="4"/><g transform="translate(120 300)" fill="#f5f6fb"><rect x="0" y="0" width="150" height="54" rx="12"/><rect x="104" y="-14" width="40" height="30" rx="8" fill="#dfe4f6"/><rect x="12" y="10" width="26" height="18" rx="4" fill="#9fb0e6"/><rect x="44" y="10" width="26" height="18" rx="4" fill="#9fb0e6"/><rect x="76" y="10" width="26" height="18" rx="4" fill="#9fb0e6"/><circle cx="32" cy="56" r="12" fill="#1b1f2e"/><circle cx="120" cy="56" r="12" fill="#1b1f2e"/></g></svg>
-      <span class="lbl">Ilustrasi · foto armada asli menyusul</span>
-    </div>
-  </div></section>
-  <div class="wrap">
-    <form class="qbook" data-form="quick" aria-label="Cek harga cepat">
-      <label class="field">Rute (asal → tujuan)<select data-q="route">${ROUTES.map(r => `<option value="${r.id}" ${q.route === r.id ? "selected" : ""}>${r.t}</option>`).join("")}</select></label>
-      <label class="field">Tanggal<input type="date" data-q="date" value="${q.date}" min="${DEMO_DATE}"></label>
-      <label class="field">Penumpang<input type="number" min="1" max="30" data-q="pax" value="${q.pax}"></label>
-      <a class="btn" href="${bookHref(pkg)}" data-act="startBooking">Cek harga</a>
-      <div class="est">${fit.length ? `<span class="muted">Estimasi mulai</span><b>${sar(Math.min(...fit.map(x => x.p)))}</b><span class="muted">dengan ${fit.sort((a, b) => a.p - b.p)[0].t.t}. Harga final dikonfirmasi admin.</span>` : `<span class="err">Penumpang melebihi kapasitas kendaraan terbesar (12 orang). Pisahkan menjadi dua booking atau hubungi admin.</span>`}</div>
-    </form>
+  const fit = routeEst.filter(x => x.ok).sort((a, b) => a.p - b.p);
+  const fleet = TYPES.filter(t => !UI.fleetCap || (UI.fleetCap === 6 ? t.cap <= 6 : t.cap >= UI.fleetCap));
+  return `<div class="ed">` + siteNav(pkg) + `
+  <section class="e-hero"><div class="w">
+    <p class="e-kick">Transportasi jamaah umroh di Arab Saudi</p>
+    <h1>Perjalanan umroh yang tenang, dari bandara sampai pulang.</h1>
+    <div class="e-sub"><p>Sopir menunggu sesuai jadwal pesawat Anda. Keluarga dan koper berangkat dalam satu kendaraan, dari Jeddah, Makkah, sampai Madinah.</p>
+      <div class="e-acts"><a class="e-btn" href="${bookHref(pkg)}" data-act="startBooking">Pesan kendaraan</a><button class="e-link" data-scroll="rute">Lihat harga</button></div></div>
   </div>
+  <figure class="e-wide"><img src="../assets/staria.jpg" alt="Hyundai Staria, foto contoh model"><figcaption>Hyundai Staria, foto contoh model. Damian B Oh, CC BY-SA 4.0</figcaption></figure>
+  <div class="w"><form class="e-form" onsubmit="return false" aria-label="Cek harga">
+    <label>Dijemput di<select data-q="from">${Object.keys(FROMS).map(f => `<option ${q.from === f ? "selected" : ""}>${f}</option>`).join("")}</select></label>
+    <label>Diantar ke<select data-q="route">${FROMS[q.from].map(id => `<option value="${id}" ${q.route === id ? "selected" : ""}>${DEST[id]}</option>`).join("")}</select></label>
+    <label>Tanggal<input type="date" data-q="date" value="${q.date}" min="${DEMO_DATE}"></label>
+    <label>Jumlah jamaah<input type="number" min="1" max="30" data-q="pax" value="${q.pax}"></label>
+    <div class="est">${fit.length ? `<small>Mulai dari</small><b>${sar(fit[0].p)}</b><small>per kendaraan, ${fit[0].t.t}</small>` : `<small class="err">Lebih dari 12 jamaah, pisahkan jadi dua kendaraan.</small>`}</div>
+    <a class="e-btn" href="${bookHref(pkg)}" data-act="startBooking">Pesan</a>
+  </form></div></section>
 
-  <section class="sec" id="tentang"><div class="wrap">
-    <div class="sec-h"><div><p class="cap">Kenapa AbdanPro</p><h2>Fokus pada hal yang paling dicemaskan jamaah</h2></div></div>
-    <div class="trust">
-      <div><b>Jadwal mengikuti penerbangan</b><p>Jam jemput disesuaikan dengan nomor penerbangan yang dicantumkan saat booking.</p></div>
-      <div><b>Harga jelas sebelum berangkat</b><p>Estimasi tampil di website, harga final dikonfirmasi admin sebelum perjalanan.</p></div>
-      <div><b>Untuk jamaah dan travel</b><p>Melayani jamaah mandiri, keluarga, sampai rombongan biro travel.</p></div>
-      <div><b>Komunikasi berbahasa Indonesia</b><p>Admin dan driver bisa diajak berkomunikasi dalam bahasa Indonesia.</p></div>
+  <section class="e-sec" id="layanan"><div class="w">
+    <div class="e-head"><div><p class="e-kick">Layanan</p><h2>Dari mendarat sampai pulang</h2></div><p class="e-lede">Contoh urutan umroh sembilan hari. Setiap perjalanan bisa dipesan terpisah atau sekaligus.</p></div>
+    <ol class="e-trip" id="rute">${TRIP.map(s => { const r = R(s[0]), c = CODE[s[0]]; return `<li><span class="d">${s[3]}</span><div class="t"><b>${s[1]}</b><small>${s[2]}</small></div><span class="m">${c[0]} → ${c[1]}<br>${durTxt(r)}</span><span class="p">${sar(publicPrice(s[0], "staria"))}</span><a class="e-link" href="${bookHref(pkg)}" data-route="${s[0]}">Pesan</a></li>`; }).join("")}</ol>
+    <p class="e-note">Harga per kendaraan Hyundai Staria, contoh untuk demo. Harga resmi dikonfirmasi admin sebelum berangkat.</p>
+  </div></section>
+
+  <section class="e-sec e-why" id="tentang"><div class="w">
+    <figure class="e-pic"><img src="../assets/naik-mobil.jpg" alt="Jamaah naik kendaraan AbdanPro"><figcaption>Penjemputan jamaah. Foto Instagram AbdanPro</figcaption></figure>
+    <div>
+      <p class="e-kick">Untuk jamaah</p>
+      <p class="e-quote">Di negeri orang, yang paling dibutuhkan jamaah adalah kepastian.</p>
+      <div class="e-points">
+        <div><b>Tepat waktu</b><p>Jam jemput mengikuti nomor penerbangan yang Anda isi saat memesan.</p></div>
+        <div><b>Harga di awal</b><p>Estimasi tampil sebelum memesan, harga final dikonfirmasi admin.</p></div>
+        <div><b>Bahasa Indonesia</b><p>Admin dan driver bisa diajak bicara dalam bahasa Indonesia.</p></div>
+        <div><b>Sendiri sampai rombongan</b><p>Jamaah mandiri, keluarga, sampai rombongan biro travel.</p></div>
+      </div>
     </div>
   </div></section>
 
-  <section class="sec" id="layanan"><div class="wrap">
-    <div class="sec-h"><div><p class="cap">Layanan</p><h2>Pilih jenis perjalanan</h2></div></div>
-    <div class="chips">${cats.map(c => `<button class="${UI.svcCat === c ? "on" : ""}" data-svc="${c}">${c}</button>`).join("")}</div>
-    <div class="grid g4">${svcs.map(s => `<div class="svc"><span class="k">${s[0]}</span><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join("")}</div>
+  <section class="e-sec" id="armada"><div class="w">
+    <div class="e-head"><div><p class="e-kick">Kendaraan</p><h2>Sesuai jumlah rombongan</h2></div>
+      <div class="e-tabs" role="group" aria-label="Saring kapasitas">${[[0, "Semua"], [6, "Sampai 6 orang"], [7, "7 orang ke atas"], [12, "12 orang"]].map(c => `<button class="${UI.fleetCap === c[0] ? "on" : ""}" data-cap="${c[0]}">${c[1]}</button>`).join("")}</div></div>
+    <div class="e-fleet">${fleet.map(t => `<article><div class="ph">${carPic(t.id)}</div><p class="e-kick sm">${FCAT[t.id] || "Kendaraan"} · ${t.id === "gmc" ? "Armada AbdanPro" : "Contoh model"}</p><h3>${t.t}</h3><p class="spec">${t.cap} jamaah · ${t.bag} koper</p><p class="fit">${FFIT[t.id] || t.fac}</p><div class="row"><span>Jeddah ke Makkah <b>${sar(publicPrice("jed-mak", t.id))}</b></span><a class="e-link" href="${bookHref(pkg)}" data-type="${t.id}">Pesan</a></div><p class="cr">${creditLine(t.id)}</p></article>`).join("")}</div>
   </div></section>
 
-  <section class="sec" id="armada"><div class="wrap">
-    <div class="sec-h"><div><p class="cap">Armada</p><h2>Kendaraan sesuai jumlah rombongan</h2></div>
-      <div class="chips" style="margin:0">${[[0, "Semua"], [6, "Sampai 6 orang"], [7, "7 orang ke atas"], [12, "12 orang"]].map(c => `<button class="${UI.fleetCap === c[0] ? "on" : ""}" data-cap="${c[0]}">${c[1]}</button>`).join("")}</div></div>
-    <div class="grid g3">${TYPES.filter(t => !UI.fleetCap || (UI.fleetCap === 6 ? t.cap <= 6 : t.cap >= UI.fleetCap)).map(t => `<article class="fleet"><div class="pic">${VAN}<small>Foto contoh</small></div><div class="b"><h3>${t.t}</h3>
-      <div class="specs"><span>${ic.pax} ${t.cap} orang</span><span>${ic.bag} ${t.bag} koper</span></div><p class="muted" style="font-size:13.5px">${t.fac}</p>
-      <a class="btn sm ghost" href="${bookHref(pkg)}" data-type="${t.id}">Booking kendaraan ini</a></div></article>`).join("")}</div>
+  <section class="e-sec"><div class="w">
+    <div class="e-head"><div><p class="e-kick">Cara memesan</p><h2>Empat langkah</h2></div></div>
+    <ol class="e-steps"><li><span>01</span><b>Isi perjalanan</b><p>Rute, tanggal, dan jumlah jamaah.</p></li><li><span>02</span><b>Pilih kendaraan</b><p>Lalu isi data penjemputan dan nomor penerbangan.</p></li><li><span>03</span><b>Admin menghubungi</b><p>Konfirmasi jadwal, harga final, dan pembayaran.</p></li><li><span>04</span><b>Berangkat</b><p>Sopir menjemput sesuai jadwal yang disepakati.</p></li></ol>
   </div></section>
 
-  <section class="sec" id="rute"><div class="wrap">
-    <div class="sec-h"><div><p class="cap">Rute & tarif</p><h2>Estimasi harga per kendaraan</h2></div><p>Harga contoh untuk demo, bukan tarif resmi. Harga final mengikuti konfirmasi admin.</p></div>
-    <div class="tbl"><div class="scroll"><table><thead><tr><th>Rute</th><th>Jenis</th>${TYPES.map(t => `<th class="num">${t.t}</th>`).join("")}<th></th></tr></thead><tbody>
-      ${ROUTES.map(r => `<tr><td><b>${r.t}</b></td><td>${r.cat}</td>${TYPES.map(t => `<td class="num">${sar(publicPrice(r.id, t.id))}</td>`).join("")}<td><a class="btn sm ghost" href="${bookHref(pkg)}" data-route="${r.id}">Pesan</a></td></tr>`).join("")}
-    </tbody></table></div></div>
+  <section class="e-sec"><div class="w">
+    <div class="e-head"><div><p class="e-kick">Cerita jamaah</p><h2>Dari jamaah yang sudah berangkat</h2></div><p class="e-lede">Di website asli, bagian ini memuat kutipan jamaah yang sudah memberi izin. Demo ini tidak memuat ulasan karangan.</p></div>
+    <div class="e-quotes">${[1, 2, 3].map(i => `<figure><span class="qm">“</span><i style="width:92%"></i><i style="width:80%"></i><i style="width:56%"></i><figcaption>Tempat kutipan jamaah ${i}</figcaption></figure>`).join("")}</div>
   </div></section>
 
-  <section class="sec"><div class="wrap">
-    <div class="sec-h"><div><p class="cap">Cara pemesanan</p><h2>Empat langkah, tanpa tanya harga berulang</h2></div></div>
-    <ol class="how"><li><b>Pilih layanan</b><p>Tentukan rute, tanggal, dan jumlah penumpang.</p></li><li><b>Ajukan booking</b><p>Pilih kendaraan dan isi data penjemputan.</p></li><li><b>Konfirmasi admin</b><p>Admin memastikan jadwal, harga final, dan pembayaran.</p></li><li><b>Perjalanan</b><p>Driver menjemput sesuai jadwal yang disepakati.</p></li></ol>
+  <section class="e-sec"><div class="w e-faqwrap">
+    <div><p class="e-kick">Tanya jawab</p><h2>Sebelum memesan</h2></div>
+    <div class="e-faq">${DB.faq.filter(f => f.on).map((f, i) => `<details ${i ? "" : "open"}><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("") || '<p class="e-lede">Belum ada tanya jawab.</p>'}</div>
   </div></section>
 
-  <section class="sec"><div class="wrap">
-    <div class="sec-h"><div><p class="cap">Testimoni</p><h2>Ruang untuk ulasan jamaah</h2></div><p>Bagian ini diisi testimoni asli AbdanPro setelah izin dari jamaah.</p></div>
-    <div class="grid g3">${[1, 2, 3].map(i => `<div class="testi"><span class="pvlabel">Contoh tempat testimoni ${i}</span><p>Kutipan testimoni jamaah tampil di sini, lengkap dengan nama dan kota asal.</p></div>`).join("")}</div>
-  </div></section>
+  <section class="e-sec" id="mitra"><div class="w"><div class="e-partner">
+    <div><p class="e-kick">Untuk biro travel</p><h3>Bawa rombongan jamaah Anda bersama AbdanPro</h3><p>Tarif khusus mitra, satu tempat memesan kendaraan rombongan, dan riwayat tagihan.</p></div>
+    ${pkg === "c" ? '<a class="e-btn ghost" href="#/c/partner">Masuk portal mitra</a>' : '<button class="e-btn ghost" data-act="partnerInfo">Ajukan kerja sama</button>'}
+  </div></div></section>
 
-  <section class="sec" id="mitra"><div class="wrap">
-    <div class="partner"><div><p class="cap" style="color:var(--gold-2)">Partnership</p><h2>Untuk biro travel umroh</h2><p>Mitra mendapat tarif khusus, satu tempat untuk mengajukan booking rombongan, dan riwayat tagihan.</p></div>
-    ${pkg === "c" ? '<a class="btn gold" href="#/c/partner">Masuk portal mitra</a>' : '<button class="btn gold" data-act="partnerInfo">Ajukan kerja sama</button>'}</div>
-  </div></section>
-
-  <section class="sec"><div class="wrap">
-    <div class="sec-h"><div><p class="cap">Tanya jawab</p><h2>Sebelum memesan</h2></div></div>
-    <div class="faqs">${DB.faq.filter(f => f.on).map((f, i) => `<details ${i ? "" : "open"}><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("") || '<p class="muted">Belum ada tanya jawab.</p>'}</div>
-  </div></section>
-
-  <footer class="sfoot" id="kontak"><div class="wrap">
-    <div>${LOGO}<p style="margin-top:12px;font-size:14px;max-width:24em">Transportasi jamaah umroh di Arab Saudi.</p></div>
-    <div><h4>Layanan</h4><ul><li>Airport transfer</li><li>Antar kota</li><li>Ziarah</li><li>Private trip</li></ul></div>
-    <div><h4>Perusahaan</h4><ul><li>Tentang</li><li>Partnership</li><li>Instagram @abdanpro.transportumroh</li></ul></div>
-    <div><h4>Kontak</h4><ul><li>Nomor WhatsApp resmi diisi setelah dikonfirmasi</li><li>abdanpro.com</li></ul></div>
-  </div><p class="copy">© 2026 AbdanPro · Halaman demo, data simulasi</p></footer>`;
+  <footer class="e-foot" id="kontak"><div class="w">
+    <p class="e-end">Semoga umrohnya mabrur.</p>
+    <a class="e-btn" href="${bookHref(pkg)}" data-act="startBooking">Pesan kendaraan</a>
+    <div class="cols">
+      <div>${LOGO}<p>Transportasi jamaah umroh di Arab Saudi.</p></div>
+      <div><p class="e-kick sm">Layanan</p><ul><li>Jemput bandara</li><li>Antar kota</li><li>Ziarah</li><li>Perjalanan pribadi</li></ul></div>
+      <div><p class="e-kick sm">AbdanPro</p><ul><li>Untuk biro travel</li><li>Instagram @abdanpro.transportumroh</li></ul></div>
+      <div><p class="e-kick sm">Kontak</p><ul><li>Nomor WhatsApp resmi menyusul</li><li>abdanpro.com</li></ul></div>
+    </div>
+    <p class="copy"><span>© 2026 AbdanPro</span><span>Halaman demo dengan data simulasi</span></p>
+  </div></footer></div>`;
 }
 
 /* Alur booking 4 langkah */
@@ -761,105 +1251,158 @@ function cms() {
 }
 
 /* ============ B: Sistem operasional ============ */
-const MODS = [
-  ["", "Overview", "home"], ["reservasi", "Reservasi", "list"], ["dispatch", "Trips & Dispatch", "route"], ["kalender", "Kalender", "cal"],
-  ["armada", "Armada", "car"], ["driver", "Driver", "user"], ["pelanggan", "Pelanggan", "users"], ["mitra", "Mitra", "agent"],
-  ["keuangan", "Keuangan", "card"], ["laporan", "Laporan", "chart"], ["maintenance", "Maintenance", "wrench"], ["pengaturan", "Pengaturan", "gear"]
+const NAVG = [
+  ["Workspace", [["", "Overview", "home"], ["reservasi", "Reservasi", "list"], ["kalender", "Kalender trip", "cal"], ["dispatch", "Dispatch", "route"]]],
+  ["Resources", [["armada", "Armada", "car"], ["maintenance", "Maintenance", "wrench"], ["driver", "Driver", "user"], ["pelanggan", "Pelanggan", "users"], ["mitra", "Mitra travel", "agent"]]],
+  ["Finance", [["transaksi", "Transaksi", "card"], ["invoice", "Invoice", "doc"], ["pengeluaran", "Pengeluaran", "receipt"], ["laporan", "Laporan", "chart"]]],
+  ["System", [["pengaturan", "Pengaturan", "gear"], ["pengguna", "Pengguna", "users"], ["log", "Activity log", "clock"]]]
 ];
-const OWNER_MODS = ["", "keuangan", "laporan"];
+const MODS = NAVG.flatMap(g => g[1]);
+const OWNER_MODS = ["", "transaksi", "invoice", "laporan"];
 function shell(base, mod, body, mods) {
-  const list = MODS.filter(m => !mods || mods.includes(m[0]));
   const pending = DB.bookings.filter(b => b.status === "Menunggu").length;
-  const title = (MODS.find(m => m[0] === mod) || MODS[0])[1];
-  return `<div class="app" id="app">
-    <aside class="sb" aria-label="Menu operasional"><a href="${base}">${LOGO}</a><p class="grp">${mods ? "Owner" : "Operasional"}</p>
-      ${list.map(m => `<a class="it ${mod === m[0] ? "on" : ""}" href="${base}${m[0] ? "/" + m[0] : ""}">${ic[m[2]]}${m[1]}${m[0] === "reservasi" && pending ? `<span class="n" aria-label="${pending} menunggu">${pending}</span>` : ""}${m[0] === "pengaturan" ? '<span class="pv">preview</span>' : ""}</a>`).join("")}
-      ${base === "#/b" ? `<p class="grp">Portal</p><a class="it" href="#/b/portal-driver">${ic.phone}Portal driver</a>` : ""}
-      <div class="me">${av(mods ? "Owner" : "Admin Reservasi")}<div><b>${mods ? "Owner" : "Admin"}</b><small>AbdanPro</small></div></div></aside>
+  const cur = MODS.find(m => m[0] === mod) || MODS[0];
+  const grp = (NAVG.find(g => g[1].some(m => m[0] === cur[0])) || NAVG[0])[0];
+  const groups = NAVG.map(g => [g[0], g[1].filter(m => !mods || mods.includes(m[0]))]).filter(g => g[1].length);
+  const who = mods ? ["Owner", "Pemilik AbdanPro"] : ["Admin", "Reservasi"];
+  return `<div class="app ${UI.mini ? "mini" : ""}" id="app">
+    <aside class="sb" aria-label="Menu aplikasi"><a href="${base}">${LOGO}</a>
+      ${groups.map(g => `<p class="grp">${g[0]}</p>` + g[1].map(m => `<a class="it ${mod === m[0] ? "on" : ""}" href="${base}${m[0] ? "/" + m[0] : ""}" title="${m[1]}" ${mod === m[0] ? 'aria-current="page"' : ""}>${ic[m[2]]}<span class="lbl">${m[1]}</span>${m[0] === "reservasi" && pending ? `<span class="n">${pending}</span>` : ""}${["pengaturan", "pengguna"].includes(m[0]) ? '<span class="pv">preview</span>' : ""}</a>`).join("")).join("")}
+      ${base === "#/b" ? `<p class="grp">Portal</p><a class="it" href="#/b/portal-driver" title="Portal driver">${ic.phone}<span class="lbl">Portal driver</span></a>` : ""}
+      <div class="me">${av(who[0])}<div><b>${who[0]}</b><small>${who[1]}</small></div></div>
+      <button class="collapse" data-act="mini" aria-label="${UI.mini ? "Lebarkan" : "Ciutkan"} menu">${ic.chev}<span class="lbl">Ciutkan menu</span></button></aside>
     <div class="scrim" data-act="closeNav"></div>
     <div class="main">
       <div class="topbar"><button class="icbtn menu" data-act="openNav" aria-label="Buka menu">${ic.menu}</button>
-        <span class="crumb">AbdanPro / <b>${title}</b></span>
-        <label class="search">${ic.search}<input placeholder="Cari ID booking atau pelanggan" data-act="gsearch" aria-label="Cari booking"></label>
-        <button class="icbtn" data-act="notif" aria-label="Notifikasi">${ic.bell}${pending ? '<span class="dot"></span>' : ""}</button></div>
+        <nav class="crumb" aria-label="Breadcrumb"><span>${grp}</span><i>/</i><b>${cur[1]}</b></nav>
+        <label class="search">${ic.search}<input placeholder="Cari ID booking atau pelanggan" data-act="gsearch" aria-label="Cari booking"><kbd>Enter</kbd></label>
+        <button class="icbtn" data-act="notif" aria-label="Notifikasi">${ic.bell}${pending ? '<span class="dot"></span>' : ""}</button>
+        <span class="profile">${av(who[0])}<span>${who[0]}</span></span></div>
       <div class="content">${body}</div>
     </div></div>`;
 }
 const M = {};
+const WEEK = Array.from({ length: 7 }, (_, i) => "2026-12-" + (15 + i));
+const inRange = b => UI.range === "today" ? b.date === DEMO_DATE : UI.range === "7d" ? b.date >= WEEK[0] && b.date <= WEEK[6] : true;
+const ST_FILL = { Menunggu: "#E5CF9F", Dikonfirmasi: "#A9BCD6", Ditugaskan: "#B9C6EA", Berlangsung: "#3552B5", Selesai: "#39734D", Dibatalkan: "#D9A3A3" };
+function trendChart() {
+  const val = WEEK.map(d => DB.bookings.filter(b => b.date === d && live(b)).reduce((s, b) => s + b.price, 0));
+  const cash = WEEK.map(d => DB.bookings.filter(b => b.date === d && live(b)).reduce((s, b) => s + paid(b), 0));
+  const max = Math.max(1000, Math.ceil(Math.max(...val) / 500) * 500), H = 150, Y0 = 170, X0 = 44, step = 82;
+  const y = v => Y0 - v / max * H;
+  let g = "";
+  [0, .5, 1].forEach(f => { g += `<line x1="${X0}" x2="${X0 + step * 7}" y1="${y(max * f)}" y2="${y(max * f)}" stroke="#E0E5EF"/><text x="${X0 - 8}" y="${y(max * f) + 4}" text-anchor="end" font-size="11" fill="#8A93A4">${(max * f).toLocaleString("id-ID")}</text>`; });
+  WEEK.forEach((d, i) => {
+    const x = X0 + step * i + 18;
+    g += `<rect x="${x}" y="${y(val[i])}" width="20" height="${Y0 - y(val[i])}" rx="3" fill="#C9D3EE"><title>${dateLabel(d)}: nilai booking ${sar(val[i])}</title></rect>`;
+    g += `<rect x="${x + 22}" y="${y(cash[i])}" width="20" height="${Y0 - y(cash[i])}" rx="3" fill="#3552B5"><title>${dateLabel(d)}: kas diterima ${sar(cash[i])}</title></rect>`;
+    g += `<text x="${x + 21}" y="${Y0 + 18}" text-anchor="middle" font-size="11" fill="#5E6778">${dateLabel(d).replace(/^\w+, /, "")}</text>`;
+  });
+  return `<div class="chart"><svg viewBox="0 0 ${X0 + step * 7 + 4} 196" role="img" aria-label="Nilai booking dan kas diterima per hari">${g}</svg></div>`;
+}
 M[""] = (base) => {
-  const t = totals(), today = DB.bookings.filter(b => b.date === DEMO_DATE && live(b)).sort((a, b) => a.time.localeCompare(b.time));
-  const days = ["2026-12-15", "2026-12-16", "2026-12-17", "2026-12-18"];
-  const per = days.map(d => DB.bookings.filter(b => b.date === d && live(b)).reduce((s, b) => s + b.price, 0));
-  const maxv = Math.max(...per, 1);
+  const L = DB.bookings.filter(inRange), t = totals(L);
+  const active = L.filter(b => ["Ditugaskan", "Berlangsung"].includes(b.status)).length;
+  const avail = DB.vehicles.filter(v => vehStatus(v, DEMO_DATE) === "Tersedia").length;
+  const counts = ORDER.concat(["Dibatalkan"]).map(s => [s, L.filter(b => b.status === s).length]);
+  const tot = Math.max(1, L.length);
+  const today = DB.bookings.filter(b => b.date === DEMO_DATE && live(b)).sort((a, b) => a.time.localeCompare(b.time));
   const alerts = [];
   DB.bookings.filter(b => b.status === "Menunggu").forEach(b => alerts.push(["", b.id + " menunggu konfirmasi (" + b.src + ")", b.id]));
-  DB.bookings.filter(b => b.status === "Dikonfirmasi").forEach(b => alerts.push(["b", b.id + " belum ada kendaraan dan driver", b.id]));
-  DB.maint.forEach(m => alerts.push(["r", V(m.veh).plate + " maintenance " + dateLabel(m.date) + " " + m.start + " sampai " + m.end, ""]));
-  DB.bookings.filter(b => b.status === "Selesai" && remain(b) > 0).forEach(b => alerts.push(["r", b.id + " selesai tapi masih ada piutang " + sar(remain(b)), b.id]));
-  const counts = ORDER.map(s => [s, DB.bookings.filter(b => b.status === s).length]);
-  return `<div class="ph"><div><h1>Business overview</h1><p>${dateLabel(DEMO_DATE)} 2026 · waktu Asia/Riyadh · semua angka dari data simulasi</p></div><button class="btn" data-act="newBooking">${ic.plus} Booking</button></div>
-    <div class="grid g5" style="margin-bottom:14px">
-      <div class="stat"><small>Nilai booking</small><b>${sar(t.value)}</b><em>${t.count} booking aktif</em></div>
-      <div class="stat"><small>Kas diterima</small><b>${sar(t.cash)}</b><em>dari pembayaran tercatat</em></div>
-      <div class="stat"><small>Piutang</small><b style="color:var(--red)">${sar(t.ar)}</b><em>belum dibayar</em></div>
-      <div class="stat"><small>Pengeluaran trip</small><b>${sar(t.exp)}</b><em>biaya aktual tercatat</em></div>
-      <div class="stat"><small>Margin kotor</small><b>${sar(t.margin)}</b><em>${t.mpct}% dari trip selesai</em></div>
+  DB.bookings.filter(b => b.status === "Dikonfirmasi").forEach(b => alerts.push(["b", b.id + " belum punya kendaraan dan driver", b.id]));
+  DB.maint.forEach(m => alerts.push(["r", V(m.veh).plate + " maintenance " + dateLabel(m.date) + ", " + m.start + " sampai " + m.end, ""]));
+  DB.bookings.filter(b => b.status === "Selesai" && remain(b) > 0).forEach(b => alerts.push(["r", b.id + " selesai, piutang " + sar(remain(b)), b.id]));
+  const rangeLbl = { today: "Hari ini", "7d": "7 hari", all: "Semua" };
+  return `<div class="ph"><div><p class="cap">Operasional · العمليات</p><h1 style="margin-top:12px">Papan jemput hari ini</h1><p>Selasa, 15 Desember 2026 · waktu Asia/Riyadh · data simulasi</p></div>
+    <div class="row-flex"><div class="seg" role="group" aria-label="Rentang ringkasan">${Object.entries(rangeLbl).map(r => `<button class="${UI.range === r[0] ? "on" : ""}" data-range="${r[0]}">${r[1]}</button>`).join("")}</div><button class="btn" data-act="newBooking">${ic.plus} Buat booking</button></div></div>
+    <div class="split-65" style="margin-bottom:16px">
+      ${depBoard(today, { click: true, title: "Jemput hari ini", sub: today.length + " perjalanan · klik baris untuk detail, bayar, dan penugasan", ar: "مواعيد اليوم" })}
+      <div class="grid">
+        <div class="grid g2" style="gap:12px">
+          <div class="stat"><small>Total booking</small><b>${t.count}</b><em>${L.filter(b => b.status === "Menunggu").length} menunggu</em></div>
+          <div class="stat"><small>Trip aktif</small><b>${active}</b><em>siap jemput atau di jalan</em></div>
+          <div class="stat"><small>Nilai booking</small><b>${sar(t.value)}</b><em>kas <b>${sar(t.cash)}</b></em></div>
+          <div class="stat"><small>Armada tersedia</small><b>${avail}/${DB.vehicles.length}</b><em>${DB.maint.filter(m => m.date === DEMO_DATE).length} maintenance</em></div>
+        </div>
+        <div class="card"><div class="card-h"><h3>Perlu tindakan</h3><span class="sub">${alerts.length} item</span></div>${alerts.slice(0, 4).map(a => `<${a[2] ? 'button data-open="' + a[2] + '"' : "div"} class="alert"><i class="${a[0]}"></i><span>${esc(a[1])}</span></${a[2] ? "button" : "div"}>`).join("") || '<p class="sub">Tidak ada yang perlu ditindaklanjuti.</p>'}</div>
+      </div>
     </div>
-    <div class="grid g2" style="margin-bottom:14px;align-items:start">
-      <div class="card"><div class="row-flex" style="justify-content:space-between"><h3>Nilai booking per tanggal perjalanan</h3><span class="muted" style="font-size:12.5px">SAR</span></div>
-        <div class="bars">${days.map((d, i) => `<div><em>${per[i] ? per[i].toLocaleString("id-ID") : ""}</em><i class="${i === 0 ? "on" : ""}" style="height:${per[i] / maxv * 110}px"></i><small>${dateLabel(d)}</small></div>`).join("")}</div></div>
-      <div class="card"><h3>Status perjalanan</h3><div style="margin-top:8px">${counts.map(c => `<div class="hbar" style="grid-template-columns:110px minmax(0,1fr) 30px"><div>${st(c[0])}</div><span><i style="width:${c[1] / Math.max(1, DB.bookings.length) * 100}%"></i></span><small>${c[1]}</small></div>`).join("")}</div></div>
-    </div>
-    <div class="grid g2" style="margin-bottom:14px;align-items:start">
-      <div class="card"><div class="row-flex" style="justify-content:space-between"><h3>Jadwal hari ini</h3><a class="muted" style="font-size:13px;font-weight:700" href="${base}/kalender">Kalender</a></div>
-        <div style="margin-top:6px">${today.map(b => `<button class="alert" style="width:100%;text-align:left" data-open="${b.id}"><b style="width:46px">${b.time}</b><span style="flex:1;min-width:0">${R(b.route).t}<br><small class="muted">${esc(b.cust)} · ${b.veh ? V(b.veh).plate + " · " + Dr(b.drv).n : "belum ditugaskan"}</small></span>${st(b.status)}</button>`).join("") || '<p class="empty">Tidak ada perjalanan hari ini.</p>'}</div></div>
-      <div class="card"><h3>Perlu tindakan</h3><div style="margin-top:6px">${alerts.map(a => `<${a[2] ? 'button data-open="' + a[2] + '"' : "div"} class="alert" style="width:100%;text-align:left"><i class="${a[0]}"></i><span>${esc(a[1])}</span></${a[2] ? "button" : "div"}>`).join("") || '<p class="empty">Tidak ada yang perlu ditindaklanjuti.</p>'}</div>
-        <h3 style="margin-top:14px">Ketersediaan armada hari ini</h3><div class="grid g2" style="gap:8px;margin-top:8px">${DB.vehicles.map(v => { const s = vehStatus(v, DEMO_DATE); return `<div class="row-flex" style="justify-content:space-between;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13.5px"><span><b>${v.plate}</b> ${T(v.type).t.split(" ").pop()}</span><span class="pill ${VST[s]}">${s}</span></div>`; }).join("")}</div></div>
-    </div>
-    ${resTable(DB.bookings.slice().reverse().slice(0, 6), "Reservasi terbaru", base)}`;
+    <div class="split-65">
+      <div class="card"><div class="card-h"><h3>Nilai booking dan kas diterima</h3><div class="legend"><span><i style="background:#C9D3EE"></i>Nilai booking</span><span><i style="background:#2948B0"></i>Kas diterima</span></div></div>${trendChart()}<p class="sub" style="margin-top:6px">Per tanggal perjalanan, 15 sampai 21 Desember. Nilai booking belum tentu sudah dibayar.</p></div>
+      <div class="card"><div class="card-h"><h3>Status booking</h3><span class="sub">${rangeLbl[UI.range]}</span></div>
+        <div class="stbar" aria-hidden="true">${counts.map(c => c[1] ? `<i style="width:${c[1] / tot * 100}%;background:${ST_FILL[c[0]]}"></i>` : "").join("")}</div>
+        <div class="stlist">${counts.map(c => `<div>${st(c[0])}<b style="font-family:var(--mono)">${c[1]}</b></div>`).join("")}</div>
+        <p class="cap" style="margin:18px 0 6px">Armada hari ini</p><div class="avl">${DB.vehicles.map(v => { const s = vehStatus(v, DEMO_DATE); return `<div><span><b style="font-family:var(--mono)">${v.plate}</b><span class="sub">${T(v.type).t}</span></span><span class="pill ${VST[s]}">${s}</span></div>`; }).join("")}</div></div>
+    </div>`;
 };
+
 function resTable(list, title, base, opts) {
-  return `<div class="tbl"><div class="tb"><h3>${title}</h3>${opts && opts.tools ? opts.tools : `<a class="muted" style="font-size:13px;font-weight:700" href="${base}/reservasi">Semua reservasi</a>`}</div><div class="scroll"><table>
-    <thead><tr><th>ID</th><th>Pelanggan</th><th>Rute</th><th>Waktu</th><th>Armada</th><th class="num">Harga</th><th>Pembayaran</th><th>Status</th></tr></thead><tbody>
-    ${list.map(b => `<tr class="click" data-open="${b.id}" tabindex="0"><td><b>${b.id}</b><br><small class="muted">${b.src}</small></td><td>${esc(b.cust)}</td><td>${R(b.route).t}</td><td>${dateLabel(b.date)} ${b.time}</td><td>${T(b.type).t}${b.veh ? "<br><small class='muted'>" + V(b.veh).plate + " · " + Dr(b.drv).n + "</small>" : ""}</td><td class="num">${sar(b.price)}</td><td>${ps(b)}</td><td>${st(b.status)}</td></tr>`).join("") || `<tr><td colspan="8" class="empty">Tidak ada reservasi yang cocok dengan filter.</td></tr>`}
-    </tbody></table></div></div>`;
+  return `<div class="tbl"><div class="tb"><h3>${title}</h3>${opts && opts.tools ? opts.tools : `<a class="btn text" href="${base}/reservasi">Semua reservasi</a>`}</div><div class="scroll"><table style="min-width:960px">
+    <thead><tr><th>ID</th><th>Pelanggan</th><th>Rute</th><th>Berangkat</th><th>Kendaraan</th><th>Driver</th><th>Pembayaran</th><th>Status</th><th><span class="sr">Aksi</span></th></tr></thead><tbody>
+    ${list.map(b => `<tr class="click" data-open="${b.id}" tabindex="0"><td><b style="font-weight:600">${b.id}</b><span class="sub">${b.src}</span></td><td>${esc(b.cust)}<span class="sub">${b.pax} penumpang</span></td><td>${R(b.route).t}</td><td>${dateLabel(b.date)}<span class="sub">${b.time}</span></td><td>${b.veh ? V(b.veh).plate + "<span class='sub'>" + T(b.type).t + "</span>" : '<span class="sub">' + T(b.type).t + " (diminta)</span>"}</td><td>${b.drv ? Dr(b.drv).n : '<span class="sub">Belum ada</span>'}</td><td>${ps(b)}<span class="sub">${sar(b.price)}</span></td><td>${st(b.status)}</td><td class="num"><button class="btn sm ghost" data-open="${b.id}">Detail</button></td></tr>`).join("") || `<tr><td colspan="9"><div class="empty"><b>Tidak ada reservasi yang cocok</b>Ubah kata kunci atau filter status.</div></td></tr>`}
+    </tbody></table></div>${opts && opts.foot ? opts.foot : ""}</div>`;
 }
 M.reservasi = (base) => {
   const q = UI.resQ.toLowerCase();
-  const list = DB.bookings.filter(b => (UI.resSt === "Semua" || b.status === UI.resSt) && (UI.resSrc === "Semua" || b.src === UI.resSrc) && (!q || (b.id + b.cust).toLowerCase().includes(q))).slice().reverse();
-  return `<div class="ph"><div><h1>Reservasi</h1><p>Klik baris untuk melihat detail, mencatat pembayaran, dan menugaskan armada.</p></div><button class="btn" data-act="newBooking">${ic.plus} Booking</button></div>
-    ${resTable(list, list.length + " reservasi", base, { tools: `<div class="filters"><input type="search" placeholder="Cari ID atau nama" value="${esc(UI.resQ)}" data-f="resQ" aria-label="Cari reservasi"><select data-f="resSt" aria-label="Filter status">${["Semua"].concat(ORDER, ["Dibatalkan"]).map(s => `<option ${UI.resSt === s ? "selected" : ""}>${s}</option>`).join("")}</select><select data-f="resSrc" aria-label="Filter sumber">${["Semua", "Website", "Mitra", "WhatsApp", "Admin"].map(s => `<option ${UI.resSrc === s ? "selected" : ""}>${s}</option>`).join("")}</select></div>` })}`;
+  const pool = DB.bookings.filter(b => (UI.resSrc === "Semua" || b.src === UI.resSrc) && (!q || (b.id + b.cust).toLowerCase().includes(q)));
+  const list = pool.filter(b => UI.resSt === "Semua" || b.status === UI.resSt).slice().reverse();
+  const per = 8, pages = Math.max(1, Math.ceil(list.length / per));
+  if (UI.page > pages) UI.page = pages;
+  const from = (UI.page - 1) * per, slice = list.slice(from, from + per);
+  const sts = ["Semua"].concat(ORDER, ["Dibatalkan"]);
+  return `<div class="ph"><div><h1>Reservasi</h1><p>Buka detail untuk mencatat pembayaran, mengonfirmasi, dan menugaskan armada tanpa meninggalkan tabel.</p></div><button class="btn" data-act="newBooking">${ic.plus} Buat booking</button></div>
+    <div class="seg" style="margin-bottom:14px;flex-wrap:wrap" role="group" aria-label="Filter status">${sts.map(s => `<button class="${UI.resSt === s ? "on" : ""}" data-rst="${s}">${s} <span class="sub" style="display:inline">${s === "Semua" ? pool.length : pool.filter(b => b.status === s).length}</span></button>`).join("")}</div>
+    ${resTable(slice, list.length + " reservasi", base, {
+      tools: `<div class="filters"><input type="search" placeholder="Cari ID atau nama" value="${esc(UI.resQ)}" data-f="resQ" aria-label="Cari reservasi"><select data-f="resSrc" aria-label="Filter sumber">${["Semua", "Website", "Mitra", "WhatsApp", "Admin"].map(s => `<option value="${s}" ${UI.resSrc === s ? "selected" : ""}>${s === "Semua" ? "Semua sumber" : s}</option>`).join("")}</select></div>`,
+      foot: `<div class="tf"><span>${list.length ? `Menampilkan ${from + 1} sampai ${from + slice.length} dari ${list.length}` : "Tidak ada data"}</span><div class="row-flex"><button class="btn sm ghost" data-page="${UI.page - 1}" ${UI.page <= 1 ? "disabled" : ""}>Sebelumnya</button><span>Halaman ${UI.page} dari ${pages}</span><button class="btn sm ghost" data-page="${UI.page + 1}" ${UI.page >= pages ? "disabled" : ""}>Berikutnya</button></div></div>`
+    })}`;
 };
-M.dispatch = () => {
-  const cols = [["Perlu ditugaskan", b => b.status === "Dikonfirmasi"], ["Menunggu konfirmasi", b => b.status === "Menunggu"], ["Ditugaskan", b => b.status === "Ditugaskan"], ["Berlangsung", b => b.status === "Berlangsung"], ["Selesai", b => b.status === "Selesai"]];
-  return `<div class="ph"><div><h1>Trips & Dispatch</h1><p>Penugasan dicek otomatis terhadap jadwal kendaraan, driver, maintenance, dan kapasitas.</p></div></div>
-    <div class="grid g5" style="align-items:start">${cols.map(c => { const L = DB.bookings.filter(c[1]); return `<div class="card" style="padding:12px;background:#fafbfd"><div class="row-flex" style="justify-content:space-between;margin-bottom:8px"><h3 style="font-size:14px">${c[0]}</h3><span class="pill p-gray">${L.length}</span></div>
-      <div class="grid" style="gap:8px">${L.map(b => `<button class="card" style="padding:12px;text-align:left;display:grid;gap:4px" data-open="${b.id}" data-tab="${c[0] === "Perlu ditugaskan" ? "dispatch" : "overview"}"><b style="font-size:13.5px">${b.id} · ${b.time}</b><span style="font-size:13px">${R(b.route).t}</span><small class="muted">${b.pax} org · ${T(b.type).t}${b.veh ? " · " + Dr(b.drv).n : ""}</small></button>`).join("") || '<p class="muted" style="font-size:13px;padding:6px 2px">Kosong</p>'}</div></div>`; }).join("")}</div>`;
+M.dispatch = (base) => {
+  const cols = [["Perlu ditugaskan", b => b.status === "Dikonfirmasi", "dispatch"], ["Menunggu konfirmasi", b => b.status === "Menunggu", "overview"], ["Ditugaskan", b => b.status === "Ditugaskan", "dispatch"], ["Berlangsung", b => b.status === "Berlangsung", "overview"], ["Selesai", b => b.status === "Selesai", "overview"]];
+  return `<div class="ph"><div><h1>Dispatch</h1><p>Penugasan diperiksa otomatis terhadap jadwal kendaraan, driver, maintenance, dan kapasitas sebelum disimpan.</p></div><a class="btn ghost" href="${base}/kalender">${ic.cal} Lihat di kalender</a></div>
+    <div class="board">${cols.map(c => { const L = DB.bookings.filter(c[1]).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time)); return `<div class="bcol"><div class="card-h"><h3>${c[0]}</h3><span class="pill p-gray">${L.length}</span></div>
+      <div class="grid" style="gap:8px">${L.map(b => `<button class="bcard" data-open="${b.id}" data-tab="${c[2]}"><b style="font-weight:600;font-size:13.5px">${b.id} · ${b.time}</b><span style="font-size:13px">${R(b.route).t}</span><span class="sub">${dateLabel(b.date)} · ${b.pax} org · ${b.veh ? V(b.veh).plate + " · " + Dr(b.drv).n : T(b.type).t}</span></button>`).join("") || '<p class="sub" style="padding:8px 2px">Kosong</p>'}</div></div>`; }).join("")}</div>`;
 };
+const EVC = { Ditugaskan: "", Berlangsung: "background:var(--brand-l);border-color:#B9C6EA", Selesai: "background:var(--ok-bg);color:var(--ok);border-color:#CFE3D4", Dikonfirmasi: "background:var(--info-bg);color:var(--info)" };
 M.kalender = () => {
+  const match = b => (!UI.calDrv || b.drv === UI.calDrv) && (!UI.calVeh || b.veh === UI.calVeh);
+  const views = `<div class="seg" role="group" aria-label="Tampilan">${[["day", "Hari"], ["week", "Minggu"], ["month", "Bulan"]].map(v => `<button class="${UI.calView === v[0] ? "on" : ""}" data-cal="${v[0]}">${v[1]}</button>`).join("")}</div>`;
+  const filt = `<select data-f="calVeh" aria-label="Filter kendaraan"><option value="">Semua kendaraan</option>${DB.vehicles.map(v => `<option value="${v.id}" ${UI.calVeh === v.id ? "selected" : ""}>${v.plate}</option>`).join("")}</select><select data-f="calDrv" aria-label="Filter driver"><option value="">Semua driver</option>${DB.drivers.map(x => `<option value="${x.id}" ${UI.calDrv === x.id ? "selected" : ""}>${x.n}</option>`).join("")}</select>`;
+  const legend = `<div class="legend" style="margin-top:12px;flex-wrap:wrap"><span><i style="background:#B9C6EA;height:10px"></i>Ditugaskan</span><span><i style="background:#3552B5;height:10px"></i>Berlangsung</span><span><i style="background:#39734D;height:10px"></i>Selesai</span><span><i style="background:#E8B5B5;height:10px"></i>Maintenance</span><span><i style="background:#B34F4F;height:10px"></i>Bentrok jadwal</span></div>`;
+  if (UI.calView === "month") {
+    const start = new Date("2026-11-30T00:00"), cells = Array.from({ length: 35 }, (_, i) => { const x = new Date(start); x.setDate(start.getDate() + i); return x.toISOString().slice(0, 10); });
+    return `<div class="ph"><div><h1>Kalender trip</h1><p>Desember 2026 · klik tanggal untuk melihat jadwal per kendaraan</p></div><div class="filters">${views}${filt}</div></div>
+      <div class="month">${["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"].map(d => `<div class="dh">${d}</div>`).join("")}
+      ${cells.map(c => { const L = DB.bookings.filter(b => b.date === c && live(b) && (b.veh ? match(b) : !UI.calVeh && !UI.calDrv)).sort((a, b) => a.time.localeCompare(b.time)); const un = L.filter(b => !b.veh).length; return `<button class="d ${c.slice(5, 7) !== "12" ? "out" : ""} ${c === DEMO_DATE ? "today" : ""}" data-calday="${c}" aria-label="${dateLabel(c)}, ${L.length} trip"><span class="n">${+c.slice(8)}</span>${L.slice(0, 2).map(b => `<em class="${b.veh ? "" : "w"}">${b.time} ${b.id}</em>`).join("")}${L.length > 2 ? `<span class="sub">+${L.length - 2} lagi</span>` : ""}${L.length ? `<span class="c">${L.length} trip${un ? ", " + un + " belum" : ""}</span>` : ""}</button>`; }).join("")}</div>${legend}`;
+  }
+  if (UI.calView === "week") return `<div class="ph"><div><h1>Kalender trip</h1><p>Minggu 15 sampai 21 Desember 2026</p></div><div class="filters">${views}${filt}</div></div>
+    <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(160px,1fr))">${WEEK.map(w => { const L = DB.bookings.filter(b => b.date === w && live(b) && (b.veh ? match(b) : !UI.calVeh && !UI.calDrv)).sort((a, b) => a.time.localeCompare(b.time)); return `<div class="card" style="padding:14px"><button class="row-flex" style="justify-content:space-between;width:100%;min-height:32px" data-calday="${w}"><b style="font-weight:600">${dateLabel(w)}</b><span class="pill p-gray">${L.length}</span></button><div class="grid" style="gap:8px;margin-top:8px">${L.map(b => `<button data-open="${b.id}" style="text-align:left;font-size:12.5px;border-left:2px solid ${b.veh ? "var(--brand)" : "var(--warn)"};padding:2px 0 2px 8px"><b style="font-weight:600">${b.time}</b> ${R(b.route).t}<span class="sub">${b.veh ? V(b.veh).plate + " · " + Dr(b.drv).n : "Belum ditugaskan"}</span></button>`).join("") || '<span class="sub">Kosong</span>'}</div></div>`; }).join("")}</div>`;
   const d = UI.calDate, H0 = 5, H1 = 22, span = (H1 - H0) * 60;
-  const evs = DB.bookings.filter(b => b.date === d && live(b) && b.veh && (!UI.calDrv || b.drv === UI.calDrv));
   const pend = DB.bookings.filter(b => b.date === d && live(b) && !b.veh);
   const pos = (s, e) => `left:${Math.max(0, (s - H0 * 60) / span * 100)}%;width:${Math.max(3, (e - s) / span * 100)}%`;
-  const color = s => ({ Ditugaskan: "background:var(--vio-soft);color:var(--vio);border-color:#d8cff0", Berlangsung: "background:var(--teal-soft);color:var(--teal);border-color:#bfe3e5", Selesai: "background:var(--ok-soft);color:var(--ok);border-color:#c5e6d4", Dikonfirmasi: "background:var(--soft);color:var(--blue)" })[s] || "";
-  const week = ["2026-12-15", "2026-12-16", "2026-12-17", "2026-12-18", "2026-12-19", "2026-12-20", "2026-12-21"];
-  if (UI.calView === "week") return `<div class="ph"><div><h1>Kalender</h1><p>Minggu 15 sampai 21 Desember 2026</p></div><div class="seg"><button data-cal="day">Hari</button><button class="on" data-cal="week">Minggu</button></div></div>
-    <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">${week.map(w => { const L = DB.bookings.filter(b => b.date === w && live(b)).sort((a, b) => a.time.localeCompare(b.time)); return `<div class="card" style="padding:12px"><button class="row-flex" style="justify-content:space-between;width:100%" data-calday="${w}"><b>${dateLabel(w)}</b><span class="pill p-gray">${L.length}</span></button><div class="grid" style="gap:6px;margin-top:8px">${L.map(b => `<button data-open="${b.id}" style="text-align:left;font-size:12.5px;border-left:3px solid var(--blue);padding-left:7px"><b>${b.time}</b> ${R(b.route).t}<br>${st(b.status)}</button>`).join("") || '<span class="muted" style="font-size:12.5px">Kosong</span>'}</div></div>`; }).join("")}</div>`;
-  return `<div class="ph"><div><h1>Kalender</h1><p>${new Date(d + "T00:00").toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" })} · per kendaraan</p></div>
-    <div class="filters"><div class="seg"><button class="on" data-cal="day">Hari</button><button data-cal="week">Minggu</button></div>
-    <input type="date" value="${d}" data-f="calDate" aria-label="Tanggal"><select data-f="calDrv" aria-label="Filter driver"><option value="">Semua driver</option>${DB.drivers.map(x => `<option value="${x.id}" ${UI.calDrv === x.id ? "selected" : ""}>${x.n}</option>`).join("")}</select></div></div>
-    ${pend.length ? `<p class="note" style="margin-bottom:12px">${pend.length} booking pada tanggal ini belum punya kendaraan: ${pend.map(b => `<button data-open="${b.id}" data-tab="dispatch" style="text-decoration:underline;font-weight:700">${b.id}</button>`).join(", ")}</p>` : ""}
+  const lanes = DB.vehicles.filter(v => !UI.calVeh || v.id === UI.calVeh);
+  return `<div class="ph"><div><h1>Kalender trip</h1><p>${new Date(d + "T00:00").toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" })} · per kendaraan · waktu Saudi</p></div>
+    <div class="filters">${views}<input type="date" value="${d}" data-f="calDate" aria-label="Tanggal">${filt}</div></div>
+    ${pend.length ? `<div class="card" style="margin-bottom:14px;padding:14px 16px"><div class="card-h" style="margin-bottom:8px"><h3>Belum ditugaskan (${pend.length})</h3><span class="sub">Konfirmasi lalu tugaskan dari detail booking</span></div><div class="row-flex">${pend.map(b => `<button class="btn sm ghost" data-open="${b.id}" data-tab="${b.status === "Menunggu" ? "overview" : "dispatch"}">${b.time} · ${b.id} · ${R(b.route).t} ${st(b.status)}</button>`).join("")}</div></div>` : ""}
     <div class="cal"><div class="grid-c">
       <div class="corner"></div><div class="hrs">${Array.from({ length: 17 }, (_, i) => `<span>${String(H0 + i).padStart(2, "0")}:00</span>`).join("")}</div>
-      ${DB.vehicles.map(v => `<div class="rl">${v.plate}<small>${T(v.type).t}</small></div><div class="lane">
-        ${DB.maint.filter(m => m.veh === v.id && m.date === d).map(m => `<div class="ev mt" style="${pos(mins(m.start), mins(m.end))}"><b>Maintenance</b><span>${m.start} sampai ${m.end}</span></div>`).join("")}
-        ${evs.filter(b => b.veh === v.id).map(b => `<button class="ev" style="${pos(mins(b.time), endOf(b))};${color(b.status)}" data-open="${b.id}"><b>${b.id} · ${R(b.route).t}</b><span>${b.time} sampai ${hhmm(endOf(b))} · ${Dr(b.drv).n}</span></button>`).join("")}
+      ${lanes.map(v => `<div class="rl">${v.plate}<small>${T(v.type).t} · ${vehStatus(v, d)}</small></div><div class="lane">
+        ${DB.maint.filter(m => m.veh === v.id && m.date === d).map(m => `<div class="ev mt" style="${pos(mins(m.start), mins(m.end))}" title="${esc(m.note)}"><b>Maintenance</b><span>${m.start} sampai ${m.end}</span></div>`).join("")}
+        ${DB.bookings.filter(b => b.veh === v.id && b.date === d && live(b) && match(b)).map(b => { const cf = conflicts(b, b.veh, b.drv).length; return `<button class="ev ${cf ? "cf" : ""}" style="${pos(mins(b.time), endOf(b))};${EVC[b.status] || ""}" data-open="${b.id}" title="${cf ? "Bentrok jadwal" : b.status}"><b>${cf ? "⚠ " : ""}${b.id} · ${R(b.route).t}</b><span>${b.time} sampai ${hhmm(endOf(b))} · ${Dr(b.drv).n}</span></button>`; }).join("")}
       </div>`).join("")}
-    </div></div>`;
+    </div></div>${legend}`;
 };
-M.armada = () => `<div class="ph"><div><h1>Armada</h1><p>Status dihitung dari jadwal ${dateLabel(DEMO_DATE)}, termasuk maintenance.</p></div><button class="btn ghost" data-act="pvAdd">${ic.plus} Kendaraan <span class="pvlabel" style="margin-left:4px">preview</span></button></div>
-  <div class="grid g4">${DB.vehicles.map(v => { const s = vehStatus(v, DEMO_DATE), L = DB.bookings.filter(b => b.veh === v.id && live(b)); const t = T(v.type); return `<div class="vcard"><div class="top"><div><h3>${t.t}</h3><small class="muted">${v.plate} · ${t.cap} orang · ${t.bag} koper</small></div><span class="pill ${VST[s]}">${s}</span></div>
-    <div class="sched">${L.map(b => `<div><button data-open="${b.id}" style="font-weight:700">${b.id}</button><span>${dateLabel(b.date)} ${b.time}</span></div>`).join("") || '<span class="muted">Belum ada trip</span>'}${DB.maint.filter(m => m.veh === v.id).map(m => `<div style="color:var(--red)"><span>Maintenance</span><span>${dateLabel(m.date)} ${m.start}</span></div>`).join("")}</div></div>`; }).join("")}</div>`;
+M.armada = () => {
+  const rows = DB.vehicles.map(v => ({ v, t: T(v.type), s: vehStatus(v, DEMO_DATE), next: DB.bookings.filter(b => b.veh === v.id && live(b) && b.status !== "Selesai").sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time))[0], mt: DB.maint.filter(m => m.veh === v.id) }));
+  const nextTxt = r => r.next ? `<button class="btn text" style="padding:0" data-open="${r.next.id}">${r.next.id}</button> ${dateLabel(r.next.date)} ${r.next.time}` : '<span class="sub" style="display:inline">Tidak ada</span>';
+  const mtTxt = r => r.mt.length ? r.mt.map(m => `${dateLabel(m.date)} ${m.start} sampai ${m.end}`).join(", ") : "Tidak terjadwal";
+  const head = `<div class="ph"><div><h1>Armada</h1><p>Status dihitung dari jadwal ${dateLabel(DEMO_DATE)}, termasuk maintenance. Foto GMC dari Instagram AbdanPro. Foto Staria dan Hiace adalah contoh model dari Wikimedia Commons (${PHOTO_CREDIT.staria.by}; ${PHOTO_CREDIT.hiace.by}; CC BY-SA 4.0).</p></div>
+    <div class="row-flex"><div class="seg" role="group" aria-label="Tampilan"><button class="${UI.fleetView === "card" ? "on" : ""}" data-fv="card">Kartu</button><button class="${UI.fleetView === "list" ? "on" : ""}" data-fv="list">Daftar</button></div><button class="btn ghost" data-act="pvAdd">${ic.plus} Kendaraan <span class="pvlabel">preview</span></button></div></div>`;
+  if (UI.fleetView === "list") return head + `<div class="tbl"><div class="scroll"><table><thead><tr><th>Kendaraan</th><th>ID</th><th>Kapasitas</th><th>Status hari ini</th><th>Penugasan berikutnya</th><th>Maintenance</th></tr></thead><tbody>
+    ${rows.map(r => `<tr><td><div class="row-flex" style="flex-wrap:nowrap"><span class="vthumb">${carPic(r.v.type)}</span><b style="font-weight:600">${r.t.t}</b></div></td><td>${r.v.plate}</td><td>${r.t.cap} org · ${r.t.bag} koper</td><td><span class="pill ${VST[r.s]}">${r.s}</span></td><td>${nextTxt(r)}</td><td>${mtTxt(r)}</td></tr>`).join("")}</tbody></table></div></div>`;
+  return head + `<div class="grid g4">${rows.map(r => `<article class="vcard"><div class="vpic">${carPic(r.v.type)}</div><div class="vb"><div class="top"><div><h3>${r.t.t}</h3><span class="sub">${r.v.plate} · ${r.t.cap} org · ${r.t.bag} koper</span></div><span class="pill ${VST[r.s]}">${r.s}</span></div>
+    <div class="sched"><div><span class="muted">Berikutnya</span><span>${nextTxt(r)}</span></div><div><span class="muted">Maintenance</span><span style="text-align:right">${mtTxt(r)}</span></div></div></div></article>`).join("")}</div>`;
+};
 M.driver = (base) => `<div class="ph"><div><h1>Driver</h1><p>Driver hanya melihat tugas miliknya di portal driver.</p></div><a class="btn ghost" href="${base === "#/b" ? "#/b/portal-driver" : "#/c/driver"}">${ic.phone} Buka portal driver</a></div>
   <div class="grid g3">${DB.drivers.map(d => { const L = DB.bookings.filter(b => b.drv === d.id && live(b)); return `<div class="vcard"><div class="top"><div class="row-flex">${av(d.n)}<div><h3>${d.n}</h3><small class="muted">${d.ph}</small></div></div><span class="pill ${L.some(b => b.status === "Berlangsung") ? "s-Berlangsung" : L.some(b => b.status === "Ditugaskan") ? "s-Ditugaskan" : "p-lunas"}">${L.some(b => b.status === "Berlangsung") ? "Bertugas" : L.some(b => b.status === "Ditugaskan") ? "Ada tugas" : "Tersedia"}</span></div>
     <div class="sched">${L.map(b => `<div><button data-open="${b.id}" style="font-weight:700">${b.id}</button><span>${b.time} · ${b.status}</span></div>`).join("") || '<span class="muted">Belum ada tugas</span>'}</div></div>`; }).join("")}</div>`;
@@ -873,30 +1416,37 @@ M.pelanggan = () => {
 M.mitra = () => `<div class="ph"><div><h1>Mitra travel</h1><p>Tarif mitra ${Math.round((1 - PARTNER_FACTOR) * 100)}% di bawah harga publik. Harga mitra tidak tampil di website.</p></div></div>
   <div class="tbl"><div class="scroll"><table><thead><tr><th>Mitra</th><th>Kota</th><th>PIC</th><th class="num">Booking</th><th class="num">Tagihan</th><th class="num">Sisa</th></tr></thead><tbody>
   ${DB.partners.map(p => { const L = DB.bookings.filter(b => b.partner === p.id && live(b)); return `<tr><td><b>${p.n}</b></td><td>${p.city}</td><td>${p.pic}</td><td class="num">${L.length}</td><td class="num">${sar(L.reduce((s, b) => s + b.price, 0))}</td><td class="num" style="color:var(--red)">${sar(L.reduce((s, b) => s + remain(b), 0))}</td></tr>`; }).join("")}</tbody></table></div></div>`;
-M.keuangan = () => {
-  const t = totals();
-  const tabs = [["invoice", "Invoice"], ["payments", "Pembayaran"], ["expenses", "Pengeluaran"], ["profit", "Profit per trip"]];
-  let body = "";
-  if (UI.finTab === "invoice") body = `<table><thead><tr><th>Booking</th><th>Pelanggan</th><th class="num">Tagihan</th><th class="num">Dibayar</th><th class="num">Sisa</th><th>Status</th><th></th></tr></thead><tbody>${DB.bookings.filter(live).map(b => `<tr><td><b>${b.id}</b></td><td>${esc(b.cust)}</td><td class="num">${sar(b.price)}</td><td class="num">${sar(paid(b))}</td><td class="num">${sar(remain(b))}</td><td>${ps(b)}</td><td><button class="btn sm ghost" data-open="${b.id}" data-tab="payment">Catat bayar</button></td></tr>`).join("")}</tbody></table>`;
-  if (UI.finTab === "payments") body = `<table><thead><tr><th>ID</th><th>Booking</th><th>Metode</th><th>Keterangan</th><th class="num">Jumlah</th></tr></thead><tbody>${DB.payments.map(p => `<tr><td>${p.id}</td><td><button data-open="${p.bk}" style="font-weight:700;color:var(--blue)">${p.bk}</button></td><td>${p.method}</td><td>${esc(p.note)}</td><td class="num">${sar(p.amt)}</td></tr>`).join("") || '<tr><td colspan="5" class="empty">Belum ada pembayaran.</td></tr>'}</tbody></table>`;
-  if (UI.finTab === "expenses") body = `<table><thead><tr><th>ID</th><th>Booking</th><th>Keterangan</th><th class="num">Jumlah</th></tr></thead><tbody>${DB.expenses.map(e => `<tr><td>${e.id}</td><td><button data-open="${e.bk}" style="font-weight:700;color:var(--blue)">${e.bk}</button></td><td>${esc(e.note)}</td><td class="num">${sar(e.amt)}</td></tr>`).join("") || '<tr><td colspan="4" class="empty">Belum ada pengeluaran.</td></tr>'}</tbody></table>`;
-  if (UI.finTab === "profit") body = `<table><thead><tr><th>Trip selesai</th><th>Rute</th><th class="num">Pendapatan</th><th class="num">Biaya aktual</th><th class="num">Margin kotor</th><th class="num">%</th></tr></thead><tbody>${DB.bookings.filter(b => b.status === "Selesai").map(b => `<tr><td><b>${b.id}</b></td><td>${R(b.route).t}</td><td class="num">${sar(b.price)}</td><td class="num">${sar(cost(b))}</td><td class="num"><b>${sar(b.price - cost(b))}</b></td><td class="num">${Math.round((b.price - cost(b)) / b.price * 100)}%</td></tr>`).join("") || '<tr><td colspan="6" class="empty">Belum ada trip selesai.</td></tr>'}</tbody></table>`;
-  return `<div class="ph"><div><h1>Keuangan</h1><p>Kas diterima hanya dari pembayaran tercatat. Margin kotor = pendapatan trip dikurangi biaya aktual trip, bukan laba bersih perusahaan.</p></div><button class="btn ghost" data-act="pvPdf">${ic.doc} Invoice PDF <span class="pvlabel" style="margin-left:4px">preview</span></button></div>
-    <div class="grid g4" style="margin-bottom:14px"><div class="stat"><small>Kas masuk</small><b>${sar(t.cash)}</b></div><div class="stat"><small>Kas keluar (biaya trip)</small><b>${sar(t.exp)}</b></div><div class="stat"><small>Piutang</small><b style="color:var(--red)">${sar(t.ar)}</b></div><div class="stat"><small>Margin kotor</small><b>${sar(t.margin)}</b><em>${t.mpct}%</em></div></div>
-    <div class="tbl"><div class="tb"><div class="seg">${tabs.map(x => `<button class="${UI.finTab === x[0] ? "on" : ""}" data-fin="${x[0]}">${x[1]}</button>`).join("")}</div></div><div class="scroll">${body}</div></div>`;
-};
+function finance(tab, title) {
+  const t = totals(), L = DB.bookings.filter(live), open = L.filter(b => remain(b) > 0);
+  let body = "", act = "";
+  if (tab === "payments") body = `<table><thead><tr><th>ID</th><th>Booking</th><th>Pelanggan</th><th>Metode</th><th>Keterangan</th><th class="num">Diterima</th></tr></thead><tbody>${DB.payments.map(p => { const b = B(p.bk); return `<tr><td>${p.id}</td><td><button class="btn text" style="padding:0" data-open="${p.bk}" data-tab="payment">${p.bk}</button></td><td>${b ? esc(b.cust) : ""}</td><td>${p.method}</td><td>${esc(p.note)}</td><td class="num">${sar(p.amt)}</td></tr>`; }).join("") || '<tr><td colspan="6"><div class="empty"><b>Belum ada transaksi</b>Pembayaran yang dicatat di detail booking muncul di sini.</div></td></tr>'}</tbody></table>`;
+  if (tab === "invoice") { body = `<table><thead><tr><th>Invoice</th><th>Booking</th><th>Pelanggan</th><th class="num">Tagihan</th><th class="num">Dibayar</th><th class="num">Sisa</th><th>Status</th><th><span class="sr">Aksi</span></th></tr></thead><tbody>${L.map(b => `<tr><td>INV-${b.id.slice(4)}</td><td>${b.id}</td><td>${esc(b.cust)}</td><td class="num">${sar(b.price)}</td><td class="num">${sar(paid(b))}</td><td class="num">${sar(remain(b))}</td><td>${ps(b)}</td><td class="num">${remain(b) ? `<button class="btn sm ghost" data-open="${b.id}" data-tab="payment">Catat bayar</button>` : `<button class="btn sm ghost" data-act="pvPdf">PDF</button>`}</td></tr>`).join("")}</tbody></table>`; act = `<button class="btn ghost" data-act="pvPdf">${ic.doc} Invoice PDF <span class="pvlabel">preview</span></button>`; }
+  if (tab === "expenses") { body = `<table><thead><tr><th>ID</th><th>Booking</th><th>Keterangan</th><th class="num">Jumlah</th></tr></thead><tbody>${DB.expenses.map(e => `<tr><td>${e.id}</td><td><button class="btn text" style="padding:0" data-open="${e.bk}">${e.bk}</button></td><td>${esc(e.note)}</td><td class="num">${sar(e.amt)}</td></tr>`).join("") || '<tr><td colspan="4"><div class="empty"><b>Belum ada pengeluaran</b>Biaya aktual tercatat saat driver menyelesaikan perjalanan.</div></td></tr>'}</tbody></table>`; act = `<button class="btn ghost" data-act="pvAddExp">${ic.plus} Pengeluaran umum <span class="pvlabel">preview</span></button>`; }
+  return `<div class="ph"><div><h1>${title}</h1><p>Kas diterima hanya dari pembayaran yang tercatat. Nilai booking ${sar(t.value)} bukan uang masuk.</p></div>${act}</div>
+    <div class="grid g4" style="margin-bottom:16px"><div class="stat"><small>Kas diterima</small><b>${sar(t.cash)}</b><em>${DB.payments.length} pembayaran tercatat</em></div><div class="stat"><small>Invoice belum lunas</small><b style="color:var(--err)">${sar(t.ar)}</b><em>${open.length} invoice terbuka</em></div><div class="stat"><small>Pengeluaran trip</small><b>${sar(t.exp)}</b><em>biaya aktual dari driver</em></div><div class="stat"><small>Margin kotor trip selesai</small><b>${sar(t.margin)}</b><em>${t.mpct}% dari pendapatan trip selesai</em></div></div>
+    <div class="tbl"><div class="scroll">${body}</div></div>`;
+}
+M.transaksi = () => finance("payments", "Transaksi");
+M.invoice = () => finance("invoice", "Invoice");
+M.pengeluaran = () => finance("expenses", "Pengeluaran");
+M.keuangan = M.transaksi;
 M.laporan = () => {
-  const L = DB.bookings.filter(live), agg = (keyFn, label) => { const m = {}; L.forEach(b => { const k = keyFn(b); if (!k) return; m[k] = m[k] || { c: 0, v: 0 }; m[k].c++; m[k].v += b.price; }); const max = Math.max(1, ...Object.values(m).map(x => x.v)); return `<div class="card"><h3>${label}</h3><div style="margin-top:8px">${Object.entries(m).map(([k, x]) => `<div class="hbar"><b style="font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(k)}</b><span><i style="width:${x.v / max * 100}%"></i></span><small>${sar(x.v)} · ${x.c}</small></div>`).join("") || '<p class="muted">Belum ada data.</p>'}</div></div>`; };
-  return `<div class="ph"><div><h1>Laporan</h1><p>Ringkasan dari seluruh booking aktif pada data simulasi.</p></div><button class="btn ghost" data-act="pvExport">Export Excel <span class="pvlabel" style="margin-left:4px">preview</span></button></div>
+  const L = DB.bookings.filter(live), agg = (keyFn, label) => { const m = {}; L.forEach(b => { const k = keyFn(b); if (!k) return; m[k] = m[k] || { c: 0, v: 0 }; m[k].c++; m[k].v += b.price; }); const max = Math.max(1, ...Object.values(m).map(x => x.v)); return `<div class="card"><h3>${label}</h3><div style="margin-top:8px">${Object.entries(m).map(([k, x]) => `<div class="hbar"><div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(k)}</div><span><i style="width:${x.v / max * 100}%"></i></span><small>${sar(x.v)} · ${x.c}</small></div>`).join("") || '<p class="sub">Belum ada data.</p>'}</div></div>`; };
+  const done = DB.bookings.filter(b => b.status === "Selesai");
+  return `<div class="ph"><div><h1>Laporan</h1><p>Ringkasan dari booking aktif pada data simulasi. Margin kotor per trip adalah pendapatan dikurangi biaya aktual, bukan laba bersih perusahaan.</p></div><button class="btn ghost" data-act="pvExport">Export Excel <span class="pvlabel">preview</span></button></div>
+    <div class="tbl" style="margin-bottom:16px"><div class="tb"><h3>Profit per trip</h3><span class="sub">${done.length} trip selesai</span></div><div class="scroll"><table><thead><tr><th>Trip</th><th>Rute</th><th>Driver</th><th class="num">Pendapatan</th><th class="num">Biaya aktual</th><th class="num">Margin kotor</th><th class="num">%</th></tr></thead><tbody>${done.map(b => `<tr><td>${b.id}</td><td>${R(b.route).t}</td><td>${b.drv ? Dr(b.drv).n : ""}</td><td class="num">${sar(b.price)}</td><td class="num">${sar(cost(b))}</td><td class="num"><b style="font-weight:600">${sar(b.price - cost(b))}</b></td><td class="num">${Math.round((b.price - cost(b)) / b.price * 100)}%</td></tr>`).join("") || '<tr><td colspan="7"><div class="empty"><b>Belum ada trip selesai</b></div></td></tr>'}</tbody></table></div></div>
     <div class="grid g2">${agg(b => R(b.route).t, "Per rute")}${agg(b => b.veh ? V(b.veh).plate + " " + T(b.type).t.split(" ").pop() : "", "Per kendaraan")}${agg(b => b.drv ? Dr(b.drv).n : "", "Per driver")}${agg(b => b.partner ? P(b.partner).n : "Non-mitra (" + b.src + ")", "Per sumber dan mitra")}</div>`;
 };
 M.maintenance = () => `<div class="ph"><div><h1>Maintenance</h1><p>Kendaraan dalam jadwal maintenance tidak bisa ditugaskan pada jam tersebut.</p></div><button class="btn" data-act="newMaint">${ic.plus} Jadwal servis</button></div>
-  <div class="tbl"><div class="scroll"><table><thead><tr><th>Kendaraan</th><th>Tanggal</th><th>Jam</th><th>Keterangan</th><th></th></tr></thead><tbody>
-  ${DB.maint.map(m => `<tr><td><b>${V(m.veh).plate}</b> ${T(V(m.veh).type).t}</td><td>${dateLabel(m.date)}</td><td>${m.start} sampai ${m.end}</td><td>${esc(m.note)}</td><td><button class="btn sm danger" data-delmaint="${m.id}">Hapus</button></td></tr>`).join("") || '<tr><td colspan="5" class="empty">Belum ada jadwal maintenance.</td></tr>'}</tbody></table></div></div>`;
-M.pengaturan = () => `<div class="ph"><div><h1>Pengaturan <span class="pvlabel">preview</span></h1><p>Hak akses produksi dibatasi di server, bukan sekadar menyembunyikan menu.</p></div></div>
-  <div class="grid g2" style="align-items:start"><div class="tbl"><div class="tb"><h3>Peran dan akses</h3></div><div class="scroll"><table style="min-width:0"><tbody>
-  ${[["Owner", "Seluruh modul dan konfigurasi"], ["Admin reservasi", "Pelanggan, booking, invoice"], ["Operasional", "Dispatch, jadwal, armada, driver"], ["Driver", "Tugas miliknya sendiri"], ["Finance", "Invoice, pembayaran, pengeluaran, laporan"]].map(r => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join("")}</tbody></table></div></div>
-  <div class="card"><h3>Activity log</h3><ul class="log" style="margin-top:6px">${DB.log.slice(0, 12).map(l => `<li><small>${l.at}</small><span>${esc(l.t)}</span></li>`).join("")}</ul></div></div>`;
+  <div class="tbl"><div class="scroll"><table><thead><tr><th>Kendaraan</th><th>Tanggal</th><th>Jam</th><th>Keterangan</th><th><span class="sr">Aksi</span></th></tr></thead><tbody>
+  ${DB.maint.map(m => `<tr><td><b style="font-weight:600">${V(m.veh).plate}</b><span class="sub">${T(V(m.veh).type).t}</span></td><td>${dateLabel(m.date)}</td><td>${m.start} sampai ${m.end}</td><td>${esc(m.note)}</td><td class="num"><button class="btn sm danger" data-delmaint="${m.id}">Hapus</button></td></tr>`).join("") || '<tr><td colspan="5"><div class="empty"><b>Belum ada jadwal maintenance</b>Tambahkan jadwal servis supaya kendaraan tidak ditugaskan di jam tersebut.</div></td></tr>'}</tbody></table></div></div>`;
+M.pengaturan = () => `<div class="ph"><div><h1>Pengaturan <span class="pvlabel">preview</span></h1><p>Konfigurasi perusahaan. Di demo ini hanya bisa dilihat.</p></div></div>
+  <div class="card" style="max-width:720px"><dl class="kv"><dt>Perusahaan</dt><dd>AbdanPro Transport Umroh</dd><dt>Mata uang</dt><dd>SAR (Riyal Saudi)</dd><dt>Zona waktu</dt><dd>Asia/Riyadh</dd><dt>Bahasa</dt><dd>Indonesia, siap ditambah Inggris dan Arab (RTL)</dd><dt>Tarif publik</dt><dd>Diatur lewat CMS website</dd><dt>Tarif mitra</dt><dd>${Math.round((1 - PARTNER_FACTOR) * 100)}% di bawah tarif publik</dd><dt>DP default</dt><dd>50%</dd></dl></div>`;
+M.pengguna = () => `<div class="ph"><div><h1>Pengguna dan hak akses <span class="pvlabel">preview</span></h1><p>Di produksi, pembatasan akses dijalankan di server, bukan sekadar menyembunyikan menu.</p></div><button class="btn ghost" data-act="pvUser">${ic.plus} Undang pengguna <span class="pvlabel">preview</span></button></div>
+  <div class="tbl"><div class="scroll"><table><thead><tr><th>Peran</th><th>Akses</th><th>Contoh pengguna</th></tr></thead><tbody>
+  ${[["Owner", "Seluruh modul dan konfigurasi", "Pemilik AbdanPro"], ["Admin reservasi", "Pelanggan, booking, invoice", "Admin"], ["Operasional", "Dispatch, jadwal, armada, driver", "Staf operasional"], ["Finance", "Invoice, pembayaran, pengeluaran, laporan", "Staf keuangan"], ["Driver", "Tugas miliknya sendiri", DB.drivers.map(d => d.n).join(", ")]].map(r => `<tr><td><b style="font-weight:600">${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</tbody></table></div></div>`;
+M.log = () => `<div class="ph"><div><h1>Activity log</h1><p>Setiap perubahan status, jadwal, pembayaran, dan penugasan tercatat. Pembatalan tidak menghapus riwayat.</p></div></div>
+  <div class="card"><ul class="log">${DB.log.map(l => `<li><small>${l.at}</small><span>${esc(l.t)}</span></li>`).join("") || '<li><small></small><span class="muted">Belum ada aktivitas.</span></li>'}</ul></div>`;
 
 /* Detail booking (drawer) */
 function drawer() {
@@ -954,31 +1504,47 @@ function modal() {
   return "";
 }
 
-/* Portal driver */
+/* Portal driver (mobile first) */
 function driverPortal(pkg) {
   const d = Dr(UI.driver), jobs = DB.bookings.filter(b => b.drv === d.id && live(b)).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+  const active = jobs.filter(b => b.status !== "Selesai"), done = jobs.filter(b => b.status === "Selesai");
+  const job = (b, focus) => `<article class="job ${focus ? "focus" : ""} ${b.status === "Selesai" ? "done" : ""}">
+    <div class="top"><div><span class="sub">${dateLabel(b.date)} · ${b.id}</span><b>${b.time}</b></div>${st(b.status)}</div>
+    <h3>${R(b.route).t}</h3>
+    <div class="leg"><i></i><div>${esc(b.pickup)}<small>Jemput${b.flight ? " · penerbangan " + esc(b.flight) : ""}</small></div><i class="end"></i><div>${esc(b.drop)}<small>Tujuan · selesai sekitar ${hhmm(endOf(b))}</small></div></div>
+    <div class="meta"><span>Penumpang <b>${esc(b.cust)}, ${b.pax} orang</b></span><span>Kendaraan <b>${V(b.veh).plate}</b></span>${b.status === "Selesai" ? `<span>Biaya aktual <b>${sar(cost(b))}</b></span>` : ""}</div>
+    ${b.status === "Selesai" ? "" : `<div class="acts"><button class="btn ghost lg" data-act="callCust" aria-label="Hubungi penumpang ${esc(b.cust)}">${ic.phoneCall}</button>${b.status === "Ditugaskan" ? `<button class="btn lg" data-start="${b.id}">Mulai perjalanan</button>` : `<button class="btn ok lg" data-finishask="${b.id}">Selesaikan perjalanan</button>`}</div>`}
+  </article>`;
   return `<div class="driver-pg"><div class="phone" aria-label="Portal driver">
-    <div class="hd"><small>Portal driver AbdanPro</small><h2>Assalamu'alaikum, ${d.n}</h2><p style="opacity:.75;font-size:13px">${jobs.filter(b => b.status !== "Selesai").length} tugas aktif · tidak ada pelacakan GPS</p>
-      <label class="sr" for="drvSel">Masuk sebagai driver</label><select id="drvSel" data-f="driver" style="margin-top:10px;width:100%;border-radius:10px;padding:8px 10px;border:0;font-weight:700">${DB.drivers.map(x => `<option value="${x.id}" ${UI.driver === x.id ? "selected" : ""}>Masuk sebagai ${x.n} (simulasi)</option>`).join("")}</select></div>
-    <div class="bd">${jobs.map(b => `<div class="job"><div class="top"><b>${b.time}</b>${st(b.status)}</div><h3>${R(b.route).t}</h3>
-      <dl class="kv"><dt>Tanggal</dt><dd>${dateLabel(b.date)}</dd><dt>Jemput</dt><dd>${esc(b.pickup)}</dd><dt>Tujuan</dt><dd>${esc(b.drop)}</dd><dt>Penumpang</dt><dd>${esc(b.cust)} · ${b.pax} org</dd>${b.flight ? `<dt>Penerbangan</dt><dd>${esc(b.flight)}</dd>` : ""}<dt>Kendaraan</dt><dd>${V(b.veh).plate}</dd>${b.status === "Selesai" ? `<dt>Biaya aktual</dt><dd>${sar(cost(b))}</dd>` : ""}</dl>
-      ${b.status === "Ditugaskan" ? `<button class="btn block" data-start="${b.id}">Mulai perjalanan</button>` : b.status === "Berlangsung" ? `<button class="btn ok block" data-finishask="${b.id}">Selesaikan perjalanan</button>` : ""}</div>`).join("") || '<p class="empty">Belum ada tugas untuk driver ini.</p>'}</div>
+    <div class="hd"><small>Portal driver · simulasi tanpa GPS</small><h2>Assalamu'alaikum, ${d.n}</h2>
+      <label class="sr" for="drvSel">Masuk sebagai driver</label><select id="drvSel" data-f="driver">${DB.drivers.map(x => `<option value="${x.id}" ${UI.driver === x.id ? "selected" : ""}>Masuk sebagai ${x.n} (simulasi)</option>`).join("")}</select></div>
+    <div class="bd">
+      ${active.length ? `<p class="sect">Tugas berikutnya</p>${job(active[0], true)}` : `<div class="empty"><b>Tidak ada tugas aktif</b>Tugas baru muncul setelah admin menugaskan perjalanan.</div>`}
+      ${active.length > 1 ? `<p class="sect">Tugas lain (${active.length - 1})</p>${active.slice(1).map(b => job(b, false)).join("")}` : ""}
+      ${done.length ? `<p class="sect">Selesai</p>${done.map(b => job(b, false)).join("")}` : ""}
+    </div>
   </div></div>`;
 }
 
 /* ============ C: Portal pelanggan dan mitra ============ */
 function customerPortal() {
   const ref = (UI.lookup || DB.focus || "").toUpperCase(), b = B(ref);
-  const head = `<div class="pt"><div class="pt-head"><div><p class="cap">Portal pelanggan</p><h1 style="font-size:26px;letter-spacing:-.03em;color:var(--navy)">Status perjalanan</h1></div><a class="btn ghost" href="#/c/customer">Kembali ke website</a></div>
-    <div class="card row-flex" style="margin-bottom:16px"><label class="field" style="flex:1;min-width:200px">Kode booking<input id="lookRef" value="${esc(ref)}" placeholder="Contoh TRP-005"></label><button class="btn" data-act="lookup" style="align-self:end">Cek</button><span class="pvlabel" style="align-self:end;margin-bottom:10px">Verifikasi nomor WhatsApp di produksi</span></div>`;
-  if (!b) return head + `<p class="empty card">${ref ? "Kode " + esc(ref) + " tidak ditemukan." : "Masukkan kode booking, atau kirim booking dari website terlebih dahulu."}</p></div>`;
+  const head = `<div class="pt"><div class="pt-head"><div><p class="cap">Portal pelanggan</p><h1>Status perjalanan</h1></div><a class="btn ghost" href="#/c/customer">Kembali ke website</a></div>
+    <form class="card row-flex" style="margin-bottom:20px;align-items:end" onsubmit="return false"><label class="field" style="flex:1;min-width:200px">Kode booking<input id="lookRef" value="${esc(ref)}" placeholder="Contoh TRP-005"></label><button class="btn" data-act="lookup" style="min-height:44px">Cek status</button><span class="sub" style="flex-basis:100%">Di produksi, kode booking diverifikasi dengan nomor WhatsApp pemesan.</span></form>`;
+  if (!b) return head + `<div class="card empty"><b>${ref ? "Kode " + esc(ref) + " tidak ditemukan" : "Belum ada booking"}</b>${ref ? "Periksa kembali kode booking." : "Kirim booking dari website terlebih dahulu, lalu kodenya muncul di sini."}</div></div>`;
   const idx = b.status === "Dibatalkan" ? -1 : ORDER.indexOf(b.status);
   const sub = ["Admin meninjau pengajuan", "Jadwal dan harga disetujui", b.drv ? "Driver " + Dr(b.drv).n + " · " + V(b.veh).plate : "Menunggu penugasan", "Driver dalam perjalanan", "Perjalanan selesai"];
-  return head + `<div class="grid g2" style="align-items:start">
-    <div class="card"><div class="row-flex" style="justify-content:space-between"><h3>${b.id} · ${R(b.route).t}</h3>${st(b.status)}</div><ol class="tl" style="margin-top:14px">${ORDER.map((s, i) => `<li class="${i <= idx ? "dn" : ""} ${i === idx ? "now" : ""}"><span class="d">${i <= idx ? ic.check : ""}</span><div><b>${s}</b><small>${sub[i]}</small></div></li>`).join("")}</ol></div>
-    <div class="grid"><div class="card"><h3>Detail perjalanan</h3><dl class="kv" style="margin-top:8px"><dt>Jadwal</dt><dd>${dateLabel(b.date)}, ${b.time}</dd><dt>Jemput</dt><dd>${esc(b.pickup)}</dd><dt>Tujuan</dt><dd>${esc(b.drop)}</dd><dt>Kendaraan</dt><dd>${T(b.type).t}${b.veh ? " · " + V(b.veh).plate : ""}</dd><dt>Driver</dt><dd>${b.drv ? Dr(b.drv).n : "Diumumkan setelah penugasan"}</dd></dl></div>
-    <div class="card"><h3>Pembayaran</h3><dl class="kv" style="margin-top:8px"><dt>Total</dt><dd>${sar(b.price)}</dd><dt>Dibayar</dt><dd>${sar(paid(b))}</dd><dt>Sisa</dt><dd style="color:${remain(b) ? "var(--red)" : "var(--ok)"}">${sar(remain(b))}</dd></dl>
-      <div class="row-flex" style="margin-top:12px"><button class="btn sm ghost" data-act="pvVoucher">${ic.doc} Voucher <span class="pvlabel" style="margin-left:4px">preview</span></button><button class="btn sm ghost" data-act="pvHelp">Bantuan</button></div></div></div></div></div>`;
+  return head + `<div class="split-65">
+    <div class="grid">
+      <div class="refcard"><small>Kode booking</small><b>${b.id}</b><span>${R(b.route).t} · ${dateLabel(b.date)}, ${b.time} waktu Saudi</span></div>
+      <div class="card"><div class="card-h"><h3>Perjalanan</h3>${st(b.status)}</div><ol class="tl">${ORDER.map((s, i) => `<li class="${i <= idx ? "dn" : ""} ${i === idx ? "now" : ""}"><span class="d">${i <= idx ? ic.check : ""}</span><div><b>${s}</b><small>${sub[i]}</small></div></li>`).join("")}</ol>${b.status === "Dibatalkan" ? '<p class="note red">Booking ini dibatalkan.</p>' : ""}</div>
+    </div>
+    <div class="grid">
+      <div class="card"><h3>Detail</h3><dl class="kv" style="margin-top:12px"><dt>Jemput</dt><dd>${esc(b.pickup)}</dd><dt>Tujuan</dt><dd>${esc(b.drop)}</dd><dt>Penumpang</dt><dd>${b.pax} orang</dd><dt>Kendaraan</dt><dd>${T(b.type).t}${b.veh ? " · " + V(b.veh).plate : ""}</dd></dl>
+        <div class="row-flex" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--line)">${b.drv ? `${av(Dr(b.drv).n)}<div><b style="font-weight:600">${Dr(b.drv).n}</b><span class="sub">Driver yang ditugaskan</span></div>` : '<span class="sub">Driver diumumkan setelah penugasan.</span>'}</div></div>
+      <div class="card"><h3>Pembayaran</h3><dl class="kv" style="margin-top:12px"><dt>Total</dt><dd>${sar(b.price)}</dd><dt>Dibayar</dt><dd>${sar(paid(b))}</dd><dt>Sisa</dt><dd style="color:${remain(b) ? "var(--err)" : "var(--ok)"}">${sar(remain(b))}</dd></dl>
+        <div class="row-flex" style="margin-top:14px"><button class="btn sm ghost" data-act="pvVoucher">${ic.doc} Voucher <span class="pvlabel">preview</span></button><button class="btn sm text" data-act="pvHelp">Butuh bantuan?</button></div></div>
+    </div></div></div>`;
 }
 const PTABS = [["", "Dashboard"], ["new", "Booking baru"], ["bookings", "Booking saya"], ["rates", "Tarif mitra"], ["invoices", "Tagihan"], ["profile", "Profil"]];
 function partnerPortal(sub) {
@@ -1078,10 +1644,10 @@ window.addEventListener("hashchange", () => {
 function rerender() { save(); render(); }
 function setFocus(id) { if (parse().pkg === "c") DB.focus = id; }
 document.addEventListener("click", e => {
-  const el = e.target.closest("[data-act],[data-scroll],[data-svc],[data-cap],[data-pick],[data-open],[data-dtab],[data-fin],[data-cal],[data-calday],[data-start],[data-finishask],[data-delmaint],[data-type],[data-route]");
+  const el = e.target.closest("[data-act],[data-scroll],[data-svc],[data-cap],[data-pick],[data-open],[data-dtab],[data-fin],[data-cal],[data-calday],[data-start],[data-finishask],[data-delmaint],[data-type],[data-route],[data-range],[data-rst],[data-page],[data-fv]");
   if (!el) return;
   const d = el.dataset, { pkg } = parse();
-  if (d.scroll) { const t = document.getElementById(d.scroll); if (t) t.scrollIntoView({ behavior: "smooth" }); return; }
+  if (d.scroll) { if (UI.mnav) { UI.mnav = false; render(); } const t = document.getElementById(d.scroll); if (t) t.scrollIntoView({ behavior: "smooth" }); return; }
   if (d.svc) { UI.svcCat = d.svc; return render(); }
   if (d.cap !== undefined) { UI.fleetCap = +d.cap; return render(); }
   if (d.type && el.tagName === "A") { UI.bf = newBF({ type: d.type }); UI.step = 1; UI.sent = null; return; }
@@ -1090,6 +1656,10 @@ document.addEventListener("click", e => {
   if (d.open) { e.preventDefault(); UI.drawer = d.open; UI.dtab = d.tab || "overview"; UI.assignV = UI.assignD = ""; return render(); }
   if (d.dtab) { UI.dtab = d.dtab; return render(); }
   if (d.fin) { UI.finTab = d.fin; return render(); }
+  if (d.range) { UI.range = d.range; return render(); }
+  if (d.rst) { UI.resSt = d.rst; UI.page = 1; return render(); }
+  if (d.page) { UI.page = Math.max(1, +d.page); return render(); }
+  if (d.fv) { UI.fleetView = d.fv; return render(); }
   if (d.cal) { UI.calView = d.cal; return render(); }
   if (d.calday) { UI.calDate = d.calday; UI.calView = "day"; return render(); }
   if (d.start) { const b = B(d.start); if (b.drv !== UI.driver) return; b.status = "Berlangsung"; addLog(b, "Perjalanan dimulai oleh driver " + Dr(b.drv).n); toast(b.id + " berlangsung. Pelanggan melihat status terbaru."); return rerender(); }
@@ -1098,7 +1668,12 @@ document.addEventListener("click", e => {
   const act = d.act || "";
   if (act.startsWith("delMaint:")) { DB.maint = DB.maint.filter(m => m.id !== act.split(":")[1]); UI.modal = null; toast("Jadwal maintenance dihapus"); return rerender(); }
   switch (act) {
-    case "startBooking": UI.bf = newBF(); UI.step = 1; UI.sent = null; UI.errs = {}; break;
+    case "startBooking": UI.bf = newBF(pkg === "c" ? Object.assign({}, SCEN) : {}); UI.step = 1; UI.sent = null; UI.errs = {}; break;
+    case "mini": UI.mini = !UI.mini; render(); break;
+    case "mnav": UI.mnav = !UI.mnav; render(); break;
+    case "callCust": toast("Panggilan ke penumpang (simulasi, nomor disamarkan)"); break;
+    case "pvAddExp": toast("Pencatatan pengeluaran umum tersedia di versi produksi"); break;
+    case "pvUser": toast("Undangan pengguna dan hak akses tersedia di versi produksi"); break;
     case "bkNext": if (validate(UI.step)) { UI.step++; } render(); break;
     case "bkPrev": UI.step--; UI.errs = {}; render(); break;
     case "bkAgain": UI.sent = null; UI.bf = newBF(); UI.step = 1; render(); break;
@@ -1187,16 +1762,16 @@ document.addEventListener("click", e => {
 });
 document.addEventListener("change", e => {
   const t = e.target, d = t.dataset;
-  if (d.q) { UI.q[d.q] = d.q === "pax" ? +t.value : t.value; return render(); }
+  if (d.q) { UI.q[d.q] = d.q === "pax" ? +t.value : t.value; if (d.q === "from") UI.q.route = FROMS[t.value][0]; return render(); }
   if (d.bf) { UI.bf[d.bf] = ["pax", "bag"].includes(d.bf) ? +t.value : t.value; if (["pax", "bag", "route"].includes(d.bf) && UI.bf.type && (T(UI.bf.type).cap < UI.bf.pax || T(UI.bf.type).bag < UI.bf.bag)) UI.bf.type = ""; return render(); }
-  if (d.f) { if (d.f === "driver") { UI.driver = t.value; } else UI[d.f] = t.value; return render(); }
+  if (d.f) { if (d.f === "driver") { UI.driver = t.value; } else UI[d.f] = t.value; UI.page = 1; return render(); }
   if (d.assign) { if (d.assign === "v") UI.assignV = t.value; else UI.assignD = t.value; return render(); }
   if (d.nb) { UI.modal.f[d.nb] = d.nb === "pax" ? +t.value : t.value; return render(); }
   if (d.pf) { UI.pf[d.pf] = d.pf === "pax" ? +t.value : t.value; return render(); }
   if (d.rate) { const v = Math.round(+t.value); if (v >= 50) { DB.rates[d.rate] = v; DB.cmsLog.unshift({ at: "15 Des", t: "Tarif " + R(d.rate).t + " diubah ke " + sar(v) }); toast("Tarif diperbarui. Booking lama tetap memakai harga lamanya."); rerender(); } else { toast("Tarif minimal SAR 50"); render(); } return; }
   if (d.faq) { DB.faq[+d.faq].on = t.checked; DB.cmsLog.unshift({ at: "15 Des", t: (t.checked ? "Menampilkan" : "Menyembunyikan") + " tanya jawab" }); return rerender(); }
 });
-document.addEventListener("input", e => { if (e.target.dataset.f === "resQ") { UI.resQ = e.target.value; const pos = e.target.selectionStart; render(); const i = document.querySelector('[data-f="resQ"]'); if (i) { i.focus(); i.setSelectionRange(pos, pos); } } });
+document.addEventListener("input", e => { if (e.target.dataset.f === "resQ") { UI.resQ = e.target.value; UI.page = 1; const pos = e.target.selectionStart; render(); const i = document.querySelector('[data-f="resQ"]'); if (i) { i.focus(); i.setSelectionRange(pos, pos); } } });
 document.addEventListener("keydown", e => {
   if (e.key === "Escape") { if (UI.modal) { UI.modal = null; render(); } else if (UI.drawer) { UI.drawer = null; render(); } }
   if (e.key === "Enter" && e.target.matches("tr[data-open]")) e.target.click();
