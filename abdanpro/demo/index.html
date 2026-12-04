@@ -127,6 +127,7 @@
   .demobar .pk a { height: 30px; display: inline-flex; align-items: center; padding: 0 10px; border-radius: 6px; font-weight: 500; color: rgba(255,255,255,.62); white-space: nowrap; transition: background var(--t), color var(--t); }
   .demobar .pk a:hover { color: #fff; }
   .demobar .pk a.on { background: rgba(255,255,255,.12); color: #fff; }
+  .demobar .pk .sh { display: none; }
   .demobar .r { margin-left: auto; display: flex; gap: 6px; align-items: center; }
   .demobar .r button, .demobar .r a { height: 30px; display: inline-flex; align-items: center; color: rgba(255,255,255,.78); font-weight: 500; padding: 0 10px; border-radius: 6px; }
   .demobar .r button:hover, .demobar .r a:hover { background: rgba(255,255,255,.08); color: #fff; }
@@ -678,6 +679,30 @@
     .fl i { font-size: 11px; width: 1.05em; }
     .rt2 { font-size: 15px; }
     .hero h1 { font-size: 50px; }
+
+    /* Bilah demo di HP: satu baris, bisa digeser */
+    .demobar .in { flex-wrap: nowrap; height: 44px; padding: 0 10px 0 12px; gap: 8px; }
+    .demobar .dar { flex: none; }
+    .demobar .pk { flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+    .demobar .pk::-webkit-scrollbar, .roles::-webkit-scrollbar { display: none; }
+    .demobar .pk a { height: 28px; padding: 0 9px; font-size: 12.5px; }
+    .demobar .r { flex: none; gap: 2px; }
+    .demobar .r button, .demobar .r a { height: 28px; padding: 0 8px; font-size: 12.5px; }
+
+    /* Bilah alur di HP: peran satu baris, progres jadi garis tipis */
+    .cbar .in { padding: 8px 12px 10px; gap: 8px; }
+    .roles { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 2px; }
+    .roles a { height: 28px; padding: 0 10px; font-size: 12.5px; flex: none; }
+    .prog { gap: 3px; overflow: visible; }
+    .prog span { min-width: 0; padding: 0; font-size: 0; height: 0; border-top-width: 3px; border-radius: 2px; }
+    .nextact { gap: 6px 8px; padding-top: 8px; font-size: 12.5px; line-height: 1.4; }
+    .nextact > span:not(.ref):not(.pill) { flex: 1 1 100%; }
+    .nextact .ref ~ span:not(.pill) { order: 2; }
+    .nextact .pill[class*="p-"] { display: none; }
+    .nextact .btn { margin-left: 0; min-height: 30px; padding: 0 12px; font-size: 12.5px; }
+    .nextact .ref ~ .btn { order: 1; margin-left: auto; }
+    .demobar .pk .lg { display: none; }
+    .demobar .pk .sh { display: inline; }
   }
   .band { display: grid; grid-template-columns: 1fr 1.6fr 1fr; gap: 8px; margin-top: 72px; height: 520px; }
   .band figure { margin: 0; position: relative; overflow: hidden; background: var(--surface-2); }
@@ -1570,7 +1595,7 @@ function partnerPortal(sub) {
 
 /* ============ Bilah demo dan bilah integrasi ============ */
 function demobar(pkg) {
-  const names = { a: "A · Marketing", b: "B · Operasional", c: "C · Terintegrasi" };
+  const names = { a: '<span class="lg">A · Marketing</span><span class="sh">A · Web</span>', b: '<span class="lg">B · Operasional</span><span class="sh">B · Sistem</span>', c: '<span class="lg">C · Terintegrasi</span><span class="sh">C · Lengkap</span>' };
   return `<div class="demobar"><div class="in">
     <span class="dar"><img src="../assets/dar-mascot-128.png" alt="" width="24" height="24"><span>Dar Dev</span></span><span class="tag">DEMO · DATA SIMULASI</span>
     <nav class="pk" aria-label="Pilih paket demo">${["a", "b", "c"].map(k => `<a class="${pkg === k ? "on" : ""}" href="#/${k}">${names[k]}</a>`).join("")}</nav>
