@@ -164,7 +164,9 @@
   .steps p { margin-top: 8px; color: var(--muted); font-size: 15px; }
 
   /* Investasi */
-  .inv { margin-top: 28px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px; align-items: start; }
+  .inv { margin-top: 28px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-areas: "ch calc" "rest calc"; grid-template-rows: auto 1fr; column-gap: 40px; align-items: start; }
+  .inv .choose { grid-area: ch; } .inv .rest { grid-area: rest; } .inv .calc { grid-area: calc; }
+  .swipe, .mshot, .mx .sh { display: none; }
   .choose { display: grid; }
   .choose label { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--line); cursor: pointer; }
   .choose input { width: 18px; height: 18px; accent-color: var(--dot); }
@@ -235,6 +237,7 @@
     .steps { grid-template-columns: 1fr 1fr; }
     .steps li:nth-child(3) { padding-left: 0; border-left: 0; }
     .inv, .end { grid-template-columns: minmax(0, 1fr); }
+    .inv { grid-template-areas: "ch" "calc" "rest"; grid-template-rows: auto; row-gap: 28px; }
     .calc { position: static; transform: none; }
   }
   @media (max-width: 600px) {
@@ -250,19 +253,93 @@
     .hero h1 .ind { padding-left: .3em; }
     .hero h1 .dash { display: none; }
     .intro { margin-top: 28px; }
-    .badge { left: auto; right: -4px; top: auto; bottom: -10px; width: 80px; height: 80px; transform: none; }
+    .badge { left: auto; right: 0; top: auto; bottom: -16px; width: 64px; height: 64px; transform: none; }
     .facts { font-size: 15px; }
-    .rows { gap: 26px; padding: 4px 2px 10px; }
+    .intro p { font-size: 18px; }
+    .add { margin-top: 18px; font-size: 13px; }
+    .facts { margin-top: 28px; }
+    .sec { margin-top: 56px; }
+    .sec-k { padding-bottom: 10px; }
+    .cap { font-size: 11.5px; letter-spacing: .12em; }
+    .lead { margin-top: 14px; font-size: 15.5px; }
+
+    /* Kartu paket: digeser ke samping */
+    .rows { display: flex; gap: 14px; max-width: none; margin: 14px -20px 0; padding: 20px 20px 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 20px; scrollbar-width: none; }
+    .rows::-webkit-scrollbar { display: none; }
+    .row { flex: 0 0 84%; scroll-snap-align: start; }
     .row:hover { transform: rotate(var(--rot, 0deg)); }
-    .tix { padding: 20px 18px 24px; }
-    .tear { margin: 6px -18px 2px; }
-    .frame { height: 600px; }
+    .tix { padding: 14px 16px 20px; gap: 8px; }
+    .tix .shot { margin: 0 -4px 4px; aspect-ratio: 16 / 8; }
+    .row h3 { font-size: 22px; }
+    .row .lay { font-size: 13.5px; line-height: 1.4; }
+    .row ul { gap: 3px; font-size: 13px; }
+    .row li::before { font-size: 17px; }
+    .try { font-size: 19px; }
+    .tear { margin: 4px -16px 0; }
+    .val { font-size: 21px; }
+    .pick { right: -4px; top: -14px; font-size: 18px; padding: 6px 10px 4px; }
+    .swipe { display: block; margin-top: 2px; text-align: right; font-family: var(--hand); font-size: 19px; color: var(--dot); }
+    .fine { margin-top: 10px; font-size: 13.5px; }
+
+    /* Isi tiap pilihan */
+    .tabs { margin-top: 16px; gap: 16px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+    .tabs button { font-size: 12px; letter-spacing: .08em; white-space: nowrap; padding-bottom: 6px; }
+    .detail { margin-top: 18px; gap: 20px; }
+    .detail h4 { margin-bottom: 8px; font-size: 11px; }
+    .detail ul, .detail ol { gap: 5px; font-size: 14px; }
+    .mods span { font-size: 12.5px; padding: 3px 9px; }
+
+    /* Demo: gambar + tombol layar penuh */
+    .demo .bar { padding: 12px 14px; gap: 8px 14px; }
+    .demo .seg { gap: 14px; }
+    .demo .sim, .demo .bar a, .frame { display: none; }
+    .mshot { display: block; position: relative; }
+    .mshot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: left top; }
+    .mshot span { position: absolute; left: 12px; right: 12px; bottom: 12px; padding: 12px 14px; background: var(--ink); color: var(--bg); font-size: 13px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; text-align: center; border-radius: 3px; }
     .trylist { grid-template-columns: minmax(0, 1fr); }
+    .trylist li { padding: 11px 14px; font-size: 13.5px; }
     .trylist li + li { border-left: 0; }
-    .steps { grid-template-columns: minmax(0, 1fr); }
-    .steps li, .steps li + li { padding: 22px 0; border-left: 0; }
-    .scope, .disc ul { grid-template-columns: minmax(0, 1fr); }
-    .demo .bar a { margin-left: 0; }
+
+    /* Tabel banding dipadatkan */
+    .mx { margin-top: 6px; overflow: visible; }
+    .mx table { min-width: 0; table-layout: fixed; }
+    .mx th, .mx td { padding: 9px 2px; font-size: 13.5px; line-height: 1.3; }
+    .mx th:first-child, .mx td:first-child { width: auto; padding-right: 8px; }
+    .mx th:not(:first-child), .mx td:not(:first-child) { width: 46px; }
+    .mx .lg { display: none; } .mx .sh { display: inline; font-size: 13px; }
+    .mx tr.cat td { padding-top: 16px; font-size: 11px; }
+    .mx .p { font-size: 10.5px; line-height: 1.15; }
+    .mx tfoot td { font-size: 13px; line-height: 1.15; padding-top: 12px; }
+    .mx tfoot td:first-child { font-size: 15px; }
+
+    /* Cara kerja 2x2 */
+    .steps { grid-template-columns: 1fr 1fr; }
+    .steps li, .steps li + li { padding: 14px 10px 14px 0; border-left: 0; }
+    .steps li:nth-child(even) { padding-left: 12px; border-left: 1px solid var(--line); }
+    .steps b { margin-top: 4px; font-size: 17px; }
+    .steps p { margin-top: 4px; font-size: 13px; line-height: 1.4; }
+
+    /* Hitung biaya */
+    .inv { margin-top: 10px; row-gap: 22px; }
+    .choose label { padding: 12px 0; gap: 12px; }
+    .choose b, .choose .p { font-size: 17px; }
+    .choose small { font-size: 12.5px; }
+    .calc .tix { padding: 18px 18px 22px; }
+    .calc .rw { padding: 8px 0; font-size: 14px; }
+    .calc .big b { font-size: 24px; }
+    .calc .hand { font-size: 18px; }
+    .scope { margin-top: 0; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .scope h4, .disc h4 { font-size: 11px; margin-bottom: 8px; }
+    .scope ul, .disc ul { gap: 5px; font-size: 13px; line-height: 1.35; }
+    .scope li, .disc li { grid-template-columns: 14px 1fr; gap: 4px; }
+    .disc { margin-top: 22px; }
+    .disc ul { grid-template-columns: 1fr 1fr; column-gap: 16px; }
+
+    /* Penutup */
+    .end { margin-top: 64px; gap: 18px; }
+    .end p { font-size: 15px; }
+    .end .links { margin-top: -6px; }
+    .foot { margin-top: 44px; font-size: 12.5px; }
   }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
 </style>
@@ -298,6 +375,7 @@
   <section class="sec" id="pilihan" aria-labelledby="k1">
     <div class="sec-k"><span class="cap" id="k1">01 / Pilihannya</span><span class="cap">harga indikatif</span></div>
     <div class="rows" id="rows"></div>
+    <p class="swipe" aria-hidden="true">geser buat lihat pilihan lain →</p>
     <p class="fine">Ambil pilihan C lebih hemat <b data-save></b> dibanding ambil A dan B terpisah. Harga dicek ulang setelah ngobrol detail kebutuhan.</p>
   </section>
 
@@ -312,6 +390,7 @@
     <p class="lead">Demonya jalan di browser pakai data contoh. <b>Belum nyambung ke server</b>, jadi nggak ada pembayaran atau pesan WhatsApp sungguhan.</p>
     <div class="demo">
       <div class="bar"><div class="seg" role="tablist" aria-label="Pilih demo"><button data-demo="a">Demo A</button><button data-demo="b">Demo B</button><button data-demo="c" class="on">Demo C</button></div><span class="sim">cuma simulasi ya</span><a id="fullBtn" href="demo/#/c" target="_blank" rel="noopener">Buka layar penuh ↗</a></div>
+      <a class="mshot" id="mShot" href="demo/#/c" target="_blank" rel="noopener"><img src="assets/shot-c.png" alt="Tangkapan layar demo C" width="1280" height="800" loading="lazy"><span>Buka demo C di layar penuh ↗</span></a>
       <div class="frame"><div class="sk" aria-hidden="true">lagi dibuka...</div><iframe id="demoFrame" title="Demo AbdanPro" src="demo/#/c" loading="lazy"></iframe></div>
       <ul class="trylist" id="tryList"></ul>
     </div>
@@ -320,7 +399,7 @@
   <section class="sec" id="banding" aria-labelledby="k4">
     <div class="sec-k"><span class="cap" id="k4">04 / Bandingin</span><span class="cap">apa dapat apa</span></div>
     <div class="mx"><table>
-      <thead><tr><th>Fitur</th><th>A · Website</th><th>B · Sistem kerja</th><th class="rc">C · Dua-duanya</th></tr></thead>
+      <thead><tr><th>Fitur</th><th><span class="lg">A · Website</span><span class="sh">A</span></th><th><span class="lg">B · Sistem kerja</span><span class="sh">B</span></th><th class="rc"><span class="lg">C · Dua-duanya</span><span class="sh">C</span></th></tr></thead>
       <tbody id="mxBody"></tbody>
       <tfoot><tr><td>Investasi</td><td data-price="A"></td><td data-price="B"></td><td class="rc" data-price="C"></td></tr></tfoot>
     </table></div>
@@ -339,12 +418,12 @@
   <section class="sec" id="investasi" aria-labelledby="k6">
     <div class="sec-k"><span class="cap" id="k6">06 / Hitung biayanya</span><span class="cap">DP bisa diatur</span></div>
     <div class="inv">
-      <div>
         <div class="choose" role="radiogroup" aria-label="Pilih paket">
           <label><input type="radio" name="pkg" value="A"><span><b>A · Website pemasaran</b><small data-weeks="A"></small></span><span class="p" data-price="A"></span></label>
           <label><input type="radio" name="pkg" value="B"><span><b>B · Sistem kerja</b><small data-weeks="B"></small></span><span class="p" data-price="B"></span></label>
           <label><input type="radio" name="pkg" value="C" checked><span><b>C · Dua-duanya</b><small data-weeks="C"></small></span><span class="p" data-price="C"></span></label>
         </div>
+      <div class="rest">
         <div class="scope">
           <div class="in"><h4>Sudah termasuk</h4><ul><li>Desain dan pembuatan sesuai paket</li><li>Pemasangan sampai bisa dipakai</li><li>Pelatihan tim lewat video call</li><li>Dua kali revisi desain</li><li>Garansi bug 30 hari</li></ul></div>
           <div class="out"><h4>Dihitung terpisah</h4><ul><li>Domain dan hosting berbayar</li><li>WhatsApp API dan payment gateway</li><li>GPS real-time dan layanan berbayar lain</li><li>Fitur di luar daftar</li><li>Perawatan bulanan opsional, Rp 500rb sampai Rp 1,5 juta</li></ul></div>
@@ -441,7 +520,11 @@
   frame.addEventListener("load", () => document.querySelector(".frame .sk").style.display = "none");
   function showDemo(k) {
     document.querySelectorAll("[data-demo]").forEach(b => b.classList.toggle("on", b.dataset.demo === k));
-    frame.src = "demo/#/" + k; document.getElementById("fullBtn").href = "demo/#/" + k;
+    if (!matchMedia("(max-width: 600px)").matches) frame.src = "demo/#/" + k;
+    document.getElementById("fullBtn").href = "demo/#/" + k;
+    const ms = document.getElementById("mShot"); ms.href = "demo/#/" + k;
+    ms.querySelector("img").src = "assets/shot-" + k + ".png"; ms.querySelector("img").alt = "Tangkapan layar demo " + k.toUpperCase();
+    ms.querySelector("span").textContent = "Buka demo " + k.toUpperCase() + " di layar penuh ↗";
     document.getElementById("tryList").innerHTML = TRY[k].map(x => "<li>" + x + "</li>").join("");
   }
   document.querySelectorAll("[data-demo]").forEach(b => b.addEventListener("click", () => showDemo(b.dataset.demo)));
