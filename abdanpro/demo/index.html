@@ -891,6 +891,218 @@
     .jb-st { grid-column: 2; justify-self: start; padding: 4px 10px; font-size: 11.5px; }
   }
 
+  /* ===== Dashboard: gaya bersih (abu terang, panel putih, tombol hitam) ===== */
+  body:has(.app), body:has(.driver-pg) {
+    --bg: #F3F2EF; --surface: #FFFFFF; --surface-2: #F3F2EF; --line: #E8E6E1; --line-2: #DCD9D2;
+    --brand: #2F54C8; --brand-d: #161616; --brand-l: #EEF1FB;
+    --ink: #161616; --ink-2: #6B6A66; --faint: #9C9A94;
+    --r: 10px; --rc: 14px; --rm: 18px;
+    --shadow: 0 12px 32px -18px rgba(0, 0, 0, .22);
+    background: var(--bg);
+  }
+  .app { background: var(--bg); }
+  .app .sb { background: var(--bg); border-right: 0; padding: 18px 14px; }
+  .app .sb .logo { color: var(--ink); padding: 6px 8px 18px; }
+  .app .sb .logo small { color: var(--ink-2); }
+  .app .sb .grp { font: 500 12.5px var(--sans); letter-spacing: 0; text-transform: none; color: var(--ink-2); padding: 16px 10px 6px; }
+  .app .sb .grp::after { content: " ⌄"; font-size: 11px; }
+  .app .sb a.it { height: 36px; border-radius: 10px; color: #3F3E3B; border: 1px solid transparent; }
+  .app .sb a.it svg { color: #55534F; }
+  .app .sb a.it:hover { background: rgba(0, 0, 0, .04); color: var(--ink); }
+  .app .sb a.it.on { background: #fff; color: var(--ink); border-color: var(--line); box-shadow: 0 1px 2px rgba(0, 0, 0, .06); }
+  .app .sb a.it.on svg { color: var(--ink); }
+  .app .sb a.it.on::after { display: none; }
+  .app .sb a.it .n { background: #E5484D; color: #fff; border-radius: 6px; padding: 0 6px; }
+  .app .sb a.it .pv { color: var(--faint); border-color: var(--line); }
+  .app .sb .me { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 10px; box-shadow: 0 1px 2px rgba(0, 0, 0, .04); }
+  .app .sb .me b { color: var(--ink); }
+  .app .sb .me small, .app .sb .collapse { color: var(--ink-2); }
+  .app .sb .collapse:hover { background: rgba(0, 0, 0, .04); color: var(--ink); }
+  .app .sb .av, .app .profile .av { background: #161616; color: #fff; }
+  .app .main { min-width: 0; padding-right: 12px; }
+  .app .topbar { background: var(--bg); border-bottom: 0; padding: 0 8px 0 16px; }
+  .app .crumb { color: var(--ink-2); font: 500 13.5px var(--sans); }
+  .app .search { background: #fff; border-color: var(--line); border-radius: 10px; }
+  .app .icbtn { background: #fff; border-color: var(--line); border-radius: 10px; color: var(--ink); }
+  .app .content { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 30px 32px 40px; margin: 0 0 12px; max-width: none; box-shadow: 0 1px 2px rgba(0, 0, 0, .03); }
+  .app .btn, .driver-pg .btn { border-radius: 10px; }
+  .app .btn:not(.ghost):not(.danger):not(.text):not(.ok):not(.gold) { background: #161616; }
+  .app .btn:not(.ghost):not(.danger):not(.text):not(.ok):not(.gold):hover:not(:disabled) { background: #333; }
+  .app .btn.ghost { background: #fff; box-shadow: inset 0 0 0 1px var(--line-2); }
+  .app .seg { background: var(--surface-2); border-radius: 12px; padding: 4px; }
+  .app .seg button { border-radius: 9px; }
+  .app .seg button.on { background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .1); }
+  .app .card, .app .tbl, .app .stat, .app .cal, .app .fleet { border-radius: 14px; box-shadow: none; border-color: var(--line); }
+  .app .stat::after { display: none; }
+  .app .stat b { color: var(--ink); }
+  .app .tbl tbody tr:hover { background: #FAFAF8; }
+  .app .cal .hrs, .app .cal .corner { background: #FAFAF8; }
+  .app .cal .ev { background: #EEF1FB; border-color: #D5DCF3; }
+  .app .pill { border-radius: 6px; font-weight: 500; }
+  .app .cap { background: var(--surface-2); color: var(--ink-2); }
+  .app .cap::before { background: var(--ink); }
+  .app .ph h1 { font-size: 26px; }
+  .app .tabs button.on { border-color: var(--ink); }
+  .drawer { border-radius: 18px 0 0 18px; }
+  .driver-pg { background: var(--bg); }
+
+  /* Overview */
+  .ov-hi { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+  .ov-hi h1 { font-size: 26px; font-weight: 600; letter-spacing: -.02em; }
+  .ov-hi p { margin-top: 6px; color: var(--ink-2); font-size: 14.5px; }
+  .ov-banner { margin-top: 22px; display: flex; align-items: center; gap: 12px; padding: 7px 7px 7px 8px; background: var(--surface-2); border-radius: 12px; }
+  .ov-banner .ico { flex: none; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 9px; background: linear-gradient(135deg, #F7A33B, #E5484D 70%, #C2368A); color: #fff; }
+  .ov-banner .ico .i { width: 17px; height: 17px; }
+  .ov-banner p { flex: 1; min-width: 0; font-size: 13.5px; color: var(--ink-2); }
+  .ov-banner p b { color: var(--ink); font-weight: 600; }
+  .ov-banner .btn { flex: none; }
+  .ov-stats { margin-top: 16px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .ovs { display: grid; padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: #fff; transition: border-color .2s, box-shadow .2s; }
+  .ovs:hover { border-color: var(--line-2); box-shadow: 0 10px 24px -18px rgba(0, 0, 0, .3); }
+  .ovs .top { display: flex; justify-content: space-between; align-items: center; }
+  .ovs .ico { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 9px; background: #161616; color: #fff; }
+  .ovs .ico .i { width: 18px; height: 18px; }
+  .ovs .go { font-size: 13px; color: var(--ink-2); }
+  .ovs b { margin-top: 18px; font-size: 24px; font-weight: 600; letter-spacing: -.02em; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .ovs .lb { font-size: 13.5px; color: var(--ink-2); }
+  .ovs small { margin-top: 2px; font-size: 12px; color: var(--faint); }
+  .ov-bar { margin-top: 26px; padding-bottom: 16px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .ov-views { display: inline-flex; gap: 2px; padding: 4px; background: var(--surface-2); border-radius: 12px; }
+  .ov-views button, .ov-views a { display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 12px; border-radius: 9px; font-size: 13.5px; font-weight: 500; color: var(--ink-2); white-space: nowrap; }
+  .ov-views .i { width: 16px; height: 16px; }
+  .ov-views button:hover, .ov-views a:hover { color: var(--ink); }
+  .ov-views .on { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(0, 0, 0, .1); }
+  .ov-view { margin-top: 16px; }
+
+  /* Kanban */
+  .kb { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; align-items: start; }
+  .kb-col header { display: flex; align-items: center; justify-content: space-between; }
+  .kb-st { display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 6px 0 10px; border-radius: 999px; font-size: 13px; font-weight: 500; color: var(--ink); background: var(--surface-2); border: 1px solid var(--line); }
+  .kb-st i { width: 9px; height: 9px; border-radius: 50%; border: 2px solid currentColor; color: #8A8883; }
+  .kb-st em { font-style: normal; font-size: 11.5px; font-weight: 600; min-width: 22px; height: 20px; display: grid; place-items: center; padding: 0 6px; border-radius: 999px; background: #fff; color: var(--ink); }
+  .kb-st.k-red { background: #FDECEC; border-color: #F6CFCF; } .kb-st.k-red i { color: #D93636; }
+  .kb-st.k-blue { background: #EEF1FD; border-color: #D6DDF8; } .kb-st.k-blue i { color: #4C5FD5; }
+  .kb-st.k-amber { background: #FFF4DB; border-color: #F4E0B0; } .kb-st.k-amber i { color: #C28414; background: #C28414; }
+  .kb-st.k-green { background: #E5F6EA; border-color: #C8EBD2; } .kb-st.k-green i { color: #2F855A; background: #2F855A; }
+  .kb-list { margin-top: 12px; display: grid; gap: 12px; }
+  .kb-card { display: grid; gap: 6px; width: 100%; padding: 14px; text-align: left; background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 1px 2px rgba(0, 0, 0, .04); transition: box-shadow .2s, transform .2s, border-color .2s; }
+  .kb-card:hover { transform: translateY(-2px) rotate(-.4deg); border-color: var(--line-2); box-shadow: 0 16px 30px -18px rgba(0, 0, 0, .35); }
+  .kb-top { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+  .kb-id { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; color: var(--ink-2); }
+  .kb-id .i, .kb-tag .i { width: 13px; height: 13px; }
+  .kb-tag { display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border-radius: 5px; font-size: 11.5px; font-weight: 500; }
+  .kb-tag.t-bad { background: #FDECEC; color: #C93030; } .kb-tag.t-mid { background: #F1ECFD; color: #6E4BD8; } .kb-tag.t-ok { background: #E5F6EA; color: #2F855A; }
+  .kb-card > b { font-size: 14.5px; font-weight: 600; color: var(--ink); line-height: 1.3; }
+  .kb-card > small { font-size: 12.5px; color: var(--ink-2); }
+  .kb-due { justify-self: start; display: inline-flex; align-items: center; gap: 5px; margin-top: 4px; padding: 3px 8px; border: 1px solid var(--line); border-radius: 7px; font-size: 12px; color: var(--ink-2); }
+  .kb-due .i { width: 13px; height: 13px; }
+  .kb-due strong { color: var(--ink); font-weight: 600; }
+  .kb-foot { margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--line); display: flex; align-items: center; gap: 8px; }
+  .kb-av { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 11px; font-weight: 600; box-shadow: 0 0 0 2px #fff; }
+  .kb-av.none { background: #fff; color: var(--faint); border: 1px dashed var(--line-2); box-shadow: none; }
+  .kb-who { min-width: 0; display: grid; font-size: 12px; font-weight: 500; color: var(--ink); line-height: 1.25; }
+  .kb-who em { font-style: normal; font-weight: 400; color: var(--ink-2); font-size: 11.5px; }
+  .kb-price { margin-left: auto; padding-left: 10px; border-left: 1px solid var(--line); font-size: 12.5px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+  .kb-empty { padding: 18px; text-align: center; font-size: 12.5px; color: var(--faint); border: 1px dashed var(--line-2); border-radius: 14px; }
+  .kb-add { display: flex; align-items: center; justify-content: center; gap: 6px; height: 38px; border: 1px solid var(--line); border-radius: 10px; background: #fff; font-size: 13px; font-weight: 500; color: var(--ink); }
+  .kb-add:hover { background: #FAFAF8; }
+  .kb-add .i { width: 15px; height: 15px; }
+
+  @media (max-width: 1180px) { .ov-stats { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 960px) {
+    .app .main { padding-right: 0; }
+    .app .content { border-radius: 16px 16px 0 0; margin: 0; padding: 22px 18px 40px; }
+    .kb { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 18px; margin: 0 -18px; padding: 0 18px 8px; scrollbar-width: none; }
+    .kb::-webkit-scrollbar { display: none; }
+    .kb-col { flex: 0 0 min(300px, 82%); scroll-snap-align: start; }
+  }
+  @media (max-width: 640px) {
+    .app .content { padding: 18px 16px 32px; }
+    .ov-hi h1 { font-size: 22px; }
+    .ov-hi p { font-size: 13.5px; }
+    .ov-banner { flex-wrap: wrap; }
+    .ov-banner p { flex-basis: calc(100% - 44px); font-size: 13px; }
+    .ov-banner .btn { margin-left: 44px; }
+    .ov-stats { gap: 10px; }
+    .ovs { padding: 13px; }
+    .ovs .go { font-size: 0; } .ovs .go::after { content: "›"; font-size: 18px; }
+    .ovs b { margin-top: 12px; font-size: 20px; }
+    .ovs small { display: none; }
+    .ov-views { overflow-x: auto; max-width: 100%; scrollbar-width: none; }
+    .ov-bar .btn { width: 100%; }
+    .kb { margin: 0 -16px; padding: 0 16px 8px; scroll-padding: 0 16px; }
+  }
+
+  /* Aksen biru: kalem dan profesional */
+  body:has(.app) .drawer .btn:not(.ghost):not(.danger):not(.text):not(.ok):not(.gold), body:has(.app) .modal .btn:not(.ghost):not(.danger):not(.text):not(.ok):not(.gold) { background: #1F3A8A; }
+  body:has(.app), body:has(.driver-pg) { --blue: #1F3A8A; --blue-d: #172C6B; --blue-l: #F2F5FB; --blue-m: #D9E0EF; --bg: #F5F5F3; --line: #EAE8E4; }
+  .app .btn:not(.ghost):not(.danger):not(.text):not(.ok):not(.gold), .driver-pg .btn:not(.ghost):not(.danger):not(.text):not(.ok):not(.gold) { background: var(--blue); box-shadow: none; font-weight: 500; }
+  .app .btn:not(.ghost):not(.danger):not(.text):not(.ok):not(.gold):hover:not(:disabled) { background: var(--blue-d); }
+  .app .btn.ghost { color: var(--ink); }
+  .app .sb a.it { font-size: 13.5px; }
+  .app .sb a.it.on { color: var(--blue); border-color: var(--line); font-weight: 500; }
+  .app .sb a.it.on svg { color: var(--blue); }
+  .app .sb a.it .n { background: var(--blue); }
+  .app .sb .av, .app .profile .av { background: var(--blue); }
+  .app .seg button.on, .ov-views .on { color: var(--ink); }
+  .ov-views .on .i { color: var(--blue); }
+  .app .content { box-shadow: 0 1px 0 rgba(0, 0, 0, .02); }
+
+  .ov-hi h1 { font-size: 24px; font-weight: 600; letter-spacing: -.025em; }
+  .ov-hi p { font-size: 14px; }
+  .ov-banner { background: #fff; border: 1px solid var(--line); border-left: 3px solid var(--blue); border-radius: 10px; padding: 9px 9px 9px 14px; }
+  .ov-banner .ico { width: auto; height: auto; background: none; color: var(--blue); }
+  .ov-banner .ico .i { width: 18px; height: 18px; }
+  .ov-banner p { color: var(--ink-2); }
+  .ov-banner .btn.ghost { color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-2); }
+
+  .ovs { padding: 18px 18px 16px; border-radius: 12px; }
+  .ovs:hover { border-color: var(--blue-m); box-shadow: none; }
+  .ovs .top { align-items: flex-start; }
+  .ovs .ico { width: 32px; height: 32px; border-radius: 8px; background: var(--blue-l); color: var(--blue); box-shadow: inset 0 0 0 1px var(--blue-m); }
+  .ovs .ico .i { width: 16px; height: 16px; }
+  .ovs .go { color: var(--faint); font-weight: 400; font-size: 12.5px; transition: color .2s; }
+  .ovs:hover .go { color: var(--blue); }
+  .ovs b { margin-top: 20px; font-size: 26px; font-weight: 500; letter-spacing: -.03em; }
+  .ovs .lb { margin-top: 2px; font-size: 13px; font-weight: 500; color: var(--ink); }
+  .ovs small { color: var(--ink-2); }
+
+  .ov-bar { margin-top: 30px; }
+  .ov-views { background: transparent; padding: 0; gap: 4px; }
+  .ov-views button, .ov-views a { height: 32px; border-radius: 8px; padding: 0 11px; }
+  .ov-views .on { background: var(--blue-l); box-shadow: inset 0 0 0 1px var(--blue-m); color: var(--blue); }
+
+  .kb { gap: 16px; }
+  .kb-col { background: #FAFAF8; border: 1px solid var(--line); border-radius: 14px; padding: 10px; }
+  .kb-st { height: auto; padding: 4px 4px 4px 6px; background: none !important; border: 0 !important; font-size: 13px; font-weight: 600; }
+  .kb-st i { width: 8px; height: 8px; border: 0; background: currentColor; }
+  .kb-st.k-red i { color: #B45309; background: #B45309; }
+  .kb-st.k-blue i { color: var(--blue); background: var(--blue); }
+  .kb-st.k-amber i { color: #3B82C4; background: #3B82C4; }
+  .kb-st.k-green i { color: #3F7D5A; background: #3F7D5A; }
+  .kb-st em { background: #fff; border: 1px solid var(--line); color: var(--ink-2); font-weight: 500; }
+  .kb-list { margin-top: 8px; gap: 8px; }
+  .kb-card { padding: 13px 14px; border-radius: 10px; box-shadow: 0 1px 2px rgba(16, 24, 40, .04); }
+  .kb-card:hover { transform: translateY(-1px); border-color: var(--blue-m); box-shadow: 0 8px 20px -14px rgba(16, 24, 40, .35); }
+  .kb-id { font-size: 12px; font-weight: 500; letter-spacing: .02em; color: var(--faint); font-variant-numeric: tabular-nums; }
+  .kb-id .i { display: none; }
+  .kb-tag { margin-left: auto; padding: 1px 7px; border-radius: 999px; font-size: 11px; background: none !important; box-shadow: inset 0 0 0 1px currentColor; }
+  .kb-tag .i { display: none; }
+  .kb-tag.t-bad { color: #B42318; } .kb-tag.t-mid { color: #B54708; } .kb-tag.t-ok { color: #3F7D5A; }
+  .kb-card > b { font-size: 14px; }
+  .kb-due { margin-top: 2px; padding: 0; border: 0; font-size: 12px; }
+  .kb-due .i { color: var(--faint); }
+  .kb-foot { margin-top: 6px; }
+  .kb-av { width: 22px; height: 22px; font-size: 10.5px; background: var(--blue) !important; }
+  .kb-av.none { background: #fff !important; }
+  .kb-price { border-left: 0; font-variant-numeric: tabular-nums; }
+  .kb-empty { background: #fff; }
+  .kb-add { height: 34px; border: 1px dashed var(--line-2); background: transparent; color: var(--ink-2); font-weight: 500; }
+  .kb-add:hover { background: #fff; color: var(--blue); border-color: var(--blue-m); }
+  .app .tabs button.on { border-color: var(--blue); color: var(--ink); }
+  @media (max-width: 960px) { .kb-col { flex-basis: min(300px, 84%); } }
+  @media (max-width: 640px) { .ovs b { font-size: 22px; } .ovs .go { font-size: 0; } .ov-views { overflow-x: auto; } .ov-banner .btn { margin-left: 30px; } }
+
   /* ===== Website: editorial elegan ===== */
   .ed { --e-bg: #F6F2EA; --e-paper: #FFFDF8; --e-soft: #EDE5D6; --e-ink: #1C2030; --e-mute: #6E6B64; --e-line: #DDD5C6; --e-acc: #2948B0; --e-navy: #16204A; --e-gold: #C9A24B; --e-serif: "DM Sans", "Helvetica Neue", Arial, sans-serif; --e-sans: "DM Sans", "Helvetica Neue", Arial, sans-serif;
     background: var(--e-bg); color: var(--e-ink); font-family: var(--e-sans); -webkit-font-smoothing: antialiased; }
@@ -1667,6 +1879,33 @@ function trendChart() {
   });
   return `<div class="chart"><svg viewBox="0 0 ${X0 + step * 7 + 4} 196" role="img" aria-label="Nilai booking dan kas diterima per hari">${g}</svg></div>`;
 }
+const icLink = I('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>');
+const icFlag = I('<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>');
+const icChat = I('<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/>');
+const KBCOL = [
+  ["Menunggu", ["Menunggu"], "k-red"],
+  ["Terjadwal", ["Dikonfirmasi", "Ditugaskan"], "k-blue"],
+  ["Di jalan", ["Berlangsung"], "k-amber"],
+  ["Selesai", ["Selesai"], "k-green"]
+];
+const AVC = { D1: "#E07A5F", D2: "#3D5A80", D3: "#81B29A" };
+function kbCard(b) {
+  const p = payStatus(b), d = b.drv ? Dr(b.drv) : null, v = b.veh ? V(b.veh) : null;
+  const tagCls = p[0] === "Lunas" ? "t-ok" : p[0] === "Belum bayar" ? "t-bad" : "t-mid";
+  return `<button class="kb-card" data-open="${b.id}" aria-label="Detail ${b.id}">
+    <span class="kb-top"><span class="kb-id">${icLink}${b.id}</span><span class="kb-tag ${tagCls}">${icFlag}${p[0]}</span></span>
+    <b>${R(b.route).t}</b><small>${esc(b.cust)} · ${b.pax} org · ${b.src}</small>
+    <span class="kb-due">${ic.cal}Jemput: <strong>${dateLabel(b.date).replace(/^\w+, /, "")}, ${b.time}</strong></span>
+    <span class="kb-foot">${d ? `<span class="kb-av" style="background:${AVC[d.id] || "#6B7280"}">${d.n[0]}</span><span class="kb-who">${d.n}<em>${v ? v.plate : T(b.type).t}</em></span>` : `<span class="kb-av none">?</span><span class="kb-who">Belum ada driver<em>${T(b.type).t}</em></span>`}<span class="kb-price">${sar(b.price)}</span></span>
+  </button>`;
+}
+function kanban(L) {
+  return `<div class="kb">${KBCOL.map((c, ci) => {
+    const items = L.filter(b => c[1].includes(b.status)).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+    return `<section class="kb-col"><header><span class="kb-st ${c[2]}"><i></i>${c[0]}<em>${items.length}</em></span></header>
+      <div class="kb-list">${items.map(kbCard).join("") || '<p class="kb-empty">Belum ada booking</p>'}${ci === 0 ? `<button class="kb-add" data-act="newBooking">${ic.plus} Booking baru</button>` : ""}</div></section>`;
+  }).join("")}</div>`;
+}
 M[""] = (base) => {
   const L = DB.bookings.filter(inRange), t = totals(L);
   const active = L.filter(b => ["Ditugaskan", "Berlangsung"].includes(b.status)).length;
@@ -1680,26 +1919,32 @@ M[""] = (base) => {
   DB.maint.forEach(m => alerts.push(["r", V(m.veh).plate + " maintenance " + dateLabel(m.date) + ", " + m.start + " sampai " + m.end, ""]));
   DB.bookings.filter(b => b.status === "Selesai" && remain(b) > 0).forEach(b => alerts.push(["r", b.id + " selesai, piutang " + sar(remain(b)), b.id]));
   const rangeLbl = { today: "Hari ini", "7d": "7 hari", all: "Semua" };
-  return `<div class="ph"><div><p class="cap">Operasional · العمليات</p><h1 style="margin-top:12px">Papan jemput hari ini</h1><p>Selasa, 15 Desember 2026 · waktu Asia/Riyadh · data simulasi</p></div>
-    <div class="row-flex"><div class="seg" role="group" aria-label="Rentang ringkasan">${Object.entries(rangeLbl).map(r => `<button class="${UI.range === r[0] ? "on" : ""}" data-range="${r[0]}">${r[1]}</button>`).join("")}</div><button class="btn" data-act="newBooking">${ic.plus} Buat booking</button></div></div>
-    <div class="split-65" style="margin-bottom:16px">
-      ${depBoard(today, { click: true, title: "Jemput hari ini", sub: today.length + " perjalanan · klik baris untuk detail, bayar, dan penugasan", ar: "مواعيد اليوم" })}
-      <div class="grid">
-        <div class="grid g2" style="gap:12px">
-          <div class="stat"><small>Total booking</small><b>${t.count}</b><em>${L.filter(b => b.status === "Menunggu").length} menunggu</em></div>
-          <div class="stat"><small>Trip aktif</small><b>${active}</b><em>siap jemput atau di jalan</em></div>
-          <div class="stat"><small>Nilai booking</small><b>${sar(t.value)}</b><em>kas <b>${sar(t.cash)}</b></em></div>
-          <div class="stat"><small>Armada tersedia</small><b>${avail}/${DB.vehicles.length}</b><em>${DB.maint.filter(m => m.date === DEMO_DATE).length} maintenance</em></div>
-        </div>
-        <div class="card"><div class="card-h"><h3>Perlu tindakan</h3><span class="sub">${alerts.length} item</span></div>${alerts.slice(0, 4).map(a => `<${a[2] ? 'button data-open="' + a[2] + '"' : "div"} class="alert"><i class="${a[0]}"></i><span>${esc(a[1])}</span></${a[2] ? "button" : "div"}>`).join("") || '<p class="sub">Tidak ada yang perlu ditindaklanjuti.</p>'}</div>
-      </div>
-    </div>
-    <div class="split-65">
+  const who = base.includes("owner") ? "Owner" : "Admin";
+  const view = UI.ovView || "kanban";
+  const first = alerts.find(a => a[2]) || alerts[0];
+  const stats = [
+    ["reservasi", ic.list, t.count, "Total booking", L.filter(b => b.status === "Menunggu").length + " menunggu konfirmasi"],
+    ["dispatch", ic.route, active, "Trip aktif", "siap jemput atau di jalan"],
+    ["transaksi", ic.card, sar(t.value), "Nilai booking", "kas masuk " + sar(t.cash)],
+    ["armada", ic.car, avail + "/" + DB.vehicles.length, "Armada tersedia", DB.maint.filter(m => m.date === DEMO_DATE).length + " maintenance hari ini"]
+  ];
+  return `<div class="ov-hi"><div><h1>Assalamu'alaikum, ${who}</h1><p>Pantau jemputan, armada, dan pembayaran dari satu layar. Selasa, 15 Desember 2026 · waktu Saudi · data simulasi</p></div>
+    <div class="row-flex"><div class="seg" role="group" aria-label="Rentang ringkasan">${Object.entries(rangeLbl).map(r => `<button class="${UI.range === r[0] ? "on" : ""}" data-range="${r[0]}">${r[1]}</button>`).join("")}</div></div></div>
+    ${first ? `<div class="ov-banner"><span class="ico">${ic.bell}</span><p><b>${alerts.length} hal perlu tindakan.</b> ${esc(first[1])}${alerts.length > 1 ? ", dan lainnya." : "."}</p>${first[2] ? `<button class="btn ghost sm" data-open="${first[2]}">Lihat detail</button>` : ""}</div>` : ""}
+    <div class="ov-stats">${stats.map(s => `<a class="ovs" href="${base}/${s[0]}"><span class="top"><span class="ico">${s[1]}</span><span class="go">Lihat detail ›</span></span><b>${s[2]}</b><span class="lb">${s[3]}</span><small>${s[4]}</small></a>`).join("")}</div>
+    <div class="ov-bar"><div class="ov-views" role="tablist" aria-label="Tampilan">
+      <button class="${view === "kanban" ? "on" : ""}" data-ov="kanban">${I('<rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="10" rx="1"/><rect x="17" y="4" width="4" height="13" rx="1"/>')}Kanban</button>
+      <button class="${view === "board" ? "on" : ""}" data-ov="board">${icPlane}Papan jemput</button>
+      <a href="${base}/kalender">${ic.cal}Kalender</a>
+      <a href="${base}/reservasi">${ic.list}Tabel</a></div>
+      <button class="btn" data-act="newBooking">${ic.plus} Buat booking</button></div>
+    <div class="ov-view">${view === "board" ? depBoard(today, { click: true, title: "Jemput hari ini", sub: today.length + " perjalanan · klik baris untuk detail, bayar, dan penugasan", ar: "مواعيد اليوم" }) : kanban(L)}</div>
+    <div class="split-65" style="margin-top:28px">
       <div class="card"><div class="card-h"><h3>Nilai booking dan kas diterima</h3><div class="legend"><span><i style="background:#C9D3EE"></i>Nilai booking</span><span><i style="background:#2948B0"></i>Kas diterima</span></div></div>${trendChart()}<p class="sub" style="margin-top:6px">Per tanggal perjalanan, 15 sampai 21 Desember. Nilai booking belum tentu sudah dibayar.</p></div>
       <div class="card"><div class="card-h"><h3>Status booking</h3><span class="sub">${rangeLbl[UI.range]}</span></div>
         <div class="stbar" aria-hidden="true">${counts.map(c => c[1] ? `<i style="width:${c[1] / tot * 100}%;background:${ST_FILL[c[0]]}"></i>` : "").join("")}</div>
-        <div class="stlist">${counts.map(c => `<div>${st(c[0])}<b style="font-family:var(--mono)">${c[1]}</b></div>`).join("")}</div>
-        <p class="cap" style="margin:18px 0 6px">Armada hari ini</p><div class="avl">${DB.vehicles.map(v => { const s = vehStatus(v, DEMO_DATE); return `<div><span><b style="font-family:var(--mono)">${v.plate}</b><span class="sub">${T(v.type).t}</span></span><span class="pill ${VST[s]}">${s}</span></div>`; }).join("")}</div></div>
+        <div class="stlist">${counts.map(c => `<div>${st(c[0])}<b>${c[1]}</b></div>`).join("")}</div>
+        <p class="sub" style="margin:18px 0 8px;font-weight:600;color:var(--ink)">Armada hari ini</p><div class="avl">${DB.vehicles.map(v => { const s = vehStatus(v, DEMO_DATE); return `<div><span><b>${v.plate}</b><span class="sub">${T(v.type).t}</span></span><span class="pill ${VST[s]}">${s}</span></div>`; }).join("")}</div></div>
     </div>`;
 };
 
@@ -2011,7 +2256,7 @@ window.addEventListener("hashchange", () => {
 function rerender() { save(); render(); }
 function setFocus(id) { if (parse().pkg === "c") DB.focus = id; }
 document.addEventListener("click", e => {
-  const el = e.target.closest("[data-act],[data-scroll],[data-svc],[data-cap],[data-pick],[data-open],[data-dtab],[data-fin],[data-cal],[data-calday],[data-start],[data-finishask],[data-delmaint],[data-type],[data-route],[data-range],[data-rst],[data-page],[data-fv]");
+  const el = e.target.closest("[data-act],[data-scroll],[data-svc],[data-cap],[data-pick],[data-open],[data-dtab],[data-fin],[data-cal],[data-calday],[data-start],[data-finishask],[data-delmaint],[data-type],[data-route],[data-range],[data-rst],[data-page],[data-fv],[data-ov]");
   if (!el) return;
   const d = el.dataset, { pkg } = parse();
   if (d.scroll) { if (UI.mnav) { UI.mnav = false; render(); } const t = document.getElementById(d.scroll); if (t) t.scrollIntoView({ behavior: "smooth" }); return; }
@@ -2023,6 +2268,7 @@ document.addEventListener("click", e => {
   if (d.open) { e.preventDefault(); UI.drawer = d.open; UI.dtab = d.tab || "overview"; UI.assignV = UI.assignD = ""; return render(); }
   if (d.dtab) { UI.dtab = d.dtab; return render(); }
   if (d.fin) { UI.finTab = d.fin; return render(); }
+  if (d.ov) { UI.ovView = d.ov; return render(); }
   if (d.range) { UI.range = d.range; return render(); }
   if (d.rst) { UI.resSt = d.rst; UI.page = 1; return render(); }
   if (d.page) { UI.page = Math.max(1, +d.page); return render(); }
