@@ -110,6 +110,16 @@
   .toast { position: fixed; z-index: 9; left: 50%; bottom: 18px; transform: translate(-50%, 16px); width: max-content; max-width: 92vw; background: var(--ink); color: var(--bg); padding: 12px 18px; border-radius: 12px; font-weight: 500; opacity: 0; pointer-events: none; transition: .2s; }
   .toast.on { opacity: 1; transform: translate(-50%, 0); }
   .toast.bad { background: var(--red); color: #fff; }
+  .info { margin-top: 10px; font-size: 12.5px; color: var(--muted); }
+  .info b { color: var(--ink); }
+  .btns { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+  .btns button { padding: 6px 13px; font-size: 13px; }
+  .qty { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; }
+  .qty button { width: 30px; height: 30px; padding: 0; border-radius: 8px; box-shadow: 0 2px 0 var(--ink); }
+  .miss { color: var(--red); font-weight: 700; }
+  .warn { border-color: var(--red); background: #fbdccf; }
+  .item.lost { border-color: var(--red); }
+  label.f input[type=number] { display: block; width: 100%; margin-top: 5px; padding: 11px 12px; border: 2px solid var(--ink); border-radius: 11px; background: #fff; }
   @media (max-width: 760px) {
     .two { grid-template-columns: minmax(0, 1fr); gap: 12px; }
     .two > .side { position: static; order: -1; }
@@ -130,17 +140,23 @@
   const CAP = 23;
   const CAT = { "Reguler": [180000, "var(--reg)"], "Volume besar": [230000, "var(--vol)"], "Elektronik": [320000, "var(--ele)"], "Skincare": [250000, "var(--skin)"] };
   const STAGE = ["Menerima titipan", "Koper ditutup", "Berangkat dari Jakarta", "Mendarat di Kairo", "Lewat bea cukai", "Siap diambil di dropzone Kairo"];
+  const QTY = { "JK-101": 3, "JK-102": 4, "JK-104": 6, "JK-106": 5, "JK-107": 4 };
+  const MAXQ = 5, BATAS = "22 Des";
+  const booked = () => S.items.reduce((a, x) => a + (x.kg || x.est || 0), 0);
+  const room = () => Math.max(0, CAP * 3 - booked());
+  const many = () => S.items.filter(x => x.qty > MAXQ);
+  const warnQty = () => many().length ? `<div class="alert warn">Cek barang sejenis: ${many().map(x => `${x.what.replace(/ \d+ botol/, "")} ${x.qty} buah (${x.who})`).join(", ")}. Lebih dari ${MAXQ} bisa dianggap barang dagangan di bea cukai.</div>` : "";
   const seed = () => ({ stage: 0, items: [
     { id: "JK-101", who: "Aisyah", what: "Sambal dan bumbu", kg: 4.5, cat: "Reguler", koper: 1, photo: 1 },
     { id: "JK-102", who: "Fauzan", what: "Kitab dan alat tulis", kg: 8, cat: "Reguler", koper: 1, photo: 1 },
     { id: "JK-103", who: "Hanif", what: "Rice cooker", kg: 4, cat: "Volume besar", koper: 1, photo: 1 },
-    { id: "JK-104", who: "Salma", what: "Skincare 6 botol", kg: 2.5, cat: "Skincare", koper: 2, photo: 1 },
+    { id: "JK-104", who: "Salma", what: "Serum wajah", kg: 2.5, cat: "Skincare", koper: 2, photo: 1 },
     { id: "JK-105", who: "Rizky", what: "Laptop", kg: 2, cat: "Elektronik", koper: 2, photo: 1 },
     { id: "JK-106", who: "Nabila", what: "Baju dari orang tua", kg: 11, cat: "Reguler", koper: 2, photo: 1 },
     { id: "JK-107", who: "Ilham", what: "Abon dan kering tempe", kg: 5, cat: "Reguler", koper: 0, photo: 1 },
     { id: "JK-108", who: "Zahra", what: "Jaket musim dingin", kg: 3, cat: "Volume besar", koper: 0, photo: 0 },
-    { id: "JK-109", who: "Aisyah", what: "Obat-obatan pribadi", kg: 0, cat: "Reguler", koper: 0, photo: 0 }
-  ], done: {} });
+    { id: "JK-109", who: "Aisyah", what: "Obat-obatan pribadi", kg: 0, est: 2, cat: "Reguler", koper: 0, photo: 0, resi: "CONTOH-88120" }
+  ].map(x => ({ qty: QTY[x.id] || 1, ...x })), done: {}, unpack: {}, rak: {}, ingat: {} });
   let S = seed(), mine = "JK-101", role = "";
   const rp = n => "Rp " + Math.round(n).toLocaleString("id-ID");
   const num = n => n.toLocaleString("id-ID", { maximumFractionDigits: 1 });
@@ -149,6 +165,7 @@
   const load = k => inBag(k).reduce((a, x) => a + x.kg, 0);
   const packed = () => [1, 2, 3].reduce((a, k) => a + load(k), 0);
   const $ = s => document.querySelector(s);
+  const clean = t => t.replace(/[<>&"]/g, "");
   function toast(m, bad) { const t = $("#toast"); t.textContent = m; t.className = "toast on" + (bad ? " bad" : ""); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("on"), 2800); }
 
   const icon = d => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
@@ -175,39 +192,58 @@
 
   const av = x => `<span class="av" style="--c:${CAT[x.cat][1]}">${x.who[0]}</span>`;
   const timeline = () => `<div class="card"><h2>Perjalanan</h2><p class="sub">Jakarta ke Kairo, contoh jadwal</p><ul class="tl">${STAGE.map((s, i) => `<li class="${i <= S.stage ? "on" : ""}">${s}</li>`).join("")}</ul></div>`;
-  const bags = () => `<div class="card"><div class="total"><h2>Muatan koper</h2><b>${num(packed())} / ${CAP * 3} kg</b></div><p class="sub">Batas contoh ${CAP} kg per koper</p><div class="bags">${[1, 2, 3].map(k => `<div class="bag ${CAP - load(k) < 3 ? "full" : ""}"><div class="hand"></div><div class="box">${inBag(k).map(x => `<i style="height:${x.kg / CAP * 100}%;background:${CAT[x.cat][1]}" title="${x.who}: ${x.what}"></i>`).join("")}</div><b>Koper ${k}</b><small>sisa ${num(CAP - load(k))} kg</small></div>`).join("")}</div><div class="legend">${Object.entries(CAT).map(([n, c]) => `<span style="--c:${c[1]}">${n}</span>`).join("")}</div></div>`;
+  const bags = () => `<div class="card"><div class="total"><h2>Muatan koper</h2><b>${num(packed())} / ${CAP * 3} kg</b></div><p class="sub">Batas contoh ${CAP} kg per koper · dipesan ${num(booked())} kg, sisa kuota <b>${num(room())} kg</b></p><div class="bags">${[1, 2, 3].map(k => `<div class="bag ${CAP - load(k) < 3 ? "full" : ""}"><div class="hand"></div><div class="box">${inBag(k).map(x => `<i style="height:${x.kg / CAP * 100}%;background:${CAT[x.cat][1]}" title="${x.who}: ${x.what}"></i>`).join("")}</div><b>Koper ${k}</b><small>sisa ${num(CAP - load(k))} kg</small></div>`).join("")}</div><div class="legend">${Object.entries(CAT).map(([n, c]) => `<span style="--c:${c[1]}">${n}</span>`).join("")}</div></div>`;
 
   const itemCard = x => {
-    let act;
-    if (!x.kg) act = `<span class="lab">Belum sampai di dropzone</span><button data-recv="${x.id}">Terima paket</button>`;
-    else if (!x.photo) act = `<span class="lab">Buka dan periksa dulu</span><button data-photo="${x.id}">Foto isi</button>`;
-    else act = `<span class="lab">${x.koper ? rp(price(x)) : "Masukkan ke koper"}</span><span class="pick" role="group" aria-label="Koper untuk ${x.id}">${[1, 2, 3].map(k => `<button class="${x.koper === k ? "on" : ""}" aria-pressed="${x.koper === k}" data-put="${x.id}" data-k="${k}" ${S.stage ? "disabled" : ""}>${k}</button>`).join("")}</span>`;
-    return `<div class="item ${x.koper ? "" : "wait"}"><div class="who">${av(x)}<div><b>${x.what}</b><small>${x.who} · ${x.id}</small></div><div class="kg"><b>${x.kg ? num(x.kg) + " kg" : "?"}</b><br><span class="tag" style="--c:${CAT[x.cat][1]}">${x.cat}</span></div></div><div class="act">${act}</div></div>`;
+    let act, extra = "";
+    if (!x.kg) {
+      extra = `<p class="info">Resi: <b>${x.resi || "belum diisi"}</b> · batas kirim <b>${BATAS}</b>${S.ingat[x.id] ? " · sudah diingatkan" : ""}</p>`;
+      act = `<span class="lab">Belum sampai</span><span class="btns"><button data-ingat="${x.id}">Ingatkan WA</button><button data-recv="${x.id}">Terima paket</button></span>`;
+    } else {
+      extra = `<div class="act"><span class="lab">Jumlah barang</span><span class="qty"><button data-qty="${x.id}" data-d="-1" aria-label="Kurangi jumlah ${x.id}" ${S.stage ? "disabled" : ""}>−</button><span class="${x.qty > MAXQ ? "miss" : ""}">${x.qty}</span><button data-qty="${x.id}" data-d="1" aria-label="Tambah jumlah ${x.id}" ${S.stage ? "disabled" : ""}>+</button></span></div>`;
+      if (!x.photo) act = `<span class="lab">Buka dan periksa dulu</span><button data-photo="${x.id}">Foto isi</button>`;
+      else act = `<span class="lab">${x.koper ? rp(price(x)) : "Masukkan ke koper"}</span><span class="pick" role="group" aria-label="Koper untuk ${x.id}">${[1, 2, 3].map(k => `<button class="${x.koper === k ? "on" : ""}" aria-pressed="${x.koper === k}" data-put="${x.id}" data-k="${k}" ${S.stage ? "disabled" : ""}>${k}</button>`).join("")}</span>`;
+    }
+    const w = x.kg || x.est;
+    return `<div class="item ${x.koper ? "" : "wait"}"><div class="who">${av(x)}<div><b>${x.what}</b><small>${x.who} · ${x.id}</small></div><div class="kg"><b>${x.kg ? "" : "± "}${num(w)} kg</b><br><span class="tag" style="--c:${CAT[x.cat][1]}">${x.cat}</span></div></div>${extra}<div class="act">${act}</div></div>`;
   };
 
   const VIEW = {
-    pesan: () => `<div class="two"><div><form class="card" id="order"><h2>Titip bareng kami</h2><p class="sub">Bayar saat barang diterima</p>
+    pesan: () => `<div class="two"><div><form class="card" id="order"><h2>Titip bareng kami</h2><p class="sub">Bayar saat barang diterima · sisa kuota <b>${num(room())} kg</b></p>${room() < 1 ? '<div class="alert warn">Kuota jadwal ini sudah penuh. Pesanan dibuka lagi di jadwal berikutnya.</div>' : ""}
       <label class="f">Nama<input type="text" id="oN" required value="Dina"></label>
       <label class="f">Rute<select><option>Jakarta → Kairo</option><option>Kairo → Jakarta</option></select></label>
-      <label class="f">Perkiraan berat: <b id="oKv">5 kg</b><input id="oK" type="range" min="1" max="${CAP}" step="0.5" value="5"></label>
+      <label class="f">Barang yang dititip<input type="text" id="oB" required value="Kerudung"></label><label class="f">Jumlah<input type="number" id="oQ" min="1" value="2"></label><label class="f">Nomor resi kurir (kalau sudah ada)<input type="text" id="oR" placeholder="boleh menyusul"></label>
+      <label class="f">Perkiraan berat: <b id="oKv">5 kg</b><input id="oK" type="range" min="1" max="${Math.max(1, Math.min(CAP, Math.floor(room())))}" step="0.5" value="${Math.min(5, Math.max(1, Math.floor(room())))}"></label>
       <span class="mut" style="font-size:12.5px">Jenis barang</span><div class="cats">${Object.entries(CAT).map(([n, c], i) => `<label style="--c:${c[1]}"><input type="radio" name="cat" value="${n}" ${i ? "" : "checked"}><span>${n}<small>${rp(c[0])} / kg</small></span></label>`).join("")}</div>
-      <div class="row"><span>Perkiraan biaya</span><b class="price" id="oP"></b></div><p class="mut" style="margin-top:8px;font-size:13px">Angka pasti setelah ditimbang di dropzone.</p><button class="pri wide">Kirim pesanan</button></form></div>
+      <div class="row"><span>Perkiraan biaya</span><b class="price" id="oP"></b></div><p class="mut" style="margin-top:8px;font-size:13px">Angka pasti setelah ditimbang di dropzone.</p><button class="pri wide" ${room() < 1 ? "disabled" : ""}>${room() < 1 ? "Kuota penuh" : "Kirim pesanan"}</button></form></div>
       <div class="side after"><div class="ticket"><div class="th"><span>ALAMAT DROPZONE JAKARTA</span><span>CONTOH</span></div><div class="tb"><p><b>Dropzone Jastip</b><br>Jl. Contoh No. 1, Jakarta Timur</p><div class="cut"></div><p class="mut">Tulis di paket:</p><p><b>NAMA / KODE / JADWAL</b></p><button class="wide" data-copy>Salin alamat</button></div></div></div></div>`,
-    info: () => `<div class="two"><div>${timeline()}</div><div class="side"><div class="card"><h2>Kuota jadwal ini</h2><p class="price">${num(CAP * 3 - packed())} kg</p><p class="mut">masih tersisa dari ${CAP * 3} kg</p></div></div></div>`,
-    berangkat: () => `<div class="two"><div>${S.items.map(itemCard).join("")}</div><div class="side">${bags()}<div class="card total"><span>Perkiraan tagihan jadwal ini</span><b>${rp(S.items.reduce((a, x) => a + price(x), 0))}</b></div></div></div>`,
+    info: () => `<div class="two"><div>${timeline()}</div><div class="side"><div class="card"><h2>Kuota jadwal ini</h2><p class="price">${num(room())} kg</p><p class="mut">masih tersisa dari ${CAP * 3} kg</p></div></div></div>`,
+    berangkat: () => `${warnQty()}<div class="two"><div>${S.items.map(itemCard).join("")}</div><div class="side">${bags()}<div class="card total"><span>Perkiraan tagihan jadwal ini</span><b>${rp(S.items.reduce((a, x) => a + price(x), 0))}</b></div></div></div>`,
     traveler: () => {
       const left = S.items.filter(x => !x.koper), end = S.stage >= STAGE.length - 1;
-      return `${S.stage === 0 && left.length ? `<div class="alert">${left.length} barang belum masuk koper (${left.map(x => x.id).join(", ")}). Cek dulu sebelum koper ditutup.</div>` : ""}<div class="two"><div>${[1, 2, 3].map(k => `<div class="card"><div class="total"><h2>Koper ${k}</h2><b>${num(load(k))} kg</b></div>${inBag(k).map(x => `<div class="row"><span>${x.what}<br><small class="mut">${x.who}</small></span><span class="mut">${num(x.kg)} kg</span></div>`).join("") || '<p class="mut">Kosong</p>'}</div>`).join("")}</div><div class="side">${timeline()}<button class="pri wide" style="margin:0" data-next ${end ? "disabled" : ""}>${end ? "Sudah sampai dropzone" : "Tandai: " + STAGE[S.stage + 1]}</button></div></div>`;
+      return `${S.stage === 0 && left.length ? `<div class="alert">${left.length} barang belum masuk koper (${left.map(x => x.id).join(", ")}). Cek dulu sebelum koper ditutup.</div>` : ""}${S.stage === 0 ? warnQty() : ""}<div class="two"><div>${[1, 2, 3].map(k => `<div class="card"><div class="total"><h2>Koper ${k}</h2><b>${num(load(k))} kg</b></div>${inBag(k).map(x => `<div class="row"><span>${x.what}<br><small class="mut">${x.who}</small></span><span class="mut">${x.qty} buah · ${num(x.kg)} kg</span></div>`).join("") || '<p class="mut">Kosong</p>'}</div>`).join("")}</div><div class="side">${timeline()}<button class="pri wide" style="margin:0" data-next ${end ? "disabled" : ""}>${end ? "Sudah sampai dropzone" : "Tandai: " + STAGE[S.stage + 1]}</button></div></div>`;
     },
     tujuan: () => {
       const list = S.items.filter(x => x.koper), ready = S.stage >= STAGE.length - 1, n = Object.keys(S.done).length;
-      return `${ready ? "" : `<div class="alert">Koper belum sampai. Tombol serahkan aktif setelah traveler menandai "${STAGE[STAGE.length - 1]}".</div>`}<div class="two"><div>${list.map(x => `<div class="item"><div class="who">${av(x)}<div><b>${x.who}</b><small>${x.what} · Koper ${x.koper}</small></div><div class="kg"><b>${num(x.kg)} kg</b></div></div><div class="act"><b>${rp(price(x))}</b>${S.done[x.id] ? '<span class="lunas">LUNAS</span>' : `<button data-done="${x.id}" ${ready ? "" : "disabled"}>Serahkan</button>`}</div></div>`).join("")}</div><div class="side"><div class="card"><h2>Serah terima</h2><p class="price">${n} / ${list.length}</p><p class="mut">sudah diambil</p><div class="row"><span>Uang diterima</span><b>${rp(list.filter(x => S.done[x.id]).reduce((a, x) => a + price(x), 0))}</b></div><div class="row"><span>Belum dibayar</span><b>${rp(list.filter(x => !S.done[x.id]).reduce((a, x) => a + price(x), 0))}</b></div></div></div></div>`;
+      const checked = list.filter(x => S.unpack[x.id]).length, lost = list.filter(x => S.unpack[x.id] === "miss");
+      const sum = f => rp(list.filter(f).reduce((a, x) => a + price(x), 0));
+      const card = x => {
+        const u = S.unpack[x.id];
+        let act;
+        if (S.done[x.id]) act = `<b>${rp(price(x))}</b><span class="lunas">LUNAS</span>`;
+        else if (!u) act = `<span class="lab">Keluar dari Koper ${x.koper}?</span><span class="btns"><button data-unpack="${x.id}" data-v="miss" ${ready ? "" : "disabled"}>Nggak ada</button><button data-unpack="${x.id}" data-v="ok" ${ready ? "" : "disabled"}>Ada</button></span>`;
+        else if (u === "miss") act = `<span class="miss">Belum ketemu, dicari</span><span class="btns"><button data-unpack="${x.id}" data-v="ok">Ketemu</button></span>`;
+        else if (!S.rak[x.id]) act = `<span class="lab">Taruh di rak</span><span class="pick">${["A", "B", "C"].map(r => `<button data-rak="${x.id}" data-v="${r}" aria-label="Rak ${r}">${r}</button>`).join("")}</span>`;
+        else act = `<span><b>${rp(price(x))}</b><br><small class="mut">Rak ${S.rak[x.id]}</small></span><button data-done="${x.id}">Serahkan</button>`;
+        return `<div class="item ${u === "miss" ? "lost" : ""}"><div class="who">${av(x)}<div><b>${x.who}</b><small>${x.what} · ${x.qty} buah · Koper ${x.koper}</small></div><div class="kg"><b>${num(x.kg)} kg</b></div></div><div class="act">${act}</div></div>`;
+      };
+      return `${ready ? "" : `<div class="alert">Koper belum sampai. Cek bongkar aktif setelah traveler menandai "${STAGE[STAGE.length - 1]}".</div>`}${lost.length ? `<div class="alert warn">${lost.length} barang belum ketemu: ${lost.map(x => x.id + " (Koper " + x.koper + ")").join(", ")}.</div>` : ""}<div class="two"><div>${list.map(card).join("")}</div><div class="side"><div class="card"><h2>Bongkar dan serah terima</h2><p class="price">${checked} / ${list.length}</p><p class="mut">sudah dicek keluar koper</p><div class="row"><span>Sudah diserahkan</span><b>${n} barang</b></div><div class="row"><span>Uang diterima</span><b>${sum(x => S.done[x.id])}</b></div><div class="row"><span>Belum dibayar</span><b>${sum(x => !S.done[x.id])}</b></div></div></div></div>`;
     },
     cek: () => {
       const x = S.items.find(i => i.id === mine) || S.items[0];
-      const pos = S.done[x.id] ? "Sudah diterima" : x.koper ? "Di koper " + x.koper : x.kg ? "Di dropzone" : "Ditunggu";
+      const pos = S.done[x.id] ? "Sudah diterima" : S.unpack[x.id] === "miss" ? "Sedang dicari" : S.rak[x.id] ? "Di rak " + S.rak[x.id] : x.koper ? "Di koper " + x.koper : x.kg ? "Di dropzone" : "Ditunggu";
       return `<div class="two"><div><div class="ticket"><div class="th"><span>TITIPAN KAMU</span><span>JKT → CAI</span></div><div class="tb"><select class="big" id="mine" aria-label="Kode titipan">${S.items.map(i => `<option value="${i.id}" ${i.id === x.id ? "selected" : ""}>${i.id} · ${i.who}</option>`).join("")}</select>
-        <div class="cut"></div><div class="who">${av(x)}<div><b>${x.what}</b><small>${x.who}</small></div><div class="kg"><b>${x.kg ? num(x.kg) + " kg" : "?"}</b></div></div><div class="cut"></div>
+        <div class="cut"></div><div class="who">${av(x)}<div><b>${x.what}</b><small>${x.who}</small></div><div class="kg"><b>${x.kg ? num(x.kg) + " kg" : "± " + num(x.est) + " kg"}</b></div></div><div class="cut"></div>
         <div class="total"><div><p class="mut">Posisi</p><p class="code">${pos}</p></div></div><div class="row"><span>Tagihan</span><b>${x.kg ? rp(price(x)) : "menyusul"}</b></div><div class="bars" aria-hidden="true"></div></div></div></div>
         <div class="side after">${x.koper ? timeline() : '<div class="card"><h2>Perjalanan</h2><p class="mut">Muncul setelah barang masuk koper.</p></div>'}</div></div>`;
     }
@@ -232,7 +268,11 @@
     const d = b.dataset, item = id => S.items.find(x => x.id === id);
     if (d.role) role = d.role;
     else if (b.id === "reset") { S = seed(); toast("Demo diulang dari awal"); }
-    else if (d.recv) { item(d.recv).kg = 1.5; toast(d.recv + " diterima, 1,5 kg"); }
+    else if (d.recv) { const x = item(d.recv); x.kg = x.est; toast(d.recv + " diterima, ditimbang " + num(x.kg) + " kg"); }
+    else if (d.ingat) { S.ingat[d.ingat] = 1; toast("Pesan pengingat ke " + item(d.ingat).who + " disiapkan di WA (simulasi)"); }
+    else if (d.qty) { const x = item(d.qty); x.qty = Math.max(1, x.qty + +d.d); }
+    else if (d.unpack) { S.unpack[d.unpack] = d.v; }
+    else if (d.rak) { S.rak[d.rak] = d.v; }
     else if (d.photo) { item(d.photo).photo = 1; toast("Foto isi " + d.photo + " tersimpan (simulasi)"); }
     else if (d.put) {
       // tekan nomor yang sama sekali lagi untuk mengeluarkan barang
@@ -249,7 +289,16 @@
   });
   document.addEventListener("change", e => { if (e.target.id === "mine") { mine = e.target.value; render(); } else if (e.target.name === "cat") est(); });
   document.addEventListener("input", e => { if (e.target.id === "oK") est(); });
-  document.addEventListener("submit", e => { e.preventDefault(); toast("Pesanan " + $("#oN").value + " terkirim ke tim (simulasi)"); });
+  document.addEventListener("submit", e => {
+    e.preventDefault();
+    const kg = +$("#oK").value;
+    if (kg > room()) return toast("Sisa kuota tinggal " + num(room()) + " kg", true);
+    const id = "JK-" + (101 + S.items.length), who = clean($("#oN").value).trim() || "Customer";
+    S.items.push({ id, who, what: clean($("#oB").value).trim() || "Titipan", kg: 0, est: kg, qty: Math.max(1, +$("#oQ").value || 1), cat: $("[name=cat]:checked").value, koper: 0, photo: 0, resi: clean($("#oR").value).trim() });
+    mine = id;
+    render();
+    toast("Pesanan " + id + " tercatat. Sisa kuota " + num(room()) + " kg");
+  });
   addEventListener("hashchange", () => { role = ""; render(); });
   render();
 </script>

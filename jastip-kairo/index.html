@@ -435,7 +435,7 @@
 
   <section class="sec" aria-labelledby="k2">
     <div class="sec-k"><span class="cap" id="k2">02 / Kendala di lapangan</span><span class="cap">dari brief kalian</span></div>
-    <div class="route"><div class="stop s1"><h3>Jakarta<small>sebelum berangkat</small></h3><ul><li><b>Paket salah alamat</b><p>Alamat dan format tulisan di paket tinggal disalin.</p><span class="who">pilihan A, C</span></li><li><b>Paket telat sampai</b><p>Yang belum datang kelihatan di daftar, bisa diingatkan.</p><span class="who">pilihan B, C</span></li><li><b>Koper kelebihan muatan</b><p>Sisa kg kelihatan, yang nggak muat ditolak.</p><span class="who">pilihan B, C</span></li><li><b>Barang ketinggalan</b><p>Yang belum masuk koper diingatkan sebelum ditutup.</p><span class="who">pilihan B, C</span></li></ul></div><div class="stop s2"><h3>Di udara<small>dan bea cukai</small></h3><ul><li><b>Denda barang komersil</b><p>Pemeriksaan acak nggak bisa dicegah sistem. Daftar isi per koper bantu tim cek muatan dan menjelaskannya.</p><span class="who">pilihan B, C</span></li></ul></div><div class="stop s3"><h3>Kairo<small>serah terima</small></h3><ul><li><b>Kabar penerbangan nggak jelas</b><p>Traveler tekan satu tombol, semua customer lihat.</p><span class="who">pilihan A, C</span></li><li><b>Barang terselip di gudang</b><p>Yang belum diambil tetap ada di daftar periksa.</p><span class="who">pilihan B, C</span></li></ul></div></div>
+    <div class="route"><div class="stop s1"><h3>Jakarta<small>sebelum berangkat</small></h3><ul><li><b>Paket salah alamat</b><p>Alamat dan format tulisan di paket tinggal disalin.</p><span class="who">pilihan A, C</span></li><li><b>Paket telat sampai</b><p>Resi dan batas kirim tercatat. Yang belum datang tinggal ditekan "Ingatkan WA".</p><span class="who">pilihan B, C</span></li><li><b>Koper kelebihan muatan</b><p>Kuota berkurang tiap pesanan dan tertutup kalau penuh, jadi nggak terlanjur menerima barang.</p><span class="who">pilihan A, B, C</span></li><li><b>Barang ketinggalan</b><p>Yang belum masuk koper diingatkan sebelum ditutup.</p><span class="who">pilihan B, C</span></li></ul></div><div class="stop s2"><h3>Di udara<small>dan bea cukai</small></h3><ul><li><b>Denda barang komersil</b><p>Pemeriksaan acak nggak bisa dicegah sistem. Jumlah barang dicatat, yang sejenis kebanyakan ditandai sebelum berangkat.</p><span class="who">pilihan B, C</span></li></ul></div><div class="stop s3"><h3>Kairo<small>serah terima</small></h3><ul><li><b>Kabar penerbangan nggak jelas</b><p>Traveler tekan satu tombol, semua customer lihat.</p><span class="who">pilihan A, C</span></li><li><b>Barang terselip di gudang</b><p>Tiap barang dicentang saat keluar koper dan dicatat raknya.</p><span class="who">pilihan B, C</span></li></ul></div></div>
   </section>
 
   <section class="sec" id="fitur" aria-labelledby="k3">
@@ -520,8 +520,8 @@
 <script>
   /* Harga di satu tempat */
   const PKG = {
-    A: { name: "Halaman customer", short: "Customer", price: 3000000, weeks: 2, rot: "-1.2deg", c: "var(--c-a)", shot: "art-a.svg", desc: "Customer pesan kuota, lihat alamat dropzone, dan pantau status penerbangan tanpa harus nanya satu-satu.", pts: ["Pesan kuota dengan perkiraan biaya", "Pesanan masuk ke WhatsApp tim", "Alamat dropzone tinggal disalin", "Status penerbangan diperbarui tim"] },
-    B: { name: "Sistem tim", short: "Sistem tim", price: 5000000, weeks: 4, rot: "1deg", c: "var(--c-b)", shot: "art-b.svg", desc: "Dari paket diterima sampai diserahkan, tiga pelaksana mencatat di satu tempat yang sama.", pts: ["Timbang, kategori, dan foto per customer", "Muatan tiap koper dengan batas kg", "Daftar isi koper buat traveler", "Daftar periksa serah terima dan lunas"] },
+    A: { name: "Halaman customer", short: "Customer", price: 3000000, weeks: 2, rot: "-1.2deg", c: "var(--c-a)", shot: "art-a.svg", desc: "Customer pesan kuota, lihat alamat dropzone, dan pantau status penerbangan tanpa harus nanya satu-satu.", pts: ["Pesan kuota dengan perkiraan biaya", "Kuota berkurang dan tertutup kalau penuh", "Pesanan tercatat dan masuk ke WhatsApp tim", "Alamat dropzone tinggal disalin", "Status penerbangan diperbarui tim"] },
+    B: { name: "Sistem tim", short: "Sistem tim", price: 5000000, weeks: 4, rot: "1deg", c: "var(--c-b)", shot: "art-b.svg", desc: "Dari paket diterima sampai diserahkan, tiga pelaksana mencatat di satu tempat yang sama.", pts: ["Timbang, jumlah, dan foto per customer", "Resi kurir dan tombol ingatkan lewat WA", "Muatan koper dan kuota dengan batas kg", "Peringatan barang sejenis kebanyakan", "Cek bongkar, lokasi rak, dan lunas"] },
     C: { name: "Dua-duanya", short: "Dua-duanya", price: 7000000, weeks: 5, rot: "-.6deg", c: "var(--c-c)", shot: "art-c.svg", desc: "Halaman customer dan sistem tim nyambung. Tiap titipan bisa dicek pemiliknya pakai kode.", pts: ["Semua isi A dan B", "Pesanan masuk tanpa diketik ulang", "Customer cek barang, posisi, dan tagihan", "Satu data dari pesan sampai lunas"] }
   };
   const rp = n => "Rp " + n.toLocaleString("id-ID");
@@ -546,8 +546,8 @@
 
   /* Tabel banding */
   const MX = [
-    ["Customer", [["Pesan kuota dan perkiraan biaya", 1, 0, 1], ["Alamat dropzone dan cara tulis paket", 1, 0, 1], ["Status penerbangan", 1, 0, 1], ["Cek barang dan tagihan pakai kode", 0, 0, 1]]],
-    ["Tim", [["Terima paket, timbang, kategori, foto", 0, 1, 1], ["Muatan koper dan batas kg", 0, 1, 1], ["Daftar isi koper untuk traveler", 0, 1, 1], ["Serah terima di kota tujuan", 0, 1, 1]]],
+    ["Customer", [["Pesan kuota dan perkiraan biaya", 1, 0, 1], ["Alamat dropzone dan cara tulis paket", 1, 0, 1], ["Status penerbangan", 1, 0, 1], ["Kuota tertutup otomatis saat penuh", 1, 1, 1], ["Cek barang dan tagihan pakai kode", 0, 0, 1]]],
+    ["Tim", [["Terima paket, timbang, kategori, foto", 0, 1, 1], ["Muatan koper dan batas kg", 0, 1, 1], ["Resi kurir dan pengingat WA", 0, 1, 1], ["Jumlah barang dan peringatan barang sejenis", 0, 1, 1], ["Cek bongkar dan lokasi rak", 0, 1, 1], ["Daftar isi koper untuk traveler", 0, 1, 1], ["Serah terima di kota tujuan", 0, 1, 1]]],
     ["Uang dan rute", [["Tagihan per jenis barang dan status lunas", 0, 1, 1], ["Rekap per jadwal penerbangan", 0, 1, 1], ["Rute Jakarta ke Kairo dan sebaliknya", 1, 1, 1]]]
   ];
   const cell = (v, rc) => `<td class="${rc ? "rc " : ""}${v ? "y" : "n"}">${v ? '<span aria-label="Termasuk">✓</span>' : '<span aria-label="Tidak termasuk">·</span>'}</td>`;
@@ -555,8 +555,8 @@
 
   /* Isi tiap pilihan */
   const DETAIL = {
-    A: { prob: ["Customer nanya tarif, alamat, dan jadwal berulang kali", "Paket nyasar karena alamat diketik ulang dari chat", "Customer nggak tahu pesawatnya sudah sampai mana"], flow: ["Customer pilih rute, berat, dan jenis barang", "Perkiraan biaya muncul, pesanan dikirim", "Tim terima pesanan lewat WhatsApp", "Traveler memperbarui status, customer tinggal buka halaman"], mods: ["Beranda", "Tarif", "Pesan kuota", "Alamat dropzone", "Jadwal", "Status penerbangan", "Ubah isi"] },
-    B: { prob: ["Catatan barang tersebar di chat", "Susah tahu koper mana masih muat", "Barang bisa tertinggal atau terselip"], flow: ["Dropzone terima, timbang, buka, dan foto", "Barang dimasukkan ke koper, sisa kg terhitung", "Traveler bawa daftar isi dan perbarui status", "Dropzone tujuan pisahkan per pemilik", "Serah terima, terima bayaran, tandai lunas"], mods: ["Pesanan", "Barang", "Foto", "Koper", "Daftar muat", "Status", "Serah terima", "Tagihan", "Rekap", "Akun per peran"] },
+    A: { prob: ["Customer nanya tarif, alamat, dan jadwal berulang kali", "Paket nyasar karena alamat diketik ulang dari chat", "Customer nggak tahu pesawatnya sudah sampai mana"], flow: ["Customer isi barang, berat, dan resi kalau ada", "Perkiraan biaya muncul, kuota langsung berkurang", "Tim terima pesanan lewat WhatsApp", "Traveler memperbarui status, customer tinggal buka halaman"], mods: ["Beranda", "Tarif", "Pesan kuota", "Sisa kuota", "Alamat dropzone", "Jadwal", "Status penerbangan", "Ubah isi"] },
+    B: { prob: ["Catatan barang tersebar di chat", "Susah tahu koper mana masih muat", "Barang bisa tertinggal atau terselip"], flow: ["Dropzone ingatkan yang belum kirim, lalu timbang, hitung, dan foto", "Barang dimasukkan ke koper, sisa kg terhitung", "Traveler bawa daftar isi dan perbarui status", "Dropzone tujuan centang tiap barang dan catat raknya", "Serah terima, terima bayaran, tandai lunas"], mods: ["Pesanan", "Kuota", "Resi kurir", "Barang", "Jumlah", "Foto", "Koper", "Daftar muat", "Status", "Cek bongkar", "Lokasi rak", "Serah terima", "Tagihan", "Rekap", "Akun per peran"] },
     C: { prob: ["Pesanan dari halaman customer masih harus diketik ulang", "Customer nanya barangnya sudah diterima atau belum", "Tagihan akhir sering perlu dijelaskan satu-satu"], flow: ["Customer pesan dan dapat kode titipan", "Dropzone menimbang dan mencatat ke kode itu", "Barang terhubung ke koper tertentu", "Customer cek posisi dan tagihan sendiri", "Serah terima di tujuan, pembayaran dicatat"], mods: ["Semua modul A", "Semua modul B", "Cek titipan", "Satu database"] }
   };
   function showDetail(k) {
@@ -569,9 +569,9 @@
 
   /* Demo */
   const TRY = {
-    a: ["<b>Pesan kuota.</b> Ubah berat dan jenis barang, perkiraan biayanya ikut berubah.", "<b>Salin alamat</b> dropzone, lengkap dengan cara menulis di paket.", "<b>Info penerbangan.</b> Lihat status dan sisa kuota jadwal itu."],
-    b: ["<b>Isi koper.</b> Masukkan JK-107 ke Koper 1, lalu foto JK-108 dan coba masukkan juga. Sistem nolak karena lewat 23 kg.", "<b>Traveler.</b> Barang yang belum masuk koper diingatkan.", "<b>Serah terima.</b> Tandai sampai siap diambil, lalu serahkan barangnya."],
-    c: ["<b>Isi koper</b> di Dropzone berangkat. Coba lewatkan 23 kg, sistem nolak.", "<b>Ganti peran</b> ke Traveler dan tekan statusnya sampai siap diambil.", "<b>Customer cek titipan.</b> Pilih kode, posisi dan tagihannya kelihatan."]
+    a: ["<b>Pesan kuota.</b> Kirim pesanan, sisa kuota jadwal itu langsung berkurang.", "<b>Salin alamat</b> dropzone, lengkap dengan cara menulis di paket.", "<b>Info penerbangan.</b> Lihat status dan sisa kuota jadwal itu."],
+    b: ["<b>Isi koper.</b> Masukkan JK-107 ke Koper 1, lalu foto JK-108 dan coba masukkan juga. Sistem nolak karena lewat 23 kg.", "<b>Traveler.</b> Barang yang belum masuk koper diingatkan.", "<b>Bongkar di Kairo.</b> Tandai sampai siap diambil, centang barangnya, pilih rak, lalu serahkan."],
+    c: ["<b>Isi koper</b> di Dropzone berangkat. Coba lewatkan 23 kg, sistem nolak.", "<b>Ganti peran</b> ke Traveler dan tekan statusnya sampai siap diambil.", "<b>Bongkar di Kairo.</b> Coba tandai satu barang nggak ada, lalu lihat posisinya di Cek titipan."]
   };
   const tryList = k => document.getElementById("tryList").innerHTML = TRY[k].map(x => "<li>" + x + "</li>").join("");
   const frame = document.getElementById("demoFrame");
