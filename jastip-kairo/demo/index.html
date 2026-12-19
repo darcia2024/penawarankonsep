@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Demo jastip Jakarta-Kairo · Dar Dev</title>
+<link rel="icon" href="../assets/dar-mascot-128.png">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
+<style>
+  :root { --bg: #f3f0e9; --paper: #fbfaf6; --ink: #151515; --muted: #6e6a62; --line: #ddd8cc; --red: #e0603a; --blue: #2f5fa7; --green: #2c7a45; --note: #e6ee8f;
+    --reg: #e6ee8f; --vol: #cfe0f7; --ele: #fbdccf; --skin: #d6ecd9; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 14.5px/1.45 "Satoshi", "Helvetica Neue", Arial, sans-serif; -webkit-text-size-adjust: 100%; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, p, ul, ol { margin: 0; padding: 0; } ul, ol { list-style: none; }
+  button, input, select { font: inherit; color: inherit; }
+  button { cursor: pointer; border: 2px solid var(--ink); background: var(--paper); border-radius: 999px; padding: 8px 16px; font-weight: 700; box-shadow: 0 3px 0 var(--ink); transition: transform .12s, box-shadow .12s; }
+  button:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 0 0 var(--ink); }
+  button.pri { background: var(--red); color: #fff; }
+  button:disabled { opacity: .4; cursor: default; }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  svg { display: block; flex: none; }
+
+  /* Kepala: rute */
+  .top { background: var(--ink); color: var(--bg); padding: 12px 18px 14px; }
+  .top .r1 { display: flex; align-items: center; justify-content: space-between; gap: 12px; max-width: 1100px; margin: 0 auto; }
+  .top b { font-size: 15px; } .top small { display: block; opacity: .65; font-size: 11.5px; }
+  .top .rs { background: none; color: var(--bg); border: 1.5px solid rgba(255,255,255,.35); box-shadow: none; padding: 4px 12px; font-size: 12.5px; }
+  .route { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px; max-width: 1100px; margin: 12px auto 0; }
+  .route .c { font-size: 26px; font-weight: 700; letter-spacing: -.02em; line-height: 1; }
+  .route .c small { font-size: 11px; font-weight: 500; letter-spacing: 0; margin-top: 2px; } .route .c:last-child { text-align: right; }
+  .path { position: relative; height: 30px; }
+  .path::before { content: ""; position: absolute; left: 0; right: 0; top: 14px; border-top: 2px dashed rgba(255,255,255,.3); }
+  .path i { position: absolute; left: 0; top: 13px; height: 4px; border-radius: 4px; background: var(--red); transition: width .5s; }
+  .path span { position: absolute; top: 2px; width: 26px; height: 26px; border-radius: 50%; background: var(--red); display: grid; place-items: center; transform: translateX(-50%); transition: left .5s; }
+  .stg { text-align: center; font-size: 12.5px; margin-top: 4px; color: var(--note); }
+
+  .roles { display: flex; gap: 8px; justify-content: center; padding: 12px 14px 4px; }
+  .roles button { display: flex; flex-direction: column; align-items: center; gap: 3px; flex: 1; max-width: 190px; padding: 8px 4px; border-radius: 12px; font-size: 12.5px; line-height: 1.15; text-align: center; }
+  .roles button.on { background: var(--ink); color: var(--bg); transform: translateY(3px); box-shadow: none; }
+
+  main { max-width: 1100px; margin: 0 auto; padding: 12px 18px 90px; }
+  .two { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 16px; align-items: start; }
+  .two > .side { position: sticky; top: 12px; display: grid; gap: 16px; }
+  .two > div { display: grid; gap: 12px; }
+  .card { background: var(--paper); border: 2px solid var(--ink); border-radius: 16px; padding: 16px; min-width: 0; }
+  h2 { font-size: 17px; letter-spacing: -.01em; margin-bottom: 4px; }
+  .sub { color: var(--muted); font-size: 13px; margin-bottom: 12px; }
+  .mut { color: var(--muted); }
+
+  /* Koper */
+  .bags { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .bag { text-align: center; }
+  .bag .hand { width: 34px; height: 12px; margin: 0 auto; border: 2.5px solid var(--ink); border-bottom: 0; border-radius: 7px 7px 0 0; }
+  .bag .box { height: 110px; border: 2.5px solid var(--ink); border-radius: 14px; background: #fff; padding: 4px; display: flex; flex-direction: column-reverse; gap: 2px; overflow: hidden; }
+  .bag .box i { display: block; border-radius: 5px; border: 1.5px solid var(--ink); min-height: 6px; }
+  .bag b { display: block; margin-top: 7px; font-size: 13px; }
+  .bag small { display: block; color: var(--muted); font-size: 12px; }
+  .bag.full small { color: var(--red); font-weight: 700; }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 12px; font-size: 11.5px; color: var(--muted); }
+  .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 5px; border: 1.5px solid var(--ink); border-radius: 3px; background: var(--c); vertical-align: -1px; }
+  .total { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .total b { font-size: 22px; letter-spacing: -.02em; white-space: nowrap; }
+
+  /* Barang */
+  .item { background: var(--paper); border: 2px solid var(--ink); border-radius: 14px; padding: 12px 14px; }
+  .item.wait { border-style: dashed; background: transparent; }
+  .who { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 11px; align-items: center; }
+  .av { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--ink); display: grid; place-items: center; font-weight: 700; font-size: 16px; background: var(--c, #fff); }
+  .who b { display: block; line-height: 1.25; } .who small { display: block; color: var(--muted); font-size: 12.5px; }
+  .kg { text-align: right; } .kg b { font-size: 18px; white-space: nowrap; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 8px; border: 1.5px solid var(--ink); border-radius: 99px; background: var(--c); }
+  .act { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; padding-top: 10px; border-top: 1.5px dashed var(--line); }
+  .act .lab { font-size: 12.5px; color: var(--muted); }
+  .pick { display: flex; gap: 8px; }
+  .pick button { width: 38px; height: 34px; padding: 0; border-radius: 9px; box-shadow: 0 2px 0 var(--ink); }
+  .pick button.on { background: var(--ink); color: var(--bg); box-shadow: none; transform: translateY(2px); }
+  .lunas { display: inline-block; font-weight: 700; color: var(--green); border: 2.5px solid var(--green); border-radius: 8px; padding: 3px 10px; transform: rotate(-5deg); letter-spacing: .08em; font-size: 12.5px; }
+
+  .tl li { position: relative; padding: 0 0 18px 34px; color: var(--muted); }
+  .tl li:last-child { padding-bottom: 0; }
+  .tl li::before { content: ""; position: absolute; left: 0; top: 0; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--line); background: #fff; }
+  .tl li::after { content: ""; position: absolute; left: 8px; top: 20px; bottom: 2px; border-left: 2px dashed var(--line); }
+  .tl li:last-child::after { display: none; }
+  .tl li.on { color: var(--ink); font-weight: 700; } .tl li.on::before { background: var(--green); border-color: var(--ink); } .tl li.on::after { border-color: var(--green); }
+  .alert { margin-bottom: 12px; padding: 12px 14px; border: 2px solid var(--ink); border-radius: 12px; background: var(--note); font-weight: 500; }
+  .wide { width: 100%; padding: 13px; margin-top: 16px; }
+  .row { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1.5px dashed var(--line); }
+
+  /* Form */
+  label.f { display: block; margin-bottom: 14px; font-size: 12.5px; color: var(--muted); }
+  label.f input[type=text], label.f select, select.big { display: block; width: 100%; margin-top: 5px; padding: 11px 12px; border: 2px solid var(--ink); border-radius: 11px; background: #fff; color: var(--ink); }
+  input[type=range] { width: 100%; accent-color: var(--red); margin: 8px 0 0; }
+  .cats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 6px 0 14px; }
+  .cats label { position: relative; cursor: pointer; }
+  .cats input { position: absolute; opacity: 0; }
+  .cats span { display: block; padding: 9px 10px; border: 2px solid var(--line); border-radius: 11px; background: #fff; font-weight: 700; font-size: 13px; }
+  .cats span small { display: block; font-weight: 500; color: var(--muted); }
+  .cats input:checked + span { border-color: var(--ink); background: var(--c); box-shadow: 0 3px 0 var(--ink); }
+  .cats input:focus-visible + span { outline: 3px solid var(--blue); }
+
+  /* Tiket */
+  .ticket { background: var(--paper); border: 2px solid var(--ink); border-radius: 16px; overflow: hidden; }
+  .ticket .th { background: var(--red); color: #fff; padding: 12px 18px; display: flex; justify-content: space-between; align-items: center; font-weight: 700; letter-spacing: .1em; font-size: 12.5px; }
+  .ticket .tb { padding: 16px 18px; }
+  .ticket .code { font-size: 34px; font-weight: 700; letter-spacing: -.02em; line-height: 1.1; }
+  .ticket .cut { border-top: 2px dashed var(--ink); margin: 14px -18px; }
+  .bars { height: 34px; margin-top: 12px; background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 5px, var(--ink) 5px 9px, transparent 9px 11px); }
+  .price { font-size: 30px; font-weight: 700; letter-spacing: -.02em; }
+
+  .toast { position: fixed; z-index: 9; left: 50%; bottom: 18px; transform: translate(-50%, 16px); width: max-content; max-width: 92vw; background: var(--ink); color: var(--bg); padding: 12px 18px; border-radius: 12px; font-weight: 500; opacity: 0; pointer-events: none; transition: .2s; }
+  .toast.on { opacity: 1; transform: translate(-50%, 0); }
+  .toast.bad { background: var(--red); color: #fff; }
+  @media (max-width: 760px) {
+    .two { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .two > .side { position: static; order: -1; }
+    .two > .side.after { order: 1; }
+    main { padding: 10px 12px 90px; }
+    .top { padding: 10px 14px 12px; }
+    .roles { gap: 6px; padding: 10px 12px 2px; } .roles button { font-size: 11.5px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="top"></header>
+<nav class="roles" id="roles" aria-label="Peran"></nav>
+<main id="app"></main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+  const CAP = 23;
+  const CAT = { "Reguler": [180000, "var(--reg)"], "Volume besar": [230000, "var(--vol)"], "Elektronik": [320000, "var(--ele)"], "Skincare": [250000, "var(--skin)"] };
+  const STAGE = ["Menerima titipan", "Koper ditutup", "Berangkat dari Jakarta", "Mendarat di Kairo", "Lewat bea cukai", "Siap diambil di dropzone Kairo"];
+  const seed = () => ({ stage: 0, items: [
+    { id: "JK-101", who: "Aisyah", what: "Sambal dan bumbu", kg: 4.5, cat: "Reguler", koper: 1, photo: 1 },
+    { id: "JK-102", who: "Fauzan", what: "Kitab dan alat tulis", kg: 8, cat: "Reguler", koper: 1, photo: 1 },
+    { id: "JK-103", who: "Hanif", what: "Rice cooker", kg: 4, cat: "Volume besar", koper: 1, photo: 1 },
+    { id: "JK-104", who: "Salma", what: "Skincare 6 botol", kg: 2.5, cat: "Skincare", koper: 2, photo: 1 },
+    { id: "JK-105", who: "Rizky", what: "Laptop", kg: 2, cat: "Elektronik", koper: 2, photo: 1 },
+    { id: "JK-106", who: "Nabila", what: "Baju dari orang tua", kg: 11, cat: "Reguler", koper: 2, photo: 1 },
+    { id: "JK-107", who: "Ilham", what: "Abon dan kering tempe", kg: 5, cat: "Reguler", koper: 0, photo: 1 },
+    { id: "JK-108", who: "Zahra", what: "Jaket musim dingin", kg: 3, cat: "Volume besar", koper: 0, photo: 0 },
+    { id: "JK-109", who: "Aisyah", what: "Obat-obatan pribadi", kg: 0, cat: "Reguler", koper: 0, photo: 0 }
+  ], done: {} });
+  let S = seed(), mine = "JK-101", role = "";
+  const rp = n => "Rp " + Math.round(n).toLocaleString("id-ID");
+  const num = n => n.toLocaleString("id-ID", { maximumFractionDigits: 1 });
+  const price = x => x.kg * CAT[x.cat][0];
+  const inBag = k => S.items.filter(x => x.koper === k);
+  const load = k => inBag(k).reduce((a, x) => a + x.kg, 0);
+  const packed = () => [1, 2, 3].reduce((a, k) => a + load(k), 0);
+  const $ = s => document.querySelector(s);
+  function toast(m, bad) { const t = $("#toast"); t.textContent = m; t.className = "toast on" + (bad ? " bad" : ""); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("on"), 2800); }
+
+  const icon = d => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const IC = {
+    box: '<path d="M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8"/>',
+    plane: '<path d="M3 13l18-8-6 16-3-7z"/>',
+    hand: '<path d="M4 12l5 5L20 6"/>',
+    search: '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.500-4.500"/>'
+  };
+  const ROLES = {
+    a: [["pesan", "Pesan kuota", IC.box], ["info", "Info penerbangan", IC.plane]],
+    b: [["berangkat", "Dropzone berangkat", IC.box], ["traveler", "Traveler", IC.plane], ["tujuan", "Dropzone tujuan", IC.hand]],
+    c: [["berangkat", "Dropzone berangkat", IC.box], ["traveler", "Traveler", IC.plane], ["tujuan", "Dropzone tujuan", IC.hand], ["cek", "Cek titipan", IC.search]]
+  };
+  const TTL = { a: "Halaman customer", b: "Dashboard tim jastip", c: "Jastip Jakarta–Kairo" };
+  const route = () => (location.hash.replace("#/", "") || "c").charAt(0).replace(/[^abc]/, "c");
+
+  function head(r) {
+    const pct = [0, 8, 45, 100, 100, 100][S.stage];
+    $(".top").innerHTML = `<div class="r1"><div><b>${TTL[r]}</b><small>Data dan tarif contoh, belum nyambung ke server</small></div><button class="rs" id="reset">Reset</button></div>
+      <div class="route"><div class="c">JKT<small>Jakarta</small></div><div class="path"><i style="width:${pct}%"></i><span style="left:clamp(13px, ${pct}%, 100% - 13px)"><svg viewBox="0 0 24 24" width="15" height="15" fill="#fff" aria-hidden="true"><path d="M2 14l20-9-7 17-3-7z"/></svg></span></div><div class="c">CAI<small>Kairo</small></div></div>
+      <div class="stg">${STAGE[S.stage]}</div>`;
+  }
+
+  const av = x => `<span class="av" style="--c:${CAT[x.cat][1]}">${x.who[0]}</span>`;
+  const timeline = () => `<div class="card"><h2>Perjalanan</h2><p class="sub">Jakarta ke Kairo, contoh jadwal</p><ul class="tl">${STAGE.map((s, i) => `<li class="${i <= S.stage ? "on" : ""}">${s}</li>`).join("")}</ul></div>`;
+  const bags = () => `<div class="card"><div class="total"><h2>Muatan koper</h2><b>${num(packed())} / ${CAP * 3} kg</b></div><p class="sub">Batas contoh ${CAP} kg per koper</p><div class="bags">${[1, 2, 3].map(k => `<div class="bag ${CAP - load(k) < 3 ? "full" : ""}"><div class="hand"></div><div class="box">${inBag(k).map(x => `<i style="height:${x.kg / CAP * 100}%;background:${CAT[x.cat][1]}" title="${x.who}: ${x.what}"></i>`).join("")}</div><b>Koper ${k}</b><small>sisa ${num(CAP - load(k))} kg</small></div>`).join("")}</div><div class="legend">${Object.entries(CAT).map(([n, c]) => `<span style="--c:${c[1]}">${n}</span>`).join("")}</div></div>`;
+
+  const itemCard = x => {
+    let act;
+    if (!x.kg) act = `<span class="lab">Belum sampai di dropzone</span><button data-recv="${x.id}">Terima paket</button>`;
+    else if (!x.photo) act = `<span class="lab">Buka dan periksa dulu</span><button data-photo="${x.id}">Foto isi</button>`;
+    else act = `<span class="lab">${x.koper ? rp(price(x)) : "Masukkan ke koper"}</span><span class="pick" role="group" aria-label="Koper untuk ${x.id}">${[1, 2, 3].map(k => `<button class="${x.koper === k ? "on" : ""}" aria-pressed="${x.koper === k}" data-put="${x.id}" data-k="${k}" ${S.stage ? "disabled" : ""}>${k}</button>`).join("")}</span>`;
+    return `<div class="item ${x.koper ? "" : "wait"}"><div class="who">${av(x)}<div><b>${x.what}</b><small>${x.who} · ${x.id}</small></div><div class="kg"><b>${x.kg ? num(x.kg) + " kg" : "?"}</b><br><span class="tag" style="--c:${CAT[x.cat][1]}">${x.cat}</span></div></div><div class="act">${act}</div></div>`;
+  };
+
+  const VIEW = {
+    pesan: () => `<div class="two"><div><form class="card" id="order"><h2>Titip bareng kami</h2><p class="sub">Bayar saat barang diterima</p>
+      <label class="f">Nama<input type="text" id="oN" required value="Dina"></label>
+      <label class="f">Rute<select><option>Jakarta → Kairo</option><option>Kairo → Jakarta</option></select></label>
+      <label class="f">Perkiraan berat: <b id="oKv">5 kg</b><input id="oK" type="range" min="1" max="${CAP}" step="0.5" value="5"></label>
+      <span class="mut" style="font-size:12.5px">Jenis barang</span><div class="cats">${Object.entries(CAT).map(([n, c], i) => `<label style="--c:${c[1]}"><input type="radio" name="cat" value="${n}" ${i ? "" : "checked"}><span>${n}<small>${rp(c[0])} / kg</small></span></label>`).join("")}</div>
+      <div class="row"><span>Perkiraan biaya</span><b class="price" id="oP"></b></div><p class="mut" style="margin-top:8px;font-size:13px">Angka pasti setelah ditimbang di dropzone.</p><button class="pri wide">Kirim pesanan</button></form></div>
+      <div class="side after"><div class="ticket"><div class="th"><span>ALAMAT DROPZONE JAKARTA</span><span>CONTOH</span></div><div class="tb"><p><b>Dropzone Jastip</b><br>Jl. Contoh No. 1, Jakarta Timur</p><div class="cut"></div><p class="mut">Tulis di paket:</p><p><b>NAMA / KODE / JADWAL</b></p><button class="wide" data-copy>Salin alamat</button></div></div></div></div>`,
+    info: () => `<div class="two"><div>${timeline()}</div><div class="side"><div class="card"><h2>Kuota jadwal ini</h2><p class="price">${num(CAP * 3 - packed())} kg</p><p class="mut">masih tersisa dari ${CAP * 3} kg</p></div></div></div>`,
+    berangkat: () => `<div class="two"><div>${S.items.map(itemCard).join("")}</div><div class="side">${bags()}<div class="card total"><span>Perkiraan tagihan jadwal ini</span><b>${rp(S.items.reduce((a, x) => a + price(x), 0))}</b></div></div></div>`,
+    traveler: () => {
+      const left = S.items.filter(x => !x.koper), end = S.stage >= STAGE.length - 1;
+      return `${S.stage === 0 && left.length ? `<div class="alert">${left.length} barang belum masuk koper (${left.map(x => x.id).join(", ")}). Cek dulu sebelum koper ditutup.</div>` : ""}<div class="two"><div>${[1, 2, 3].map(k => `<div class="card"><div class="total"><h2>Koper ${k}</h2><b>${num(load(k))} kg</b></div>${inBag(k).map(x => `<div class="row"><span>${x.what}<br><small class="mut">${x.who}</small></span><span class="mut">${num(x.kg)} kg</span></div>`).join("") || '<p class="mut">Kosong</p>'}</div>`).join("")}</div><div class="side">${timeline()}<button class="pri wide" style="margin:0" data-next ${end ? "disabled" : ""}>${end ? "Sudah sampai dropzone" : "Tandai: " + STAGE[S.stage + 1]}</button></div></div>`;
+    },
+    tujuan: () => {
+      const list = S.items.filter(x => x.koper), ready = S.stage >= STAGE.length - 1, n = Object.keys(S.done).length;
+      return `${ready ? "" : `<div class="alert">Koper belum sampai. Tombol serahkan aktif setelah traveler menandai "${STAGE[STAGE.length - 1]}".</div>`}<div class="two"><div>${list.map(x => `<div class="item"><div class="who">${av(x)}<div><b>${x.who}</b><small>${x.what} · Koper ${x.koper}</small></div><div class="kg"><b>${num(x.kg)} kg</b></div></div><div class="act"><b>${rp(price(x))}</b>${S.done[x.id] ? '<span class="lunas">LUNAS</span>' : `<button data-done="${x.id}" ${ready ? "" : "disabled"}>Serahkan</button>`}</div></div>`).join("")}</div><div class="side"><div class="card"><h2>Serah terima</h2><p class="price">${n} / ${list.length}</p><p class="mut">sudah diambil</p><div class="row"><span>Uang diterima</span><b>${rp(list.filter(x => S.done[x.id]).reduce((a, x) => a + price(x), 0))}</b></div><div class="row"><span>Belum dibayar</span><b>${rp(list.filter(x => !S.done[x.id]).reduce((a, x) => a + price(x), 0))}</b></div></div></div></div>`;
+    },
+    cek: () => {
+      const x = S.items.find(i => i.id === mine) || S.items[0];
+      const pos = S.done[x.id] ? "Sudah diterima" : x.koper ? "Di koper " + x.koper : x.kg ? "Di dropzone" : "Ditunggu";
+      return `<div class="two"><div><div class="ticket"><div class="th"><span>TITIPAN KAMU</span><span>JKT → CAI</span></div><div class="tb"><select class="big" id="mine" aria-label="Kode titipan">${S.items.map(i => `<option value="${i.id}" ${i.id === x.id ? "selected" : ""}>${i.id} · ${i.who}</option>`).join("")}</select>
+        <div class="cut"></div><div class="who">${av(x)}<div><b>${x.what}</b><small>${x.who}</small></div><div class="kg"><b>${x.kg ? num(x.kg) + " kg" : "?"}</b></div></div><div class="cut"></div>
+        <div class="total"><div><p class="mut">Posisi</p><p class="code">${pos}</p></div></div><div class="row"><span>Tagihan</span><b>${x.kg ? rp(price(x)) : "menyusul"}</b></div><div class="bars" aria-hidden="true"></div></div></div></div>
+        <div class="side after">${x.koper ? timeline() : '<div class="card"><h2>Perjalanan</h2><p class="mut">Muncul setelah barang masuk koper.</p></div>'}</div></div>`;
+    }
+  };
+
+  function render() {
+    const r = route(), list = ROLES[r];
+    if (!list.some(x => x[0] === role)) role = list[0][0];
+    head(r);
+    $("#roles").innerHTML = list.map(x => `<button class="${x[0] === role ? "on" : ""}" data-role="${x[0]}">${icon(x[2])}<span>${x[1]}</span></button>`).join("");
+    $("#app").innerHTML = VIEW[role]();
+    if (role === "pesan") est();
+  }
+  function est() {
+    const kg = +$("#oK").value;
+    $("#oKv").textContent = num(kg) + " kg";
+    $("#oP").textContent = rp(kg * CAT[$("[name=cat]:checked").value][0]);
+  }
+
+  document.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    const d = b.dataset, item = id => S.items.find(x => x.id === id);
+    if (d.role) role = d.role;
+    else if (b.id === "reset") { S = seed(); toast("Demo diulang dari awal"); }
+    else if (d.recv) { item(d.recv).kg = 1.5; toast(d.recv + " diterima, 1,5 kg"); }
+    else if (d.photo) { item(d.photo).photo = 1; toast("Foto isi " + d.photo + " tersimpan (simulasi)"); }
+    else if (d.put) {
+      // tekan nomor yang sama sekali lagi untuk mengeluarkan barang
+      const x = item(d.put), k = +d.k;
+      if (x.koper === k) x.koper = 0;
+      else if (load(k) + x.kg > CAP) return toast("Koper " + k + " nggak muat, kelebihan " + num(load(k) + x.kg - CAP) + " kg", true);
+      else { x.koper = k; toast(x.id + " masuk Koper " + k); }
+    }
+    else if (d.next !== undefined) S.stage++;
+    else if (d.done) { S.done[d.done] = 1; toast(d.done + " diserahkan dan ditandai lunas"); }
+    else if (d.copy !== undefined) { navigator.clipboard?.writeText("Dropzone Jastip, Jl. Contoh No. 1, Jakarta Timur").then(() => toast("Alamat disalin"), () => toast("Browser nggak ngizinin salin otomatis")); return; }
+    else return;
+    render();
+  });
+  document.addEventListener("change", e => { if (e.target.id === "mine") { mine = e.target.value; render(); } else if (e.target.name === "cat") est(); });
+  document.addEventListener("input", e => { if (e.target.id === "oK") est(); });
+  document.addEventListener("submit", e => { e.preventDefault(); toast("Pesanan " + $("#oN").value + " terkirim ke tim (simulasi)"); });
+  addEventListener("hashchange", () => { role = ""; render(); });
+  render();
+</script>
+</body>
+</html>

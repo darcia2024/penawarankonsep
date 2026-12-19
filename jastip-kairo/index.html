@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Penawaran untuk Jastip Jakarta-Kairo · Dar Dev</title>
+<meta name="description" content="Penawaran Dar Dev untuk jastip Jakarta-Kairo: halaman customer, sistem tim, atau keduanya, dengan demo yang bisa dicoba.">
+<meta property="og:title" content="Penawaran untuk Jastip Jakarta-Kairo · Dar Dev">
+<meta property="og:description" content="Tiga pilihan: halaman customer, sistem tim, atau keduanya. Ada demo yang bisa dicoba.">
+<meta property="og:image" content="assets/dar-mascot-256.png">
+<link rel="icon" href="assets/dar-mascot-128.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
+<style>
+  /* Gaya buku dagang Dar, sama dengan halaman layanan */
+  :root {
+    --bg: #f3f0e9; --paper: #fbfaf6; --ink: #151515; --muted: #6e6a62; --faint: #a19c91; --line: #d9d4c8;
+    --dot: #e0603a; --note: #e6ee8f; --c-a: #2f5fa7; --c-b: #2c7a45; --c-c: #e0603a;
+    --sans: "Satoshi", "Helvetica Neue", Arial, sans-serif; --hand: "Caveat", "Segoe Print", cursive;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  h1, h2, h3, h4, p, ul, ol, figure { margin: 0; padding: 0; }
+  ul, ol { list-style: none; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 22px max(20px, env(safe-area-inset-right, 0px)) 80px max(20px, env(safe-area-inset-left, 0px)); }
+  .cap { font-size: 12.5px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; }
+
+  /* Bilah atas */
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .logo { font-weight: 700; font-size: 20px; letter-spacing: -.02em; display: inline-flex; align-items: center; gap: 10px; }
+  .logo img { width: 34px; height: 34px; border-radius: 50%; background: #fff; border: 1px solid var(--line); }
+  .logo i { width: 9px; height: 9px; border-radius: 50%; background: var(--dot); }
+  .for { display: inline-flex; align-items: center; gap: 10px; color: var(--muted); font-size: 14px; }
+  .for img { width: 30px; height: 30px; border-radius: 6px; }
+  .for b { color: var(--ink); font-weight: 500; }
+
+  /* Pembuka */
+  .hero { position: relative; padding: clamp(48px, 8vw, 96px) 0 0; --mx: 0; --my: 0; }
+  .hero h1 { font-weight: 500; font-size: clamp(56px, 10.5vw, 138px); line-height: .9; letter-spacing: -.055em; }
+  @media (min-width: 601px) { .hero h1 { margin-top: 190px; } }
+  .hero h1 .ln { display: block; overflow: hidden; padding-bottom: .04em; }
+  .hero h1 .ind { padding-left: .5em; }
+  .hero h1 .dash { display: inline-block; width: .55em; height: .07em; background: var(--ink); vertical-align: .28em; margin-left: .06em; transform-origin: left center; }
+  .hero h1 .ch { display: inline-block; transition: transform .35s cubic-bezier(.3, 1.6, .5, 1), color .2s; }
+  .hero h1 .ch:hover { transform: translateY(-.12em) rotate(-4deg); color: var(--dot); }
+  .stickers { position: absolute; right: 0; top: 8px; width: 400px; height: 300px; pointer-events: none; transform: translate(calc(var(--mx) * -16px), calc(var(--my) * -12px)); transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+  .stickers > * { pointer-events: auto; }
+  .mcard { position: absolute; right: 196px; top: -4px; width: 170px; transform: rotate(-8deg); filter: drop-shadow(0 10px 14px rgba(40, 30, 10, .18)); }
+  .mcard img { display: block; width: 100%; height: auto; border-radius: 10px; border: 6px solid #fff; }
+  .scrib { position: absolute; right: 214px; top: 196px; font-family: var(--hand); font-size: 27px; line-height: 1; transform: rotate(-5deg); padding-bottom: 3px; background: linear-gradient(var(--dot), var(--dot)) 0 100% / 100% 2px no-repeat; white-space: nowrap; }
+  .note { position: absolute; right: 4px; top: 64px; width: 172px; padding: 22px 16px 18px; background: var(--note); transform: rotate(-6deg); box-shadow: 0 10px 22px rgba(60, 50, 20, .12); font-family: var(--hand); font-size: 24px; line-height: 1.05; text-align: center; }
+  .note::before { content: ""; position: absolute; left: 50%; top: -10px; width: 64px; height: 20px; transform: translateX(-50%) rotate(3deg); background: rgba(255, 255, 255, .55); }
+  .note b { display: block; font-size: 46px; line-height: 1; font-weight: 600; }
+  .stamp { position: absolute; right: 30px; top: 214px; width: 96px; height: 96px; border-radius: 50%; border: 2px solid var(--dot); outline: 1px solid var(--dot); outline-offset: -7px; color: var(--dot); display: grid; place-content: center; text-align: center; transform: rotate(14deg); opacity: .9; }
+  .stamp b { font-size: 17px; font-weight: 700; letter-spacing: .02em; line-height: 1; }
+  .stamp small { font-family: var(--hand); font-size: 15px; line-height: 1; margin-top: 3px; }
+  .intro { position: relative; margin: clamp(40px, 7vw, 80px) 0 0 auto; max-width: 580px; }
+  .intro p { font-size: clamp(20px, 2.2vw, 26px); line-height: 1.35; letter-spacing: -.01em; }
+  .badge { position: absolute; left: -190px; top: -14px; width: 124px; height: 124px; fill: var(--ink); font-size: 11.2px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; transform: translate(calc(var(--mx) * 10px), calc(var(--my) * 8px)); transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+  .badge text { transform-origin: 60px 60px; }
+  .badge circle { fill: var(--dot); transform-origin: 60px 60px; }
+  .add { margin-top: 22px; display: inline-flex; align-items: center; gap: 18px; padding: 0 0 12px; border-bottom: 1.5px solid var(--ink); font-size: 14px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; transition: gap .25s; }
+  .add:hover { gap: 24px; }
+  .facts { margin-top: clamp(40px, 6vw, 64px); display: flex; flex-wrap: wrap; gap: 6px 22px; color: var(--muted); font-size: 17px; }
+  .facts b { color: var(--ink); font-weight: 500; }
+  .facts .hot { display: inline-flex; align-items: center; gap: 8px; }
+  .facts .hot::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--dot); }
+
+  /* Bagian bernomor */
+  .sec { margin-top: clamp(64px, 9vw, 112px); }
+  .sec-k { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--ink); }
+  .sec-k .cap + .cap { color: var(--muted); }
+  .lead { margin-top: 22px; max-width: 40em; font-size: 18px; color: var(--muted); }
+  .lead b { color: var(--ink); font-weight: 500; }
+
+  /* Karcis paket */
+  .rows { margin-top: 28px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px 22px; padding: 8px 6px 14px; align-items: stretch; }
+  .row { position: relative; transform: rotate(var(--rot, 0deg)); filter: drop-shadow(0 1px 1px rgba(60, 50, 20, .07)) drop-shadow(0 10px 14px rgba(60, 50, 20, .10)); transition: transform .55s cubic-bezier(.2, .9, .25, 1.2), filter .4s; }
+  .row:hover { transform: rotate(0deg) translateY(-8px); filter: drop-shadow(0 2px 2px rgba(60, 50, 20, .08)) drop-shadow(0 24px 26px rgba(60, 50, 20, .16)); }
+  .tix { position: relative; height: 100%; display: flex; flex-direction: column; gap: 12px; padding: 22px 24px 28px; background: var(--paper); border-radius: 5px 5px 0 0; -webkit-mask: radial-gradient(circle at 50% 100%, transparent 5px, #000 5.5px) 0 0 / 15px 100% repeat-x; mask: radial-gradient(circle at 50% 100%, transparent 5px, #000 5.5px) 0 0 / 15px 100% repeat-x; }
+  .tix .shot { display: block; margin: 0 -8px 6px; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 4px; border: 1px solid var(--line); background: #eee; }
+  .tix .shot img { width: 100%; height: 100%; object-fit: cover; object-position: left top; display: block; transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
+  .row:hover .shot img { transform: scale(1.03); }
+  .row .hd { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .row .n { font-size: 12px; letter-spacing: .14em; color: var(--faint); }
+  .row .kind { padding: 2px 0 2px 16px; color: var(--c); font-size: 11.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; background: radial-gradient(circle, var(--c) 4.5px, transparent 5px) 0 50% / 10px 10px no-repeat; }
+  .row h3 { font-weight: 500; font-size: clamp(24px, 2.4vw, 30px); line-height: 1.05; letter-spacing: -.03em; }
+  .row .lay { color: var(--muted); font-size: 15px; }
+  .row ul { display: grid; gap: 6px; font-size: 14.5px; }
+  .row li { display: grid; grid-template-columns: 16px 1fr; gap: 6px; }
+  .row li::before { content: "·"; font-weight: 700; color: var(--c); font-size: 20px; line-height: .9; }
+  .try { font-family: var(--hand); font-size: 22px; line-height: 1; color: var(--dot); align-self: flex-start; border-bottom: 2px solid var(--dot); padding-bottom: 1px; transform: rotate(-2deg); }
+  .tear { position: relative; height: 0; margin: 8px -24px 2px; border-top: 1.5px dashed #d6cfbf; }
+  .tear::before, .tear::after { content: ""; position: absolute; top: -11px; width: 20px; height: 20px; border-radius: 50%; background: var(--bg); }
+  .tear::before { left: -11px; } .tear::after { right: -11px; }
+  .meta { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; margin-top: auto; }
+  .lab { display: block; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); margin-bottom: 4px; }
+  .val { font-size: 24px; font-weight: 500; letter-spacing: -.02em; white-space: nowrap; }
+  .wk { font-size: 14px; color: var(--muted); white-space: nowrap; }
+  .pick { position: absolute; z-index: 2; right: -10px; top: -16px; font-family: var(--hand); font-size: 22px; line-height: 1; background: var(--note); padding: 8px 12px 6px; transform: rotate(6deg); box-shadow: 0 6px 14px rgba(60, 50, 20, .14); }
+  .fine { margin-top: 18px; color: var(--muted); font-size: 15px; }
+  .fine b { color: var(--ink); font-weight: 500; }
+
+  /* Fitur per pilihan */
+  .tabs { margin-top: 26px; display: flex; gap: 22px; flex-wrap: wrap; }
+  .tabs button { padding-bottom: 8px; font-size: 14px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); border-bottom: 1.5px solid transparent; transition: color .2s, border-color .2s; }
+  .tabs button:hover { color: var(--ink); }
+  .tabs button.on { color: var(--ink); border-bottom-color: var(--dot); }
+  .detail { margin-top: 26px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+  .detail > div { padding: 4px 24px 0; border-left: 1px solid var(--line); }
+  .detail > div:first-child { padding-left: 0; border-left: 0; }
+  .detail h4 { font-size: 12px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); margin-bottom: 14px; }
+  .detail ul, .detail ol { display: grid; gap: 10px; font-size: 15.5px; }
+  .detail ul li { display: grid; grid-template-columns: 16px 1fr; gap: 6px; }
+  .detail ul li::before { content: "·"; font-weight: 700; color: var(--dot); font-size: 20px; line-height: .9; }
+  .detail ol { counter-reset: f; }
+  .detail ol li { counter-increment: f; display: grid; grid-template-columns: 28px 1fr; gap: 6px; }
+  .detail ol li::before { content: "0" counter(f); font-size: 12px; letter-spacing: .1em; color: var(--faint); padding-top: 4px; }
+  .mods { display: flex; flex-wrap: wrap; gap: 6px; }
+  .mods span { font-size: 13.5px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); }
+
+  /* Demo */
+  .demo { margin-top: 26px; background: var(--paper); border-radius: 6px; overflow: hidden; filter: drop-shadow(0 10px 14px rgba(60, 50, 20, .10)); }
+  .demo .bar { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+  .demo .seg { display: flex; gap: 18px; }
+  .demo .seg button { font-size: 13px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding-bottom: 4px; border-bottom: 1.5px solid transparent; }
+  .demo .seg button.on { color: var(--ink); border-bottom-color: var(--dot); }
+  .demo .sim { font-family: var(--hand); font-size: 20px; color: var(--dot); transform: rotate(-2deg); }
+  .demo .bar a { margin-left: auto; font-size: 13px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; border-bottom: 1.5px solid var(--ink); padding-bottom: 3px; }
+  .frame { height: 680px; position: relative; background: #f6f2ea; }
+  .frame iframe { width: 100%; height: 100%; border: 0; display: block; position: relative; z-index: 1; background: transparent; }
+  .frame .sk { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--hand); font-size: 26px; color: var(--faint); }
+  .trylist { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .trylist li { padding: 18px; font-size: 14.5px; color: var(--muted); border-top: 1px solid var(--line); }
+  .trylist li + li { border-left: 1px solid var(--line); }
+  .trylist b { color: var(--ink); font-weight: 500; }
+
+  /* Perbandingan */
+  .mx { margin-top: 18px; overflow-x: auto; }
+  .mx table { width: 100%; border-collapse: collapse; min-width: 680px; }
+  .mx th, .mx td { padding: 14px 12px; border-bottom: 1px solid var(--line); text-align: center; font-size: 15px; }
+  .mx th:first-child, .mx td:first-child { text-align: left; padding-left: 0; width: 40%; }
+  .mx thead th { font-size: 12px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--ink); }
+  .mx thead th.rc { color: var(--dot); }
+  .mx tr.cat td { padding-top: 24px; font-size: 12px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
+  .mx .y { color: var(--ink); font-weight: 700; }
+  .mx .n { color: var(--line); }
+  .mx .p { font-size: 13px; color: var(--muted); }
+  .mx td.rc { background: rgba(230, 238, 143, .28); }
+  .mx tfoot td { font-size: 20px; font-weight: 500; letter-spacing: -.02em; border-bottom: 0; padding-top: 18px; }
+
+  /* Cara kerja */
+  .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .steps li { padding: 26px 22px 26px 0; border-bottom: 1px solid var(--line); }
+  .steps li + li { padding-left: 22px; border-left: 1px solid var(--line); }
+  .steps .k { font-size: 12px; letter-spacing: .14em; color: var(--faint); }
+  .steps b { display: block; margin-top: 10px; font-size: 22px; font-weight: 500; letter-spacing: -.02em; line-height: 1.15; }
+  .steps p { margin-top: 8px; color: var(--muted); font-size: 15px; }
+
+  /* Investasi */
+  .inv { margin-top: 28px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-areas: "ch calc" "rest calc"; grid-template-rows: auto 1fr; column-gap: 40px; align-items: start; }
+  .inv .choose { grid-area: ch; } .inv .rest { grid-area: rest; } .inv .calc { grid-area: calc; }
+  .swipe, .mshot, .mx .sh { display: none; }
+  .choose { display: grid; }
+  .choose label { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+  .choose input { width: 18px; height: 18px; accent-color: var(--dot); }
+  .choose b { display: block; font-size: 20px; font-weight: 500; letter-spacing: -.02em; }
+  .choose small { color: var(--muted); font-size: 14px; }
+  .choose .p { font-size: 20px; font-weight: 500; letter-spacing: -.02em; white-space: nowrap; }
+  .scope { margin-top: 30px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .scope h4, .disc h4 { font-size: 12px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); margin-bottom: 12px; }
+  .scope ul, .disc ul { display: grid; gap: 7px; font-size: 15px; }
+  .scope li, .disc li { display: grid; grid-template-columns: 18px 1fr; gap: 6px; }
+  .scope .in li::before { content: "✓"; color: var(--c-b); font-weight: 700; }
+  .scope .out li::before { content: "+"; color: var(--dot); font-weight: 700; }
+  .disc { margin-top: 30px; }
+  .disc ul { grid-template-columns: 1fr 1fr; column-gap: 28px; color: var(--muted); }
+  .disc li::before { content: "·"; color: var(--dot); font-weight: 700; font-size: 20px; line-height: .9; }
+  .calc { position: sticky; top: 24px; filter: drop-shadow(0 1px 1px rgba(60, 50, 20, .07)) drop-shadow(0 12px 18px rgba(60, 50, 20, .12)); transform: rotate(.8deg); }
+  .calc .tix { padding-top: 26px; gap: 0; }
+  .calc .hd2 { display: flex; justify-content: space-between; align-items: baseline; }
+  .calc .hd2 b { font-size: 26px; font-weight: 500; letter-spacing: -.03em; }
+  .calc .rw { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; color: var(--muted); }
+  .calc .rw b { color: var(--ink); font-weight: 500; white-space: nowrap; }
+  .calc .big b { font-size: 28px; letter-spacing: -.03em; }
+  .calc label { display: flex; align-items: center; gap: 12px; margin-top: 18px; font-size: 14px; color: var(--muted); }
+  .calc input[type=range] { flex: 1; accent-color: var(--dot); }
+  .calc .hand { margin-top: 16px; font-family: var(--hand); font-size: 21px; line-height: 1.1; color: var(--dot); transform: rotate(-1.5deg); }
+
+  /* Penutup */
+  .end { margin-top: clamp(80px, 11vw, 140px); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 30px; align-items: end; }
+  .end h2 { font-weight: 500; font-size: clamp(48px, 8vw, 104px); line-height: .92; letter-spacing: -.05em; }
+  .end h2 .ind { display: block; padding-left: .5em; }
+  .end h2 .scr { font-family: var(--hand); font-weight: 600; color: var(--dot); letter-spacing: 0; font-size: .7em; }
+  .end p { color: var(--muted); max-width: 22em; font-size: 17px; }
+  .end .links { display: flex; gap: 22px; flex-wrap: wrap; }
+  .foot { margin-top: 70px; padding-top: 18px; border-top: 1px solid var(--ink); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; color: var(--muted); font-size: 14px; }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 12px); background: var(--ink); color: var(--bg); padding: 12px 18px; font-size: 14px; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 50; }
+  .toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+  /* Gerak */
+  .go .hero h1 .ch { animation: up .8s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--k) * 30ms + .05s); }
+  .go .hero h1 .dash { animation: grow .7s .6s cubic-bezier(.2, .8, .2, 1) both; }
+  .go .mcard { animation: drop .9s .2s cubic-bezier(.2, .8, .2, 1) both; }
+  .go .scrib { animation: fadein .5s .8s both, ink .6s 1s ease-out both; }
+  .go .note { animation: notein .9s .45s cubic-bezier(.2, .8, .2, 1) both, sway 5s 1.5s ease-in-out infinite; }
+  .go .stamp { animation: slam .55s 1.25s cubic-bezier(.3, 1.4, .5, 1) both, wobble 6s 2s ease-in-out infinite; }
+  .go .intro { animation: rise .8s .35s cubic-bezier(.2, .8, .2, 1) both; }
+  .go .facts { animation: rise .8s .5s cubic-bezier(.2, .8, .2, 1) both; }
+  .go .badge text { animation: spin 16s linear infinite; }
+  .go .badge circle, .go .logo i { animation: pulse 2.4s ease-in-out infinite; }
+  .go .rows .row { animation: deal .75s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i) * 90ms + .15s); }
+  @keyframes up { from { transform: translateY(105%); } to { transform: none; } }
+  @keyframes grow { from { transform: scaleX(0); } to { transform: none; } }
+  @keyframes drop { from { opacity: 0; transform: translateY(-40px) rotate(-20deg); } to { opacity: 1; transform: rotate(-8deg); } }
+  @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes ink { from { background-size: 0 2px; } to { background-size: 100% 2px; } }
+  @keyframes notein { from { opacity: 0; transform: translateY(-30px) rotate(8deg); } to { opacity: 1; transform: rotate(-6deg); } }
+  @keyframes sway { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(-2.5deg) translateY(-3px); } }
+  @keyframes slam { 0% { opacity: 0; transform: rotate(40deg) scale(2.2); } 60% { opacity: .95; transform: rotate(10deg) scale(.92); } 100% { opacity: .9; transform: rotate(14deg) scale(1); } }
+  @keyframes wobble { 0%, 100% { transform: rotate(14deg); } 50% { transform: rotate(8deg) scale(1.03); } }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.35); } }
+  @keyframes deal { from { opacity: 0; transform: translateY(60px) rotate(calc(var(--rot, 0deg) + 10deg)) scale(.96); } to { opacity: 1; transform: rotate(var(--rot, 0deg)); } }
+
+  @media (max-width: 960px) {
+    .rows { grid-template-columns: minmax(0, 1fr); max-width: 560px; }
+    .detail { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+    .detail > div { padding: 0; border-left: 0; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .steps li:nth-child(3) { padding-left: 0; border-left: 0; }
+    .inv, .end { grid-template-columns: minmax(0, 1fr); }
+    .inv { grid-template-areas: "ch" "calc" "rest"; grid-template-rows: auto; row-gap: 28px; }
+    .calc { position: static; transform: none; }
+  }
+  @media (max-width: 600px) {
+    .for span { display: none; }
+    .hero { padding-top: 22px; }
+    .stickers { position: relative; top: auto; width: 100%; height: 200px; margin: 4px 0 6px; transform: none; }
+    .mcard { right: auto; left: 2px; top: 4px; width: 128px; }
+    .scrib { right: auto; left: 10px; top: 160px; font-size: 21px; }
+    .note { right: 4px; top: 8px; width: 136px; padding: 18px 12px 14px; font-size: 19px; }
+    .note b { font-size: 34px; }
+    .stamp { right: auto; left: 46%; top: 118px; width: 66px; height: 66px; }
+    .stamp b { font-size: 12px; } .stamp small { font-size: 11px; }
+    .hero h1 .ind { padding-left: .3em; }
+    .hero h1 .dash { display: none; }
+    .intro { margin-top: 28px; }
+    .badge { left: auto; right: 0; top: auto; bottom: -16px; width: 64px; height: 64px; transform: none; }
+    .facts { font-size: 15px; }
+    .intro p { font-size: 18px; }
+    .add { margin-top: 18px; font-size: 13px; }
+    .facts { margin-top: 28px; }
+    .sec { margin-top: 56px; }
+    .sec-k { padding-bottom: 10px; }
+    .cap { font-size: 11.5px; letter-spacing: .12em; }
+    .lead { margin-top: 14px; font-size: 15.5px; }
+
+    /* Kartu paket: digeser ke samping */
+    .rows { display: flex; gap: 14px; max-width: none; margin: 14px -20px 0; padding: 20px 20px 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 20px; scrollbar-width: none; }
+    .rows::-webkit-scrollbar { display: none; }
+    .row { flex: 0 0 84%; scroll-snap-align: start; }
+    .row:hover { transform: rotate(var(--rot, 0deg)); }
+    .tix { padding: 14px 16px 20px; gap: 8px; }
+    .tix .shot { margin: 0 -4px 4px; aspect-ratio: 16 / 8; }
+    .row h3 { font-size: 22px; }
+    .row .lay { font-size: 13.5px; line-height: 1.4; }
+    .row ul { gap: 3px; font-size: 13px; }
+    .row li::before { font-size: 17px; }
+    .try { font-size: 19px; }
+    .tear { margin: 4px -16px 0; }
+    .val { font-size: 21px; }
+    .pick { right: -4px; top: -14px; font-size: 18px; padding: 6px 10px 4px; }
+    .swipe { display: block; margin-top: 2px; text-align: right; font-family: var(--hand); font-size: 19px; color: var(--dot); }
+    .fine { margin-top: 10px; font-size: 13.5px; }
+
+    /* Isi tiap pilihan */
+    .tabs { margin-top: 16px; gap: 16px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+    .tabs button { font-size: 12px; letter-spacing: .08em; white-space: nowrap; padding-bottom: 6px; }
+    .detail { margin-top: 18px; gap: 20px; }
+    .detail h4 { margin-bottom: 8px; font-size: 11px; }
+    .detail ul, .detail ol { gap: 5px; font-size: 14px; }
+    .mods span { font-size: 12.5px; padding: 3px 9px; }
+
+    /* Demo: gambar + tombol layar penuh */
+    .demo .bar { padding: 12px 14px; gap: 8px 14px; }
+    .demo .seg { gap: 14px; }
+    .demo .sim, .demo .bar a, .frame { display: none; }
+    .mshot { display: block; position: relative; }
+    .mshot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: left top; }
+    .mshot span { position: absolute; left: 12px; right: 12px; bottom: 12px; padding: 12px 14px; background: var(--ink); color: var(--bg); font-size: 13px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; text-align: center; border-radius: 3px; }
+    .trylist { grid-template-columns: minmax(0, 1fr); }
+    .trylist li { padding: 11px 14px; font-size: 13.5px; }
+    .trylist li + li { border-left: 0; }
+
+    /* Tabel banding dipadatkan */
+    .mx { margin-top: 6px; overflow: visible; }
+    .mx table { min-width: 0; table-layout: fixed; }
+    .mx th, .mx td { padding: 9px 2px; font-size: 13.5px; line-height: 1.3; }
+    .mx th:first-child, .mx td:first-child { width: auto; padding-right: 8px; }
+    .mx th:not(:first-child), .mx td:not(:first-child) { width: 46px; }
+    .mx .lg { display: none; } .mx .sh { display: inline; font-size: 13px; }
+    .mx tr.cat td { padding-top: 16px; font-size: 11px; }
+    .mx .p { font-size: 10.5px; line-height: 1.15; }
+    .mx tfoot td { font-size: 13px; line-height: 1.15; padding-top: 12px; }
+    .mx tfoot td:first-child { font-size: 15px; }
+
+    /* Cara kerja 2x2 */
+    .steps { grid-template-columns: 1fr 1fr; }
+    .steps li, .steps li + li { padding: 14px 10px 14px 0; border-left: 0; }
+    .steps li:nth-child(even) { padding-left: 12px; border-left: 1px solid var(--line); }
+    .steps b { margin-top: 4px; font-size: 17px; }
+    .steps p { margin-top: 4px; font-size: 13px; line-height: 1.4; }
+
+    /* Hitung biaya */
+    .inv { margin-top: 10px; row-gap: 22px; }
+    .choose label { padding: 12px 0; gap: 12px; }
+    .choose b, .choose .p { font-size: 17px; }
+    .choose small { font-size: 12.5px; }
+    .calc .tix { padding: 18px 18px 22px; }
+    .calc .rw { padding: 8px 0; font-size: 14px; }
+    .calc .big b { font-size: 24px; }
+    .calc .hand { font-size: 18px; }
+    .scope { margin-top: 0; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .scope h4, .disc h4 { font-size: 11px; margin-bottom: 8px; }
+    .scope ul, .disc ul { gap: 5px; font-size: 13px; line-height: 1.35; }
+    .scope li, .disc li { grid-template-columns: 14px 1fr; gap: 4px; }
+    .disc { margin-top: 22px; }
+    .disc ul { grid-template-columns: 1fr 1fr; column-gap: 16px; }
+
+    /* Penutup */
+    .end { margin-top: 64px; gap: 18px; }
+    .end p { font-size: 15px; }
+    .end .links { margin-top: -6px; }
+    .foot { margin-top: 44px; font-size: 12.5px; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+
+  /* Khusus halaman jastip */
+  .hero h1 .ln { padding-bottom: .18em; margin-bottom: -.14em; }
+  @media (min-width: 601px) { .scrib { top: 234px; } .stamp { top: 222px; } }
+  .for svg { width: 28px; height: 28px; }
+  .mcard img { border: 0; border-radius: 0; }
+  .tix .shot { border: 0; }
+  .route { margin-top: 26px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: start; }
+  .stop { --c: #2f5fa7; } .stop.s2 { --c: #e0603a; } .stop.s3 { --c: #2c7a45; }
+  .stop h3 { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 12px 16px; border-radius: 8px 8px 0 0; background: var(--c); color: #fff; font-size: 24px; font-weight: 500; letter-spacing: -.02em; }
+  .stop h3 small { font-family: var(--hand); font-size: 20px; letter-spacing: 0; }
+  .stop ul { background: var(--paper); border-radius: 0 0 8px 8px; padding: 2px 16px 6px; box-shadow: 0 10px 20px rgba(60, 50, 20, .09); }
+  .stop li { padding: 13px 0; } .stop li + li { border-top: 1.5px dashed var(--line); }
+  .stop b { display: block; font-size: 17px; font-weight: 500; line-height: 1.3; }
+  .stop p { margin-top: 3px; color: var(--muted); font-size: 14.5px; line-height: 1.4; }
+  .stop .who { display: inline-block; margin-top: 7px; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--c); }
+  @media (max-width: 960px) { .route { grid-template-columns: minmax(0, 1fr); gap: 14px; max-width: 560px; } }
+  @media (min-width: 601px) { .stickers { width: 540px; } .mcard { right: 188px; top: -18px; width: 316px; } .scrib { right: 300px; top: 244px; } .hero h1 { margin-top: 210px; } }
+  @media (max-width: 600px) {
+    .hero h1 { font-size: clamp(34px, 11.2vw, 60px); }
+    .hero h1 .ln { white-space: nowrap; }
+    .logo { white-space: nowrap; font-size: 18px; }
+    .for b { font-size: 12.5px; line-height: 1.2; text-align: right; }
+    .route { margin-top: 16px; }
+    .stop h3 { font-size: 20px; padding: 9px 14px; }
+    .stop li { padding: 10px 0; }
+    .stop b { font-size: 15px; } .stop p { font-size: 13.5px; } .stop .who { margin-top: 4px; font-size: 10px; }
+    .tix .shot { aspect-ratio: 16 / 10; }
+    .mshot img { aspect-ratio: 39 / 52; }
+    .stickers { height: 204px; }
+    .mcard { left: -4px; top: 2px; width: 206px; }
+    .note { width: 122px; right: 0; top: 4px; }
+    .scrib { top: 176px; left: 8px; }
+    .stamp { left: auto; right: 26px; top: 134px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <span class="logo"><img src="assets/dar-mascot-128.png" alt="Maskot Dar Dev" width="34" height="34">Dar Dev<i></i></span>
+    <span class="for"><span>Penawaran untuk</span><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="#151515" stroke-width="2" stroke-linejoin="round"><rect x="6" y="9" width="20" height="18" rx="3"/><path d="M12 9V5h8v4M12 14v8M20 14v8M10 27v2M22 27v2"/></svg><b>Jastip Jakarta–Kairo</b></span>
+  </header>
+
+  <section class="hero" id="hero">
+    <div class="stickers">
+      <figure class="mcard"><img src="assets/koper.svg" alt="Ilustrasi koper berisi titipan yang diberi nama pemilik" width="340" height="276"></figure>
+      <span class="scrib">buat tim jastip</span>
+      <span class="stamp" aria-hidden="true"><b>ADA DEMO</b><small>bisa dicoba</small></span>
+      <div class="note"><b>3</b>pilihan, mulai <span data-from style="white-space:nowrap"></span></div>
+    </div>
+    <h1 aria-label="Titipan dicatat, nggak tercecer."><span class="ln" data-split>Titipan dicatat,</span><span class="ln ind" data-split>nggak tercecer.</span></h1>
+    <div class="intro">
+      <svg class="badge" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="ring" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text><textPath href="#ring" textLength="284" lengthAdjust="spacing">jakarta · kairo · jakarta · dar dev · </textPath></text><circle cx="60" cy="60" r="7"/></svg>
+      <p>Paket dibongkar, digabung ke beberapa koper, lalu dipisah lagi di Kairo. Dar Dev bikinkan tempat mencatatnya: tiap barang ketahuan punya siapa, ada di koper mana, dan tagihannya berapa.</p>
+      <a class="add" href="#pilihan">Lihat pilihannya <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="facts">
+      <span><b>3</b> pilihan</span>
+      <span>mulai <b data-from></b></span>
+      <span><b>2 sampai 5</b> minggu</span>
+      <span class="hot">semua dikerjain <b>online</b></span>
+    </div>
+  </section>
+
+  <section class="sec" id="pilihan" aria-labelledby="k1">
+    <div class="sec-k"><span class="cap" id="k1">01 / Pilihannya</span><span class="cap">harga indikatif</span></div>
+    <div class="rows" id="rows"></div>
+    <p class="swipe" aria-hidden="true">geser buat lihat pilihan lain →</p>
+    <p class="fine">Ambil pilihan C lebih hemat <b data-save></b> dibanding ambil A dan B terpisah. Harga dicek ulang setelah ngobrol detail kebutuhan.</p>
+  </section>
+
+  <section class="sec" aria-labelledby="k2">
+    <div class="sec-k"><span class="cap" id="k2">02 / Kendala di lapangan</span><span class="cap">dari brief kalian</span></div>
+    <div class="route"><div class="stop s1"><h3>Jakarta<small>sebelum berangkat</small></h3><ul><li><b>Paket salah alamat</b><p>Alamat dan format tulisan di paket tinggal disalin.</p><span class="who">pilihan A, C</span></li><li><b>Paket telat sampai</b><p>Yang belum datang kelihatan di daftar, bisa diingatkan.</p><span class="who">pilihan B, C</span></li><li><b>Koper kelebihan muatan</b><p>Sisa kg kelihatan, yang nggak muat ditolak.</p><span class="who">pilihan B, C</span></li><li><b>Barang ketinggalan</b><p>Yang belum masuk koper diingatkan sebelum ditutup.</p><span class="who">pilihan B, C</span></li></ul></div><div class="stop s2"><h3>Di udara<small>dan bea cukai</small></h3><ul><li><b>Denda barang komersil</b><p>Pemeriksaan acak nggak bisa dicegah sistem. Daftar isi per koper bantu tim cek muatan dan menjelaskannya.</p><span class="who">pilihan B, C</span></li></ul></div><div class="stop s3"><h3>Kairo<small>serah terima</small></h3><ul><li><b>Kabar penerbangan nggak jelas</b><p>Traveler tekan satu tombol, semua customer lihat.</p><span class="who">pilihan A, C</span></li><li><b>Barang terselip di gudang</b><p>Yang belum diambil tetap ada di daftar periksa.</p><span class="who">pilihan B, C</span></li></ul></div></div>
+  </section>
+
+  <section class="sec" id="fitur" aria-labelledby="k3">
+    <div class="sec-k"><span class="cap" id="k3">03 / Isi tiap pilihan</span><span class="cap">alur dan modul</span></div>
+    <div class="tabs" role="tablist" aria-label="Pilih paket"><button role="tab" data-tab="A">A · Customer</button><button role="tab" data-tab="B">B · Sistem tim</button><button role="tab" data-tab="C" class="on">C · Dua-duanya</button></div>
+    <div class="detail" id="detailBody" role="tabpanel"></div>
+  </section>
+
+  <section class="sec" id="demo" aria-labelledby="k4">
+    <div class="sec-k"><span class="cap" id="k4">04 / Coba demonya</span><span class="cap">data simulasi</span></div>
+    <p class="lead">Demonya jalan di browser pakai nama, tarif, dan jadwal contoh. <b>Belum nyambung ke server</b>, jadi nggak ada pesan atau pembayaran sungguhan.</p>
+    <div class="demo">
+      <div class="bar"><div class="seg" role="tablist" aria-label="Pilih demo"><button data-demo="a">Demo A</button><button data-demo="b">Demo B</button><button data-demo="c" class="on">Demo C</button></div><span class="sim">cuma simulasi ya</span><a id="fullBtn" href="demo/#/c" target="_blank" rel="noopener">Buka layar penuh ↗</a></div>
+      <a class="mshot" id="mShot" href="demo/#/c" target="_blank" rel="noopener"><img src="assets/shot-c.png" alt="Tangkapan layar demo C" width="780" height="1040" loading="lazy"><span>Buka demo C di layar penuh ↗</span></a>
+      <div class="frame"><div class="sk" aria-hidden="true">lagi dibuka...</div><iframe id="demoFrame" title="Demo jastip" src="demo/#/c" loading="lazy"></iframe></div>
+      <ul class="trylist" id="tryList"></ul>
+    </div>
+  </section>
+
+  <section class="sec" id="banding" aria-labelledby="k5">
+    <div class="sec-k"><span class="cap" id="k5">05 / Bandingin</span><span class="cap">apa dapat apa</span></div>
+    <div class="mx"><table>
+      <thead><tr><th>Fitur</th><th><span class="lg">A · Customer</span><span class="sh">A</span></th><th><span class="lg">B · Sistem tim</span><span class="sh">B</span></th><th class="rc"><span class="lg">C · Dua-duanya</span><span class="sh">C</span></th></tr></thead>
+      <tbody id="mxBody"></tbody>
+      <tfoot><tr><td>Investasi</td><td data-price="A"></td><td data-price="B"></td><td class="rc" data-price="C"></td></tr></tfoot>
+    </table></div>
+  </section>
+
+  <section class="sec" aria-labelledby="k6">
+    <div class="sec-k"><span class="cap" id="k6">06 / Cara kerjanya</span><span class="cap">semua online</span></div>
+    <ol class="steps">
+      <li><span class="k">01</span><b>Ngobrol detail</b><p>Lewat video call: tarif, batas koper, dropzone, dan siapa pegang peran apa.</p></li>
+      <li><span class="k">02</span><b>Desain</b><p>Tampilan disusun buat dipakai di HP, dua kali revisi.</p></li>
+      <li><span class="k">03</span><b>Dikerjain dan dicek</b><p>Dicoba bareng pakai data contoh dari satu jadwal penerbangan.</p></li>
+      <li><span class="k">04</span><b>Jalan</b><p>Tim dilatih lewat video call, garansi bug 30 hari, Dar Dev standby di WhatsApp.</p></li>
+    </ol>
+  </section>
+
+  <section class="sec" id="investasi" aria-labelledby="k7">
+    <div class="sec-k"><span class="cap" id="k7">07 / Hitung biayanya</span><span class="cap">DP bisa diatur</span></div>
+    <div class="inv">
+      <div class="choose" role="radiogroup" aria-label="Pilih paket">
+        <label><input type="radio" name="pkg" value="A"><span><b>A · Halaman customer</b><small data-weeks="A"></small></span><span class="p" data-price="A"></span></label>
+        <label><input type="radio" name="pkg" value="B"><span><b>B · Sistem tim</b><small data-weeks="B"></small></span><span class="p" data-price="B"></span></label>
+        <label><input type="radio" name="pkg" value="C" checked><span><b>C · Dua-duanya</b><small data-weeks="C"></small></span><span class="p" data-price="C"></span></label>
+      </div>
+      <div class="rest">
+        <div class="scope">
+          <div class="in"><h4>Sudah termasuk</h4><ul><li>Desain dan pembuatan sesuai paket</li><li>Pemasangan sampai bisa dipakai</li><li>Pelatihan tim lewat video call</li><li>Dua kali revisi desain</li><li>Garansi bug 30 hari</li></ul></div>
+          <div class="out"><h4>Dihitung terpisah</h4><ul><li>Domain dan hosting berbayar</li><li>WhatsApp API dan payment gateway</li><li>Data penerbangan otomatis dari layanan berbayar</li><li>Fitur di luar daftar</li><li>Perawatan bulanan, kalau mau</li></ul></div>
+        </div>
+        <div class="disc"><h4>Yang perlu dikonfirmasi bareng kalian</h4><ul><li>Nama usaha dan logo</li><li>Tarif per kg dan biaya tambahan</li><li>Batas berat bagasi dan kabin</li><li>Bayar pakai Rupiah atau Pound Mesir</li><li>Alamat kedua dropzone</li><li>Siapa pegang tiap peran</li><li>Jadwal penerbangan terdekat</li><li>Nomor WhatsApp untuk customer</li></ul></div>
+      </div>
+      <aside class="calc" aria-live="polite"><div class="tix">
+        <div class="hd2"><span class="lab">Pilihan kamu</span><b id="cGate">C</b></div>
+        <div class="rw"><span>Paket</span><b id="cName"></b></div>
+        <div class="rw"><span>Total</span><b id="cTotal"></b></div>
+        <div class="rw big"><span>DP <span id="cPct">50</span>%</span><b id="cDp"></b></div>
+        <div class="rw"><span>Pelunasan setelah selesai</span><b id="cRest"></b></div>
+        <div class="rw" style="border:0"><span>Estimasi</span><b id="cWeeks"></b></div>
+        <label for="dpRange">Atur DP <input type="range" id="dpRange" min="30" max="70" step="10" value="50"><span id="dpLbl">50%</span></label>
+        <p class="hand">harga indikatif, dicek ulang setelah ngobrol detail</p>
+      </div></aside>
+    </div>
+  </section>
+
+  <div class="end" id="konsultasi">
+    <h2>Pilih jalurnya<span class="ind">dulu. <span class="scr">lewat WA</span></span></h2>
+    <div>
+      <p>Kabarin pilihan yang paling cocok, atau tanya dulu kalau masih ragu. Dar Dev bantu jelasin bedanya.</p>
+      <div class="links"><a class="add" href="https://wa.me/6281311506025?text=Assalamu%27alaikum%20Dar%2C%20saya%20dari%20jastip%20Jakarta-Kairo%20mau%20diskusi%20soal%20penawarannya." target="_blank" rel="noopener">Chat Dar Dev <span aria-hidden="true">↗</span></a><button class="add" id="copyBtn">Salin ringkasan</button></div>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <span>Dar Dev · WhatsApp 0813 1150 6025</span>
+    <span>Penawaran untuk Jastip Jakarta–Kairo · Desember 2026</span>
+  </footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+  /* Harga di satu tempat */
+  const PKG = {
+    A: { name: "Halaman customer", short: "Customer", price: 3000000, weeks: 2, rot: "-1.2deg", c: "var(--c-a)", shot: "art-a.svg", desc: "Customer pesan kuota, lihat alamat dropzone, dan pantau status penerbangan tanpa harus nanya satu-satu.", pts: ["Pesan kuota dengan perkiraan biaya", "Pesanan masuk ke WhatsApp tim", "Alamat dropzone tinggal disalin", "Status penerbangan diperbarui tim"] },
+    B: { name: "Sistem tim", short: "Sistem tim", price: 5000000, weeks: 4, rot: "1deg", c: "var(--c-b)", shot: "art-b.svg", desc: "Dari paket diterima sampai diserahkan, tiga pelaksana mencatat di satu tempat yang sama.", pts: ["Timbang, kategori, dan foto per customer", "Muatan tiap koper dengan batas kg", "Daftar isi koper buat traveler", "Daftar periksa serah terima dan lunas"] },
+    C: { name: "Dua-duanya", short: "Dua-duanya", price: 7000000, weeks: 5, rot: "-.6deg", c: "var(--c-c)", shot: "art-c.svg", desc: "Halaman customer dan sistem tim nyambung. Tiap titipan bisa dicek pemiliknya pakai kode.", pts: ["Semua isi A dan B", "Pesanan masuk tanpa diketik ulang", "Customer cek barang, posisi, dan tagihan", "Satu data dari pesan sampai lunas"] }
+  };
+  const rp = n => "Rp " + n.toLocaleString("id-ID");
+  const juta = n => "Rp " + (n / 1e6).toLocaleString("id-ID") + " juta";
+  document.querySelectorAll("[data-price]").forEach(el => el.textContent = juta(PKG[el.dataset.price].price));
+  document.querySelectorAll("[data-weeks]").forEach(el => el.textContent = "kira-kira " + PKG[el.dataset.weeks].weeks + " minggu");
+  document.querySelectorAll("[data-save]").forEach(el => el.textContent = juta(PKG.A.price + PKG.B.price - PKG.C.price));
+  document.querySelectorAll("[data-from]").forEach(el => el.textContent = "Rp " + Math.min(...Object.values(PKG).map(p => p.price)) / 1e6 + " juta");
+
+  /* Karcis */
+  document.getElementById("rows").innerHTML = Object.entries(PKG).map(([k, p], i) => `
+    <article class="row" style="--rot:${p.rot};--i:${i};--c:${p.c}">${k === "C" ? '<span class="pick">paling disaranin</span>' : ""}<div class="tix">
+      <a class="shot" href="demo/#/${k.toLowerCase()}" target="_blank" rel="noopener" aria-label="Buka demo ${k}"><img src="assets/${p.shot}" alt="Ilustrasi pilihan ${k}" loading="lazy" width="1280" height="800"></a>
+      <div class="hd"><span class="n">PILIHAN ${k}</span><span class="kind">${p.short}</span></div>
+      <h3>${p.name}</h3>
+      <p class="lay">${p.desc}</p>
+      <ul>${p.pts.map(x => "<li>" + x + "</li>").join("")}</ul>
+      <a class="try" href="demo/#/${k.toLowerCase()}" target="_blank" rel="noopener">coba demonya ↗</a>
+      <div class="tear"></div>
+      <div class="meta"><div><span class="lab">Investasi</span><span class="val">${juta(p.price)}</span></div><span class="wk">${p.weeks} minggu</span></div>
+    </div></article>`).join("");
+
+  /* Tabel banding */
+  const MX = [
+    ["Customer", [["Pesan kuota dan perkiraan biaya", 1, 0, 1], ["Alamat dropzone dan cara tulis paket", 1, 0, 1], ["Status penerbangan", 1, 0, 1], ["Cek barang dan tagihan pakai kode", 0, 0, 1]]],
+    ["Tim", [["Terima paket, timbang, kategori, foto", 0, 1, 1], ["Muatan koper dan batas kg", 0, 1, 1], ["Daftar isi koper untuk traveler", 0, 1, 1], ["Serah terima di kota tujuan", 0, 1, 1]]],
+    ["Uang dan rute", [["Tagihan per jenis barang dan status lunas", 0, 1, 1], ["Rekap per jadwal penerbangan", 0, 1, 1], ["Rute Jakarta ke Kairo dan sebaliknya", 1, 1, 1]]]
+  ];
+  const cell = (v, rc) => `<td class="${rc ? "rc " : ""}${v ? "y" : "n"}">${v ? '<span aria-label="Termasuk">✓</span>' : '<span aria-label="Tidak termasuk">·</span>'}</td>`;
+  document.getElementById("mxBody").innerHTML = MX.map(g => `<tr class="cat"><td colspan="4">${g[0]}</td></tr>` + g[1].map(r => `<tr><td>${r[0]}</td>${cell(r[1])}${cell(r[2])}${cell(r[3], true)}</tr>`).join("")).join("");
+
+  /* Isi tiap pilihan */
+  const DETAIL = {
+    A: { prob: ["Customer nanya tarif, alamat, dan jadwal berulang kali", "Paket nyasar karena alamat diketik ulang dari chat", "Customer nggak tahu pesawatnya sudah sampai mana"], flow: ["Customer pilih rute, berat, dan jenis barang", "Perkiraan biaya muncul, pesanan dikirim", "Tim terima pesanan lewat WhatsApp", "Traveler memperbarui status, customer tinggal buka halaman"], mods: ["Beranda", "Tarif", "Pesan kuota", "Alamat dropzone", "Jadwal", "Status penerbangan", "Ubah isi"] },
+    B: { prob: ["Catatan barang tersebar di chat", "Susah tahu koper mana masih muat", "Barang bisa tertinggal atau terselip"], flow: ["Dropzone terima, timbang, buka, dan foto", "Barang dimasukkan ke koper, sisa kg terhitung", "Traveler bawa daftar isi dan perbarui status", "Dropzone tujuan pisahkan per pemilik", "Serah terima, terima bayaran, tandai lunas"], mods: ["Pesanan", "Barang", "Foto", "Koper", "Daftar muat", "Status", "Serah terima", "Tagihan", "Rekap", "Akun per peran"] },
+    C: { prob: ["Pesanan dari halaman customer masih harus diketik ulang", "Customer nanya barangnya sudah diterima atau belum", "Tagihan akhir sering perlu dijelaskan satu-satu"], flow: ["Customer pesan dan dapat kode titipan", "Dropzone menimbang dan mencatat ke kode itu", "Barang terhubung ke koper tertentu", "Customer cek posisi dan tagihan sendiri", "Serah terima di tujuan, pembayaran dicatat"], mods: ["Semua modul A", "Semua modul B", "Cek titipan", "Satu database"] }
+  };
+  function showDetail(k) {
+    const d = DETAIL[k];
+    document.querySelectorAll("[data-tab]").forEach(b => { const on = b.dataset.tab === k; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
+    document.getElementById("detailBody").innerHTML = `<div><h4>Yang diberesin</h4><ul>${d.prob.map(x => "<li>" + x + "</li>").join("")}</ul></div><div><h4>Alurnya</h4><ol>${d.flow.map(x => "<li>" + x + "</li>").join("")}</ol></div><div><h4>Modul</h4><div class="mods">${d.mods.map(x => "<span>" + x + "</span>").join("")}</div></div>`;
+  }
+  document.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click", () => showDetail(b.dataset.tab)));
+  showDetail("C");
+
+  /* Demo */
+  const TRY = {
+    a: ["<b>Pesan kuota.</b> Ubah berat dan jenis barang, perkiraan biayanya ikut berubah.", "<b>Salin alamat</b> dropzone, lengkap dengan cara menulis di paket.", "<b>Info penerbangan.</b> Lihat status dan sisa kuota jadwal itu."],
+    b: ["<b>Isi koper.</b> Masukkan JK-107 ke Koper 1, lalu foto JK-108 dan coba masukkan juga. Sistem nolak karena lewat 23 kg.", "<b>Traveler.</b> Barang yang belum masuk koper diingatkan.", "<b>Serah terima.</b> Tandai sampai siap diambil, lalu serahkan barangnya."],
+    c: ["<b>Isi koper</b> di Dropzone berangkat. Coba lewatkan 23 kg, sistem nolak.", "<b>Ganti peran</b> ke Traveler dan tekan statusnya sampai siap diambil.", "<b>Customer cek titipan.</b> Pilih kode, posisi dan tagihannya kelihatan."]
+  };
+  const tryList = k => document.getElementById("tryList").innerHTML = TRY[k].map(x => "<li>" + x + "</li>").join("");
+  const frame = document.getElementById("demoFrame");
+  frame.addEventListener("load", () => document.querySelector(".frame .sk").style.display = "none");
+  function showDemo(k) {
+    document.querySelectorAll("[data-demo]").forEach(b => b.classList.toggle("on", b.dataset.demo === k));
+    if (!matchMedia("(max-width: 600px)").matches) frame.src = "demo/#/" + k;
+    document.getElementById("fullBtn").href = "demo/#/" + k;
+    const ms = document.getElementById("mShot"); ms.href = "demo/#/" + k;
+    ms.querySelector("img").src = "assets/shot-" + k + ".png"; ms.querySelector("img").alt = "Tangkapan layar demo " + k.toUpperCase();
+    ms.querySelector("span").textContent = "Buka demo " + k.toUpperCase() + " di layar penuh ↗";
+    tryList(k);
+  }
+  document.querySelectorAll("[data-demo]").forEach(b => b.addEventListener("click", () => showDemo(b.dataset.demo)));
+  tryList("c");
+
+  /* Hitung biaya */
+  function calc() {
+    const k = document.querySelector("input[name=pkg]:checked").value, p = PKG[k], pct = +document.getElementById("dpRange").value;
+    document.getElementById("cGate").textContent = k;
+    document.getElementById("cName").textContent = p.name;
+    document.getElementById("cTotal").textContent = rp(p.price);
+    document.getElementById("cDp").textContent = rp(p.price * pct / 100);
+    document.getElementById("cRest").textContent = rp(p.price * (100 - pct) / 100);
+    document.getElementById("cWeeks").textContent = p.weeks + " minggu";
+    document.getElementById("cPct").textContent = pct; document.getElementById("dpLbl").textContent = pct + "%";
+  }
+  document.querySelectorAll("input[name=pkg], #dpRange").forEach(el => el.addEventListener("input", calc));
+  calc();
+
+  /* Salin ringkasan */
+  function toast(m) { const t = document.getElementById("toast"); t.textContent = m; t.classList.add("on"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("on"), 2600); }
+  document.getElementById("copyBtn").addEventListener("click", () => {
+    const k = document.querySelector("input[name=pkg]:checked").value, pct = +document.getElementById("dpRange").value;
+    const lines = ["Ringkasan penawaran Dar Dev untuk Jastip Jakarta-Kairo", ""];
+    Object.entries(PKG).forEach(([g, p]) => lines.push("Pilihan " + g + ", " + p.name + ": " + rp(p.price) + ", kira-kira " + p.weeks + " minggu"));
+    lines.push("", "Pilihan saat ini: " + k + ", " + PKG[k].name, "DP " + pct + "%: " + rp(PKG[k].price * pct / 100), "Pelunasan setelah selesai: " + rp(PKG[k].price * (100 - pct) / 100), "", "Termasuk: desain, pembuatan, pemasangan, pelatihan tim, 2 kali revisi desain, garansi bug 30 hari.", "Terpisah: domain, hosting berbayar, WhatsApp API, payment gateway, fitur tambahan.", "Harga indikatif, dicek ulang setelah ngobrol detail.", "", "Penawaran dan demo: " + location.href.split("#")[0]);
+    (navigator.clipboard ? navigator.clipboard.writeText(lines.join("\n")) : Promise.reject()).then(() => toast("Ringkasan disalin"), () => toast("Browser nggak ngizinin salin otomatis"));
+  });
+
+  /* Judul dipecah per huruf untuk animasi */
+  let kk = 0;
+  document.querySelectorAll("[data-split]").forEach(ln => {
+    const w = document.createElement("span"); w.setAttribute("aria-hidden", "true");
+    [...ln.textContent].forEach(c => { if (c === " ") { w.append(" "); return; } const s = document.createElement("i"); s.className = "ch"; s.style.fontStyle = "normal"; s.style.setProperty("--k", kk++); s.textContent = c; w.append(s); });
+    ln.textContent = ""; ln.append(w);
+  });
+  const hero = document.getElementById("hero");
+  if (matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) {
+    addEventListener("mousemove", e => { hero.style.setProperty("--mx", (e.clientX / innerWidth - .5).toFixed(3)); hero.style.setProperty("--my", (e.clientY / innerHeight - .5).toFixed(3)); }, { passive: true });
+  }
+  if (document.visibilityState === "visible") requestAnimationFrame(() => document.body.classList.add("go"));
+  else document.addEventListener("visibilitychange", () => document.body.classList.add("go"), { once: true });
+</script>
+</body>
+</html>
